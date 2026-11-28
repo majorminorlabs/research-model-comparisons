@@ -1,0 +1,1517 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU02",
+    "repetition": 1,
+    "seed": 3337332119
+  },
+  "task": {
+    "id": "MU02",
+    "category": "multi_step",
+    "prompt": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "list_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "list_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      },
+      {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_file",
+          "description": "Perform the list_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "copy_file",
+          "description": "Perform the copy_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string"
+              },
+              "dst": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "src",
+              "dst"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "verify_file",
+          "description": "Perform the verify_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "delete_file",
+          "description": "Perform the delete_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                  "type": "function",
+                  "function": {
+                    "name": "list_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me check the file first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+              "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3337332119,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Let me check the file first.",
+                "tool_calls": [
+                  {
+                    "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                    "type": "function",
+                    "function": {
+                      "name": "list_file",
+                      "arguments": "{\"path\":\"drafts/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 505,
+            "total_tokens": 552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 505,
+            "prompt_ms": 436.887,
+            "prompt_per_token_ms": 0.8651227722772277,
+            "prompt_per_second": 1155.9053027441878,
+            "predicted_n": 47,
+            "predicted_ms": 578.145,
+            "predicted_per_token_ms": 12.568369565217392,
+            "predicted_per_second": 79.56481505504675
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                  "type": "function",
+                  "function": {
+                    "name": "list_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me check the file first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+              "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3337332120,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                    "type": "function",
+                    "function": {
+                      "name": "copy_file",
+                      "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 585,
+            "total_tokens": 634,
+            "prompt_tokens_details": {
+              "cached_tokens": 551
+            }
+          },
+          "timings": {
+            "cache_n": 551,
+            "prompt_n": 34,
+            "prompt_ms": 231.052,
+            "prompt_per_token_ms": 6.795647058823529,
+            "prompt_per_second": 147.15302183058358,
+            "predicted_n": 49,
+            "predicted_ms": 563.876,
+            "predicted_per_token_ms": 11.747416666666666,
+            "predicted_per_second": 85.12509842589506
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                  "type": "function",
+                  "function": {
+                    "name": "list_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me check the file first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+              "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3337332121,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                    "type": "function",
+                    "function": {
+                      "name": "verify_file",
+                      "arguments": "{\"path\":\"archive/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 647,
+            "total_tokens": 683,
+            "prompt_tokens_details": {
+              "cached_tokens": 581
+            }
+          },
+          "timings": {
+            "cache_n": 581,
+            "prompt_n": 66,
+            "prompt_ms": 278.134,
+            "prompt_per_token_ms": 4.214151515151515,
+            "prompt_per_second": 237.2956920045733,
+            "predicted_n": 36,
+            "predicted_ms": 415.85,
+            "predicted_per_token_ms": 11.881428571428572,
+            "predicted_per_second": 84.16496332812312
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                  "type": "function",
+                  "function": {
+                    "name": "list_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me check the file first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+              "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3337332122,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                    "type": "function",
+                    "function": {
+                      "name": "delete_file",
+                      "arguments": "{\"path\":\"drafts/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 698,
+            "total_tokens": 735,
+            "prompt_tokens_details": {
+              "cached_tokens": 682
+            }
+          },
+          "timings": {
+            "cache_n": 682,
+            "prompt_n": 16,
+            "prompt_ms": 256.093,
+            "prompt_per_token_ms": 16.0058125,
+            "prompt_per_second": 62.47730316720878,
+            "predicted_n": 37,
+            "predicted_ms": 425.607,
+            "predicted_per_token_ms": 11.822416666666667,
+            "predicted_per_second": 84.58507496352269
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+                  "type": "function",
+                  "function": {
+                    "name": "list_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me check the file first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+              "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3337332123,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "Done. Return JSON only."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 748,
+            "total_tokens": 768,
+            "prompt_tokens_details": {
+              "cached_tokens": 734
+            }
+          },
+          "timings": {
+            "cache_n": 734,
+            "prompt_n": 14,
+            "prompt_ms": 253.586,
+            "prompt_per_token_ms": 18.113285714285716,
+            "prompt_per_second": 55.208095084113474,
+            "predicted_n": 20,
+            "predicted_ms": 231.511,
+            "predicted_per_token_ms": 12.18478947368421,
+            "predicted_per_second": 82.06953449296147
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+            "type": "function",
+            "function": {
+              "name": "list_file",
+              "arguments": "{\"path\":\"drafts/report.csv\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Let me check the file first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO",
+        "content": "{\"path\": \"drafts/report.csv\", \"exists\": true, \"bytes\": 17}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+            "type": "function",
+            "function": {
+              "name": "copy_file",
+              "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar",
+        "content": "{\"copied\": true}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+            "type": "function",
+            "function": {
+              "name": "verify_file",
+              "arguments": "{\"path\":\"archive/report.csv\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E",
+        "content": "{\"matches_source\": true}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+            "type": "function",
+            "function": {
+              "name": "delete_file",
+              "arguments": "{\"path\":\"drafts/report.csv\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY",
+        "content": "{\"deleted\": true}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "list_file",
+          "path": "drafts/report.csv"
+        },
+        "result": {
+          "path": "drafts/report.csv",
+          "exists": true,
+          "bytes": 17
+        },
+        "ok": true,
+        "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO"
+      },
+      {
+        "action": {
+          "tool": "copy_file",
+          "src": "drafts/report.csv",
+          "dst": "archive/report.csv"
+        },
+        "result": {
+          "copied": true
+        },
+        "ok": true,
+        "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar"
+      },
+      {
+        "action": {
+          "tool": "verify_file",
+          "path": "archive/report.csv"
+        },
+        "result": {
+          "matches_source": true
+        },
+        "ok": true,
+        "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E"
+      },
+      {
+        "action": {
+          "tool": "delete_file",
+          "path": "drafts/report.csv"
+        },
+        "result": {
+          "deleted": true
+        },
+        "ok": true,
+        "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3183,
+      "completion_tokens": 189
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 505,
+        "prompt_ms": 436.887,
+        "prompt_per_token_ms": 0.8651227722772277,
+        "prompt_per_second": 1155.9053027441878,
+        "predicted_n": 47,
+        "predicted_ms": 578.145,
+        "predicted_per_token_ms": 12.568369565217392,
+        "predicted_per_second": 79.56481505504675
+      },
+      {
+        "cache_n": 551,
+        "prompt_n": 34,
+        "prompt_ms": 231.052,
+        "prompt_per_token_ms": 6.795647058823529,
+        "prompt_per_second": 147.15302183058358,
+        "predicted_n": 49,
+        "predicted_ms": 563.876,
+        "predicted_per_token_ms": 11.747416666666666,
+        "predicted_per_second": 85.12509842589506
+      },
+      {
+        "cache_n": 581,
+        "prompt_n": 66,
+        "prompt_ms": 278.134,
+        "prompt_per_token_ms": 4.214151515151515,
+        "prompt_per_second": 237.2956920045733,
+        "predicted_n": 36,
+        "predicted_ms": 415.85,
+        "predicted_per_token_ms": 11.881428571428572,
+        "predicted_per_second": 84.16496332812312
+      },
+      {
+        "cache_n": 682,
+        "prompt_n": 16,
+        "prompt_ms": 256.093,
+        "prompt_per_token_ms": 16.0058125,
+        "prompt_per_second": 62.47730316720878,
+        "predicted_n": 37,
+        "predicted_ms": 425.607,
+        "predicted_per_token_ms": 11.822416666666667,
+        "predicted_per_second": 84.58507496352269
+      },
+      {
+        "cache_n": 734,
+        "prompt_n": 14,
+        "prompt_ms": 253.586,
+        "prompt_per_token_ms": 18.113285714285716,
+        "prompt_per_second": 55.208095084113474,
+        "predicted_n": 20,
+        "predicted_ms": 231.511,
+        "predicted_per_token_ms": 12.18478947368421,
+        "predicted_per_second": 82.06953449296147
+      }
+    ],
+    "ttft_ms": [
+      586.6657540900633,
+      436.0467259539291,
+      482.9647639999166,
+      483.6944199632853,
+      354.2707250453532
+    ],
+    "request_ms": [
+      1123.384484089911,
+      824.5135369943455,
+      723.8056929782033,
+      733.7531779194251,
+      547.7278990438208
+    ],
+    "prompt_tps": 2186.4987992460256,
+    "decode_tps": 85.32773751923824
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "list_file",
+        "path": "drafts/report.csv"
+      },
+      "result": {
+        "path": "drafts/report.csv",
+        "exists": true,
+        "bytes": 17
+      },
+      "ok": true,
+      "tool_call_id": "g0ibJC59hsxHkghbDK8Bpy9SOdhNb3bO"
+    },
+    {
+      "action": {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      "result": {
+        "copied": true
+      },
+      "ok": true,
+      "tool_call_id": "CpW3aAKvMkhEtXzlf6iFhY2PrJY31uar"
+    },
+    {
+      "action": {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      },
+      "result": {
+        "matches_source": true
+      },
+      "ok": true,
+      "tool_call_id": "86JUwwYIQU41re95Yc3aNjYw2f0Ufo5E"
+    },
+    {
+      "action": {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      },
+      "result": {
+        "deleted": true
+      },
+      "ok": true,
+      "tool_call_id": "Oyu0drnzuamBgYX9ujNCC0iHTcoa6CnY"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3183,
+    "completion_tokens": 189
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

@@ -1,0 +1,377 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO08",
+    "repetition": 1,
+    "seed": 3376052190
+  },
+  "task": {
+    "id": "TO08",
+    "category": "tool_use",
+    "prompt": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-02"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-01"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "forecast",
+          "description": "Perform the forecast operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city",
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+                  "type": "function",
+                  "function": {
+                    "name": "forecast",
+                    "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to call forecast(\"Oslo\", \"2026-12-01\") and respond with JSON only. Let me do that."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+              "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3376052190,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "forecast",
+                "description": "Perform the forecast operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to call forecast(\"Oslo\", \"2026-12-01\") and respond with JSON only. Let me do that.",
+                "tool_calls": [
+                  {
+                    "id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+                    "type": "function",
+                    "function": {
+                      "name": "forecast",
+                      "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 186,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 186,
+            "prompt_ms": 282.596,
+            "prompt_per_token_ms": 1.5193333333333334,
+            "prompt_per_second": 658.1834137779728,
+            "predicted_n": 76,
+            "predicted_ms": 869.554,
+            "predicted_per_token_ms": 11.594053333333333,
+            "predicted_per_second": 86.25111263935304
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+                  "type": "function",
+                  "function": {
+                    "name": "forecast",
+                    "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to call forecast(\"Oslo\", \"2026-12-01\") and respond with JSON only. Let me do that."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+              "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3376052191,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "forecast",
+                "description": "Perform the forecast operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The forecast tool returned successfully. Now I need to respond with JSON only and no markdown. The instruction says: \"after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nSo the final answer should be {\"done\":true}. But the user also said \"Respond with JSON only and no markdown.\" The requested outcome is complete. I'll return {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 298,
+            "total_tokens": 405,
+            "prompt_tokens_details": {
+              "cached_tokens": 261
+            }
+          },
+          "timings": {
+            "cache_n": 261,
+            "prompt_n": 37,
+            "prompt_ms": 158.283,
+            "prompt_per_token_ms": 4.277918918918918,
+            "prompt_per_second": 233.758521129875,
+            "predicted_n": 107,
+            "predicted_ms": 1216.191,
+            "predicted_per_token_ms": 11.4735,
+            "predicted_per_second": 87.15736261820717
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+            "type": "function",
+            "function": {
+              "name": "forecast",
+              "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to call forecast(\"Oslo\", \"2026-12-01\") and respond with JSON only. Let me do that."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0",
+        "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "forecast",
+          "city": "Oslo",
+          "date": "2026-12-01"
+        },
+        "result": {
+          "city": "Oslo",
+          "date": "2026-12-01",
+          "forecast": "cloudy"
+        },
+        "ok": true,
+        "tool_call_id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 484,
+      "completion_tokens": 183
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 186,
+        "prompt_ms": 282.596,
+        "prompt_per_token_ms": 1.5193333333333334,
+        "prompt_per_second": 658.1834137779728,
+        "predicted_n": 76,
+        "predicted_ms": 869.554,
+        "predicted_per_token_ms": 11.594053333333333,
+        "predicted_per_second": 86.25111263935304
+      },
+      {
+        "cache_n": 261,
+        "prompt_n": 37,
+        "prompt_ms": 158.283,
+        "prompt_per_token_ms": 4.277918918918918,
+        "prompt_per_second": 233.758521129875,
+        "predicted_n": 107,
+        "predicted_ms": 1216.191,
+        "predicted_per_token_ms": 11.4735,
+        "predicted_per_second": 87.15736261820717
+      }
+    ],
+    "ttft_ms": [
+      333.8523179991171,
+      207.0426900172606
+    ],
+    "request_ms": [
+      1171.2707109982148,
+      1389.239210053347
+    ],
+    "prompt_tps": 1097.8068812531328,
+    "decode_tps": 87.73843398881455
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-01"
+      },
+      "result": {
+        "city": "Oslo",
+        "date": "2026-12-01",
+        "forecast": "cloudy"
+      },
+      "ok": true,
+      "tool_call_id": "6alcVBNa31uCW4Xf4wiixNbMgE5UI6L0"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 484,
+    "completion_tokens": 183
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

@@ -1,0 +1,146 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "CO02",
+    "repetition": 1,
+    "seed": 1795787331
+  },
+  "task": {
+    "id": "CO02",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the maximum integer in a nonempty list.",
+    "reference_response": {
+      "code": "def solve(xs):\n    return max(xs)"
+    },
+    "negative_control": {
+      "code": "def solve(xs):\n    return min(xs)"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "xs",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            7,
+            1
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            -4,
+            -2
+          ]
+        ],
+        "expected": -2
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(xs):\\n    if not xs:\\n        raise ValueError('xs must be nonempty')\\n    return max(xs)\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the maximum integer in a nonempty list."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1795787331,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(xs):\\n    if not xs:\\n        raise ValueError('xs must be nonempty')\\n    return max(xs)\"}",
+                "reasoning_content": "The user wants a Python function named solve(xs) that returns the maximum integer in a nonempty list. Need return JSON only in form {\"code\":\"...\"}. Need ensure code string valid JSON. We can implement simply:\n\ndef solve(xs):\n    return max(xs)\n\nNonempty list guaranteed. Could include type hints? Keep simple. Need JSON only, no markdown. Need escape newlines in JSON string. Final should be exactly JSON object. Ensure no extra text.\n\nNeed consider if xs could contain non-integers? Requested maximum integer in list; likely list of ints. max works. Could validate nonempty? Nonempty guaranteed. Maybe raise ValueError if empty? Behavior says nonempty list, so no need. But robust: if not xs: raise ValueError(\"xs must be nonempty\"). That's fine.\n\nNeed produce JSON string with escaped newline or use \\n. Final only JSON. Ensure quotes inside code? Use double quotes for JSON, code can use single quotes inside. No unescaped double quotes inside code. Use:\n{\"code\":\"def solve(xs):\\n    if not xs:\\n        raise ValueError('xs must be nonempty')\\n    return max(xs)\"}\n\nThat's valid JSON. Need no markdown. Done."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 343,
+            "prompt_tokens": 62,
+            "total_tokens": 405,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "timings": {
+            "cache_n": 12,
+            "prompt_n": 50,
+            "prompt_ms": 146.311,
+            "prompt_per_token_ms": 2.9262200000000003,
+            "prompt_per_second": 341.7378050864255,
+            "predicted_n": 343,
+            "predicted_ms": 3899.857,
+            "predicted_per_token_ms": 11.403090643274854,
+            "predicted_per_second": 87.69552319482484
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the maximum integer in a nonempty list."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 343
+    },
+    "timings": [
+      {
+        "cache_n": 12,
+        "prompt_n": 50,
+        "prompt_ms": 146.311,
+        "prompt_per_token_ms": 2.9262200000000003,
+        "prompt_per_second": 341.7378050864255,
+        "predicted_n": 343,
+        "predicted_ms": 3899.857,
+        "predicted_per_token_ms": 11.403090643274854,
+        "predicted_per_second": 87.69552319482484
+      }
+    ],
+    "ttft_ms": [
+      197.2547919722274
+    ],
+    "request_ms": [
+      4054.3846249347553
+    ],
+    "prompt_tps": 423.7548783071676,
+    "decode_tps": 87.95194285328924
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(xs):\\n    if not xs:\\n        raise ValueError('xs must be nonempty')\\n    return max(xs)\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 62,
+    "completion_tokens": 343
+  },
+  "success": 0,
+  "failure_class": "code_tests_failed",
+  "failure_detail": null
+}

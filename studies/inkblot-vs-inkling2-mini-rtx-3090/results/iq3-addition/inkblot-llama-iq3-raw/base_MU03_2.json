@@ -1,0 +1,1265 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU03",
+    "repetition": 2,
+    "seed": 2577633007
+  },
+  "task": {
+    "id": "MU03",
+    "category": "multi_step",
+    "prompt": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "D"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "A"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "complete_task",
+          "description": "Perform the complete_task operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"list_files\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D is completed. Now complete B and C, then A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2577633007,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Let me look at the environment first.",
+                "tool_calls": [
+                  {
+                    "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"list_files\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 197,
+            "total_tokens": 242,
+            "prompt_tokens_details": {
+              "cached_tokens": 193
+            }
+          },
+          "timings": {
+            "cache_n": 193,
+            "prompt_n": 4,
+            "prompt_ms": 65.553,
+            "prompt_per_token_ms": 16.38825,
+            "prompt_per_second": 61.01932787210349,
+            "predicted_n": 45,
+            "predicted_ms": 506.059,
+            "predicted_per_token_ms": 11.50134090909091,
+            "predicted_per_second": 86.94638372205613
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"list_files\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D is completed. Now complete B and C, then A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2577633008,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\".",
+                "tool_calls": [
+                  {
+                    "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"D\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 143,
+            "prompt_tokens": 261,
+            "total_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 241
+            }
+          },
+          "timings": {
+            "cache_n": 241,
+            "prompt_n": 20,
+            "prompt_ms": 142.64,
+            "prompt_per_token_ms": 7.132,
+            "prompt_per_second": 140.21312394840157,
+            "predicted_n": 143,
+            "predicted_ms": 1637.664,
+            "predicted_per_token_ms": 11.532845070422535,
+            "predicted_per_second": 86.70887312659984
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"list_files\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D is completed. Now complete B and C, then A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2577633009,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "D is completed. Now complete B and C, then A.",
+                "tool_calls": [
+                  {
+                    "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"B\"}"
+                    }
+                  },
+                  {
+                    "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"C\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 419,
+            "total_tokens": 498,
+            "prompt_tokens_details": {
+              "cached_tokens": 403
+            }
+          },
+          "timings": {
+            "cache_n": 403,
+            "prompt_n": 16,
+            "prompt_ms": 170.553,
+            "prompt_per_token_ms": 10.6595625,
+            "prompt_per_second": 93.81248057788488,
+            "predicted_n": 79,
+            "predicted_ms": 899.845,
+            "predicted_per_token_ms": 11.53647435897436,
+            "predicted_per_second": 86.68159516361152
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"list_files\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D is completed. Now complete B and C, then A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2577633010,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"A\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 528,
+            "total_tokens": 560,
+            "prompt_tokens_details": {
+              "cached_tokens": 497
+            }
+          },
+          "timings": {
+            "cache_n": 497,
+            "prompt_n": 31,
+            "prompt_ms": 209.999,
+            "prompt_per_token_ms": 6.7741612903225805,
+            "prompt_per_second": 147.61975057024083,
+            "predicted_n": 32,
+            "predicted_ms": 368.434,
+            "predicted_per_token_ms": 11.884967741935485,
+            "predicted_per_second": 84.13990022636347
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"list_files\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D is completed. Now complete B and C, then A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2577633011,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "All tasks completed. Return JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 575,
+            "total_tokens": 596,
+            "prompt_tokens_details": {
+              "cached_tokens": 559
+            }
+          },
+          "timings": {
+            "cache_n": 559,
+            "prompt_n": 16,
+            "prompt_ms": 205.876,
+            "prompt_per_token_ms": 12.86725,
+            "prompt_per_second": 77.71668382910102,
+            "predicted_n": 21,
+            "predicted_ms": 240.946,
+            "predicted_per_token_ms": 12.0473,
+            "predicted_per_second": 83.006150755771
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"list_files\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Let me look at the environment first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm",
+        "content": "{\"error\": \"task dependency or duplicate violation\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"D\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The tool name might be different. Let me try \"list_files\" as a tool directly? The instructions say use complete_task(id). Maybe the tasks are predefined. Let me try complete_task with id \"list_files\"? It errored with \"task dependency or duplicate violation\" — meaning the task exists but is blocked? Actually maybe the fixture has tasks like \"D\", \"B\", \"C\", \"A\". Let me try complete_task with id \"D\"."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX",
+        "content": "{\"completed\": \"D\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"B\"}"
+            }
+          },
+          {
+            "id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"C\"}"
+            }
+          }
+        ],
+        "reasoning_content": "D is completed. Now complete B and C, then A."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY",
+        "content": "{\"completed\": \"B\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw",
+        "content": "{\"completed\": \"C\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"A\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ",
+        "content": "{\"completed\": \"A\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "list_files"
+        },
+        "result": {
+          "error": "task dependency or duplicate violation"
+        },
+        "ok": false,
+        "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "D"
+        },
+        "result": {
+          "completed": "D"
+        },
+        "ok": true,
+        "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "B"
+        },
+        "result": {
+          "completed": "B"
+        },
+        "ok": true,
+        "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "C"
+        },
+        "result": {
+          "completed": "C"
+        },
+        "ok": true,
+        "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "A"
+        },
+        "result": {
+          "completed": "A"
+        },
+        "ok": true,
+        "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1980,
+      "completion_tokens": 320
+    },
+    "timings": [
+      {
+        "cache_n": 193,
+        "prompt_n": 4,
+        "prompt_ms": 65.553,
+        "prompt_per_token_ms": 16.38825,
+        "prompt_per_second": 61.01932787210349,
+        "predicted_n": 45,
+        "predicted_ms": 506.059,
+        "predicted_per_token_ms": 11.50134090909091,
+        "predicted_per_second": 86.94638372205613
+      },
+      {
+        "cache_n": 241,
+        "prompt_n": 20,
+        "prompt_ms": 142.64,
+        "prompt_per_token_ms": 7.132,
+        "prompt_per_second": 140.21312394840157,
+        "predicted_n": 143,
+        "predicted_ms": 1637.664,
+        "predicted_per_token_ms": 11.532845070422535,
+        "predicted_per_second": 86.70887312659984
+      },
+      {
+        "cache_n": 403,
+        "prompt_n": 16,
+        "prompt_ms": 170.553,
+        "prompt_per_token_ms": 10.6595625,
+        "prompt_per_second": 93.81248057788488,
+        "predicted_n": 79,
+        "predicted_ms": 899.845,
+        "predicted_per_token_ms": 11.53647435897436,
+        "predicted_per_second": 86.68159516361152
+      },
+      {
+        "cache_n": 497,
+        "prompt_n": 31,
+        "prompt_ms": 209.999,
+        "prompt_per_token_ms": 6.7741612903225805,
+        "prompt_per_second": 147.61975057024083,
+        "predicted_n": 32,
+        "predicted_ms": 368.434,
+        "predicted_per_token_ms": 11.884967741935485,
+        "predicted_per_second": 84.13990022636347
+      },
+      {
+        "cache_n": 559,
+        "prompt_n": 16,
+        "prompt_ms": 205.876,
+        "prompt_per_token_ms": 12.86725,
+        "prompt_per_second": 77.71668382910102,
+        "predicted_n": 21,
+        "predicted_ms": 240.946,
+        "predicted_per_token_ms": 12.0473,
+        "predicted_per_second": 83.006150755771
+      }
+    ],
+    "ttft_ms": [
+      201.18176599498838,
+      195.08983206469566,
+      232.43512597400695,
+      404.6371899312362,
+      285.854973946698
+    ],
+    "request_ms": [
+      671.1847729748115,
+      1795.9303780226037,
+      1097.209371975623,
+      600.5357209360227,
+      493.02520393393934
+    ],
+    "prompt_tps": 2491.753930490133,
+    "decode_tps": 87.60048048863548
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "list_files"
+      },
+      "result": {
+        "error": "task dependency or duplicate violation"
+      },
+      "ok": false,
+      "tool_call_id": "zPtW3guBv1NGOYjXhT6avMG4zNKLHdxm"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      "result": {
+        "completed": "D"
+      },
+      "ok": true,
+      "tool_call_id": "rouQaccwxEGTpZWtowkTkYoFfuow5srX"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      "result": {
+        "completed": "B"
+      },
+      "ok": true,
+      "tool_call_id": "Zy4dqQxsAw2eAx8Tts6tGusDyAYw38bY"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      "result": {
+        "completed": "C"
+      },
+      "ok": true,
+      "tool_call_id": "fEGn3hiGjwAcCWEcqGGyLO0tJUMQR9dw"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      "result": {
+        "completed": "A"
+      },
+      "ok": true,
+      "tool_call_id": "K29wtjQSv4SB14j5pjDkpFnIfmf47XVJ"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1980,
+    "completion_tokens": 320
+  },
+  "success": 0,
+  "failure_class": "tool_action_or_final_mismatch",
+  "failure_detail": null
+}

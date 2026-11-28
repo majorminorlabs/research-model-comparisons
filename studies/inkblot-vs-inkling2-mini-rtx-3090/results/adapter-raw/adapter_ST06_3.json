@@ -1,0 +1,125 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "ST06",
+    "repetition": 3,
+    "seed": 908429459
+  },
+  "task": {
+    "id": "ST06",
+    "category": "structured_data",
+    "prompt": "Return JSON only: map each product to its total price (quantity times unit_price): [{\"quantity\":3,\"unit_price\":4},{\"quantity\":2,\"unit_price\":7}]. Respond with JSON only and no markdown.",
+    "reference_response": [
+      12,
+      14
+    ],
+    "negative_control": [
+      7,
+      11
+    ],
+    "scorer": "json-value-equality-v2"
+  },
+  "interaction": {
+    "content": "[{\"quantity\":3,\"unit_price\":4,\"total_price\":12},{\"quantity\":2,\"unit_price\":7,\"total_price\":14}]",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Return JSON only: map each product to its total price (quantity times unit_price): [{\"quantity\":3,\"unit_price\":4},{\"quantity\":2,\"unit_price\":7}]. Respond with JSON only and no markdown."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 908429459,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "[{\"quantity\":3,\"unit_price\":4,\"total_price\":12},{\"quantity\":2,\"unit_price\":7,\"total_price\":14}]",
+                "reasoning_content": "The user wants JSON only mapping each product to total price. Need compute: 3*4=12, 2*7=14. Need respond with JSON only no markdown. Need decide format. They say \"map each product to its total price\". Could return array of objects with quantity, unit_price, total_price? Or object mapping product? No product names given. Safest: JSON array of objects: [{\"quantity\":3,\"unit_price\":4,\"total_price\":12},{\"quantity\":2,\"unit_price\":7,\"total_price\":14}]. Ensure no markdown. Final only JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 203,
+            "prompt_tokens": 76,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 72
+            }
+          },
+          "timings": {
+            "cache_n": 72,
+            "prompt_n": 4,
+            "prompt_ms": 43.899,
+            "prompt_per_token_ms": 10.97475,
+            "prompt_per_second": 91.11824870725984,
+            "predicted_n": 203,
+            "predicted_ms": 2370.21,
+            "predicted_per_token_ms": 11.733712871287128,
+            "predicted_per_second": 85.22451597115867
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only: map each product to its total price (quantity times unit_price): [{\"quantity\":3,\"unit_price\":4},{\"quantity\":2,\"unit_price\":7}]. Respond with JSON only and no markdown."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 76,
+      "completion_tokens": 203
+    },
+    "timings": [
+      {
+        "cache_n": 72,
+        "prompt_n": 4,
+        "prompt_ms": 43.899,
+        "prompt_per_token_ms": 10.97475,
+        "prompt_per_second": 91.11824870725984,
+        "predicted_n": 203,
+        "predicted_ms": 2370.21,
+        "predicted_per_token_ms": 11.733712871287128,
+        "predicted_per_second": 85.22451597115867
+      }
+    ],
+    "ttft_ms": [
+      94.95029994286597
+    ],
+    "request_ms": [
+      2422.263441956602
+    ],
+    "prompt_tps": 1731.2467254379371,
+    "decode_tps": 85.64641951557034
+  },
+  "finish_reason": "stop",
+  "content": "[{\"quantity\":3,\"unit_price\":4,\"total_price\":12},{\"quantity\":2,\"unit_price\":7,\"total_price\":14}]",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 76,
+    "completion_tokens": 203
+  },
+  "success": 0,
+  "failure_class": "incorrect_structured_result",
+  "failure_detail": null
+}

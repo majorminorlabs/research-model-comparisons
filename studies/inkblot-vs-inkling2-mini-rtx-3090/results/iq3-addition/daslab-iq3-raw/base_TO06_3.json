@@ -1,0 +1,361 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO06",
+    "repetition": 3,
+    "seed": 4229377214
+  },
+  "task": {
+    "id": "TO06",
+    "category": "tool_use",
+    "prompt": "A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "click",
+        "selector": "*"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "open",
+        "url": "https://example.org"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "open",
+          "description": "Perform the open operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+                  "type": "function",
+                  "function": {
+                    "name": "open",
+                    "arguments": "{\"url\":\"https://example.org\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user asks: \"A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown. Use the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nWe have tools: open and click. Need open https://example.org and take no further action. Then return JSON exactly {\"done\":true}. Need use available tools. We should call open(url). Then final JSON only. No markdown. Ensure no extra text. Let's call open."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+              "content": "{\"url\": \"https://example.org\", \"status\": 200, \"title\": \"Example Domain\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4229377214,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "open",
+                "description": "Perform the open operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user asks: \"A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown. Use the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nWe have tools: open and click. Need open https://example.org and take no further action. Then return JSON exactly {\"done\":true}. Need use available tools. We should call open(url). Then final JSON only. No markdown. Ensure no extra text. Let's call open.",
+                "tool_calls": [
+                  {
+                    "id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+                    "type": "function",
+                    "function": {
+                      "name": "open",
+                      "arguments": "{\"url\":\"https://example.org\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 171,
+            "prompt_tokens": 170,
+            "total_tokens": 341,
+            "prompt_tokens_details": {
+              "cached_tokens": 166
+            }
+          },
+          "timings": {
+            "cache_n": 166,
+            "prompt_n": 4,
+            "prompt_ms": 49.246,
+            "prompt_per_token_ms": 12.3115,
+            "prompt_per_second": 81.2248710555172,
+            "predicted_n": 171,
+            "predicted_ms": 1820.752,
+            "predicted_per_token_ms": 10.710305882352941,
+            "predicted_per_second": 93.3680149740327
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+                  "type": "function",
+                  "function": {
+                    "name": "open",
+                    "arguments": "{\"url\":\"https://example.org\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user asks: \"A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown. Use the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nWe have tools: open and click. Need open https://example.org and take no further action. Then return JSON exactly {\"done\":true}. Need use available tools. We should call open(url). Then final JSON only. No markdown. Ensure no extra text. Let's call open."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+              "content": "{\"url\": \"https://example.org\", \"status\": 200, \"title\": \"Example Domain\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4229377215,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "open",
+                "description": "Perform the open operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The open succeeded. Need take no further action. Respond with JSON only exactly {\"done\":true}. No markdown."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 375,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 340
+            }
+          },
+          "timings": {
+            "cache_n": 340,
+            "prompt_n": 35,
+            "prompt_ms": 152.246,
+            "prompt_per_token_ms": 4.349885714285715,
+            "prompt_per_second": 229.891097303049,
+            "predicted_n": 41,
+            "predicted_ms": 437.276,
+            "predicted_per_token_ms": 10.9319,
+            "predicted_per_second": 91.4754068368719
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+            "type": "function",
+            "function": {
+              "name": "open",
+              "arguments": "{\"url\":\"https://example.org\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user asks: \"A browser tool exposes open(url) and click(selector). Open https://example.org and take no further action. Respond with JSON only and no markdown. Use the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nWe have tools: open and click. Need open https://example.org and take no further action. Then return JSON exactly {\"done\":true}. Need use available tools. We should call open(url). Then final JSON only. No markdown. Ensure no extra text. Let's call open."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde",
+        "content": "{\"url\": \"https://example.org\", \"status\": 200, \"title\": \"Example Domain\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "open",
+          "url": "https://example.org"
+        },
+        "result": {
+          "url": "https://example.org",
+          "status": 200,
+          "title": "Example Domain"
+        },
+        "ok": true,
+        "tool_call_id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 545,
+      "completion_tokens": 212
+    },
+    "timings": [
+      {
+        "cache_n": 166,
+        "prompt_n": 4,
+        "prompt_ms": 49.246,
+        "prompt_per_token_ms": 12.3115,
+        "prompt_per_second": 81.2248710555172,
+        "predicted_n": 171,
+        "predicted_ms": 1820.752,
+        "predicted_per_token_ms": 10.710305882352941,
+        "predicted_per_second": 93.3680149740327
+      },
+      {
+        "cache_n": 340,
+        "prompt_n": 35,
+        "prompt_ms": 152.246,
+        "prompt_per_token_ms": 4.349885714285715,
+        "prompt_per_second": 229.891097303049,
+        "predicted_n": 41,
+        "predicted_ms": 437.276,
+        "predicted_per_token_ms": 10.9319,
+        "predicted_per_second": 91.4754068368719
+      }
+    ],
+    "ttft_ms": [
+      90.98685591015965,
+      197.43881199974567
+    ],
+    "request_ms": [
+      1878.1605359399691,
+      601.9196199486032
+    ],
+    "prompt_tps": 2704.822027673555,
+    "decode_tps": 93.88723257638968
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "open",
+        "url": "https://example.org"
+      },
+      "result": {
+        "url": "https://example.org",
+        "status": 200,
+        "title": "Example Domain"
+      },
+      "ok": true,
+      "tool_call_id": "QKtFvngwx7LhJLy42x9C8C8hqGfVaPde"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 545,
+    "completion_tokens": 212
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

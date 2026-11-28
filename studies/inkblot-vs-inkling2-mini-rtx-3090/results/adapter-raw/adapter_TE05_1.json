@@ -1,0 +1,128 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "TE05",
+    "repetition": 1,
+    "seed": 1519750907
+  },
+  "task": {
+    "id": "TE05",
+    "category": "terminal_system",
+    "prompt": "Give a command to count lines in data.csv. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command.",
+    "reference_response": {
+      "result": "wc -l data.csv"
+    },
+    "negative_control": {
+      "result": "wc -w data.csv"
+    },
+    "scorer": "terminal-command-allowlist-v1",
+    "accepted_responses": [
+      {
+        "result": "wc -l data.csv"
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"result\":\"wc -l data.csv\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Give a command to count lines in data.csv. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1519750907,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"result\":\"wc -l data.csv\"}",
+                "reasoning_content": "The user wants a command to count lines in data.csv. Need respond with JSON only, exactly one JSON object with single key \"result\" whose string value is the command.\n\nNeed decide command. Likely \"wc -l data.csv\". Could be \"wc -l < data.csv\" but command to count lines in data.csv: wc -l data.csv. Need ensure JSON string escaping. Final only JSON. No markdown.\n\nNeed note: wc -l data.csv outputs line count plus filename. That's fine. Could use \"wc -l < data.csv\" to count lines in file and output just number. The phrasing \"count lines in data.csv\" often expects \"wc -l data.csv\". Respond with that.\n\nNeed final exactly one JSON object. Ensure no extra text."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 198,
+            "prompt_tokens": 57,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "timings": {
+            "cache_n": 12,
+            "prompt_n": 45,
+            "prompt_ms": 172.959,
+            "prompt_per_token_ms": 3.8435333333333332,
+            "prompt_per_second": 260.1772674448858,
+            "predicted_n": 198,
+            "predicted_ms": 2240.492,
+            "predicted_per_token_ms": 11.373055837563452,
+            "predicted_per_second": 87.92711600844814
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give a command to count lines in data.csv. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 57,
+      "completion_tokens": 198
+    },
+    "timings": [
+      {
+        "cache_n": 12,
+        "prompt_n": 45,
+        "prompt_ms": 172.959,
+        "prompt_per_token_ms": 3.8435333333333332,
+        "prompt_per_second": 260.1772674448858,
+        "predicted_n": 198,
+        "predicted_ms": 2240.492,
+        "predicted_per_token_ms": 11.373055837563452,
+        "predicted_per_second": 87.92711600844814
+      }
+    ],
+    "ttft_ms": [
+      221.33633797056973
+    ],
+    "request_ms": [
+      2421.7281449818984
+    ],
+    "prompt_tps": 329.5578720968553,
+    "decode_tps": 88.37344654656209
+  },
+  "finish_reason": "stop",
+  "content": "{\"result\":\"wc -l data.csv\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 57,
+    "completion_tokens": 198
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

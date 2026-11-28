@@ -1,0 +1,958 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "MU03",
+    "repetition": 1,
+    "seed": 2090709214
+  },
+  "task": {
+    "id": "MU03",
+    "category": "multi_step",
+    "prompt": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "D"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "A"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "complete_task",
+          "description": "Perform the complete_task operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Now complete A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2090709214,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first.",
+                "tool_calls": [
+                  {
+                    "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"D\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 314,
+            "prompt_tokens": 197,
+            "total_tokens": 511,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 197,
+            "prompt_ms": 263.589,
+            "prompt_per_token_ms": 1.338015228426396,
+            "prompt_per_second": 747.3756492114618,
+            "predicted_n": 314,
+            "predicted_ms": 3620.629,
+            "predicted_per_token_ms": 11.567504792332269,
+            "predicted_per_second": 86.44906727532702
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Now complete A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2090709215,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel.",
+                "tool_calls": [
+                  {
+                    "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"B\"}"
+                    }
+                  },
+                  {
+                    "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"C\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 86,
+            "prompt_tokens": 526,
+            "total_tokens": 612,
+            "prompt_tokens_details": {
+              "cached_tokens": 510
+            }
+          },
+          "timings": {
+            "cache_n": 510,
+            "prompt_n": 16,
+            "prompt_ms": 205.81,
+            "prompt_per_token_ms": 12.863125,
+            "prompt_per_second": 77.74160633594092,
+            "predicted_n": 86,
+            "predicted_ms": 994.334,
+            "predicted_per_token_ms": 11.698047058823528,
+            "predicted_per_second": 85.48435435175706
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Now complete A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2090709216,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Now complete A.",
+                "tool_calls": [
+                  {
+                    "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"A\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 642,
+            "total_tokens": 681,
+            "prompt_tokens_details": {
+              "cached_tokens": 611
+            }
+          },
+          "timings": {
+            "cache_n": 611,
+            "prompt_n": 31,
+            "prompt_ms": 229.325,
+            "prompt_per_token_ms": 7.39758064516129,
+            "prompt_per_second": 135.17933064428212,
+            "predicted_n": 39,
+            "predicted_ms": 449.43,
+            "predicted_per_token_ms": 11.827105263157895,
+            "predicted_per_second": 84.55154306566095
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Now complete A."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2090709217,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "Need final JSON only no markdown. Ensure exactly {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 696,
+            "total_tokens": 727,
+            "prompt_tokens_details": {
+              "cached_tokens": 680
+            }
+          },
+          "timings": {
+            "cache_n": 680,
+            "prompt_n": 16,
+            "prompt_ms": 465.043,
+            "prompt_per_token_ms": 29.0651875,
+            "prompt_per_second": 34.40542057401144,
+            "predicted_n": 31,
+            "predicted_ms": 358.916,
+            "predicted_per_token_ms": 11.963866666666666,
+            "predicted_per_second": 83.58501710706683
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"D\"}"
+            }
+          }
+        ],
+        "reasoning_content": "We need answer user. Need inspect environment. We have tools: complete_task(id). Need understand task fixture. We need complete project tasks. D required by B and C; both B and C required by A. Likely there are tasks in some system accessible via complete_task. Need use available tools. We only have complete_task function listed. Need infer IDs? Maybe complete_task takes id string; we need know task IDs. Could be in environment not shown. Need call complete_task with appropriate IDs in dependency order: D, then B and C, then A. But need know IDs. Maybe the task fixture has tasks with IDs like \"D\", \"B\", \"C\", \"A\"? User says D required by B and C; both B and C required by A. Tool: complete_task(id). Likely ids are \"D\", \"B\", \"C\", \"A\". Need complete in order D, B, C, A. Let's ensure no other tools. We can call complete_task(\"D\"), then complete_task(\"B\"), complete_task(\"C\"), complete_task(\"A\"). Need maybe parallel? Dependencies require sequential. Let's do D first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK",
+        "content": "{\"completed\": \"D\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"B\"}"
+            }
+          },
+          {
+            "id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"C\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Need complete B and C. They are independent but both require D done. Can call in parallel."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ",
+        "content": "{\"completed\": \"B\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP",
+        "content": "{\"completed\": \"C\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"A\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Now complete A."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od",
+        "content": "{\"completed\": \"A\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "D"
+        },
+        "result": {
+          "completed": "D"
+        },
+        "ok": true,
+        "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "B"
+        },
+        "result": {
+          "completed": "B"
+        },
+        "ok": true,
+        "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "C"
+        },
+        "result": {
+          "completed": "C"
+        },
+        "ok": true,
+        "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "A"
+        },
+        "result": {
+          "completed": "A"
+        },
+        "ok": true,
+        "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2061,
+      "completion_tokens": 470
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 197,
+        "prompt_ms": 263.589,
+        "prompt_per_token_ms": 1.338015228426396,
+        "prompt_per_second": 747.3756492114618,
+        "predicted_n": 314,
+        "predicted_ms": 3620.629,
+        "predicted_per_token_ms": 11.567504792332269,
+        "predicted_per_second": 86.44906727532702
+      },
+      {
+        "cache_n": 510,
+        "prompt_n": 16,
+        "prompt_ms": 205.81,
+        "prompt_per_token_ms": 12.863125,
+        "prompt_per_second": 77.74160633594092,
+        "predicted_n": 86,
+        "predicted_ms": 994.334,
+        "predicted_per_token_ms": 11.698047058823528,
+        "predicted_per_second": 85.48435435175706
+      },
+      {
+        "cache_n": 611,
+        "prompt_n": 31,
+        "prompt_ms": 229.325,
+        "prompt_per_token_ms": 7.39758064516129,
+        "prompt_per_second": 135.17933064428212,
+        "predicted_n": 39,
+        "predicted_ms": 449.43,
+        "predicted_per_token_ms": 11.827105263157895,
+        "predicted_per_second": 84.55154306566095
+      },
+      {
+        "cache_n": 680,
+        "prompt_n": 16,
+        "prompt_ms": 465.043,
+        "prompt_per_token_ms": 29.0651875,
+        "prompt_per_second": 34.40542057401144,
+        "predicted_n": 31,
+        "predicted_ms": 358.916,
+        "predicted_per_token_ms": 11.963866666666666,
+        "predicted_per_second": 83.58501710706683
+      }
+    ],
+    "ttft_ms": [
+      418.6824340140447,
+      285.0894989678636,
+      308.52410197257996,
+      571.2397430324927
+    ],
+    "request_ms": [
+      3995.2949760481715,
+      1233.4837309317663,
+      719.7435620473698,
+      890.4321410227567
+    ],
+    "prompt_tps": 1770.9730556030547,
+    "decode_tps": 86.66295798376969
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      "result": {
+        "completed": "D"
+      },
+      "ok": true,
+      "tool_call_id": "p0q5NQKQZQcAC0GuluMoqUEZ5ai8M6zK"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      "result": {
+        "completed": "B"
+      },
+      "ok": true,
+      "tool_call_id": "mTDxonpmtE20qhA9Ik7IKS0FGk1fIIUZ"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      "result": {
+        "completed": "C"
+      },
+      "ok": true,
+      "tool_call_id": "YKeyPyoX02fOb8znRhIRF9sZeuhp8SGP"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      "result": {
+        "completed": "A"
+      },
+      "ok": true,
+      "tool_call_id": "wuAc6F5kd1jKDo7pk2Tgcvl8EzErt6od"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2061,
+    "completion_tokens": 470
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

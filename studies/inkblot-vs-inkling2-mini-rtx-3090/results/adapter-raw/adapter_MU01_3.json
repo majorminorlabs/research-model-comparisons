@@ -1,0 +1,972 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "MU01",
+    "repetition": 3,
+    "seed": 289637159
+  },
+  "task": {
+    "id": "MU01",
+    "category": "multi_step",
+    "prompt": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "get_stock",
+        "product": "cable"
+      },
+      {
+        "tool": "adjust_stock",
+        "product": "cable",
+        "delta": -6
+      },
+      {
+        "tool": "get_stock",
+        "product": "cable"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "get_stock",
+        "product": "cable"
+      },
+      {
+        "tool": "adjust_stock",
+        "product": "cable",
+        "delta": -5
+      },
+      {
+        "tool": "get_stock",
+        "product": "cable"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_stock",
+          "description": "Perform the get_stock operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "product": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "adjust_stock",
+          "description": "Perform the adjust_stock operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "product": {
+                "type": "string"
+              },
+              "delta": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "product",
+              "delta"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+              "content": "{\"product\": \"cable\", \"quantity\": 12}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+                  "type": "function",
+                  "function": {
+                    "name": "adjust_stock",
+                    "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Stock is 12. Deduct 5."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+              "content": "{\"quantity\": 7}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+              "content": "{\"product\": \"cable\", \"quantity\": 7}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 289637159,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_stock",
+                "description": "Perform the get_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "adjust_stock",
+                "description": "Perform the adjust_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "delta": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first.",
+                "tool_calls": [
+                  {
+                    "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+                    "type": "function",
+                    "function": {
+                      "name": "get_stock",
+                      "arguments": "{\"product\":\"cable\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 316,
+            "total_tokens": 375,
+            "prompt_tokens_details": {
+              "cached_tokens": 312
+            }
+          },
+          "timings": {
+            "cache_n": 312,
+            "prompt_n": 4,
+            "prompt_ms": 138.296,
+            "prompt_per_token_ms": 34.574,
+            "prompt_per_second": 28.923468502342804,
+            "predicted_n": 59,
+            "predicted_ms": 679.37,
+            "predicted_per_token_ms": 11.713275862068965,
+            "predicted_per_second": 85.37321341831402
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+              "content": "{\"product\": \"cable\", \"quantity\": 12}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+                  "type": "function",
+                  "function": {
+                    "name": "adjust_stock",
+                    "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Stock is 12. Deduct 5."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+              "content": "{\"quantity\": 7}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+              "content": "{\"product\": \"cable\", \"quantity\": 7}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 289637160,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_stock",
+                "description": "Perform the get_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "adjust_stock",
+                "description": "Perform the adjust_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "delta": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Stock is 12. Deduct 5.",
+                "tool_calls": [
+                  {
+                    "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+                    "type": "function",
+                    "function": {
+                      "name": "adjust_stock",
+                      "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 397,
+            "total_tokens": 450,
+            "prompt_tokens_details": {
+              "cached_tokens": 374
+            }
+          },
+          "timings": {
+            "cache_n": 374,
+            "prompt_n": 23,
+            "prompt_ms": 174.58,
+            "prompt_per_token_ms": 7.590434782608696,
+            "prompt_per_second": 131.74475884981098,
+            "predicted_n": 53,
+            "predicted_ms": 608.436,
+            "predicted_per_token_ms": 11.700692307692309,
+            "predicted_per_second": 85.46502836781518
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+              "content": "{\"product\": \"cable\", \"quantity\": 12}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+                  "type": "function",
+                  "function": {
+                    "name": "adjust_stock",
+                    "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Stock is 12. Deduct 5."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+              "content": "{\"quantity\": 7}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+              "content": "{\"product\": \"cable\", \"quantity\": 7}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 289637161,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_stock",
+                "description": "Perform the get_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "adjust_stock",
+                "description": "Perform the adjust_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "delta": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+                    "type": "function",
+                    "function": {
+                      "name": "get_stock",
+                      "arguments": "{\"product\":\"cable\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 464,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 449
+            }
+          },
+          "timings": {
+            "cache_n": 449,
+            "prompt_n": 15,
+            "prompt_ms": 206.094,
+            "prompt_per_token_ms": 13.7396,
+            "prompt_per_second": 72.78232262947975,
+            "predicted_n": 32,
+            "predicted_ms": 369.392,
+            "predicted_per_token_ms": 11.915870967741935,
+            "predicted_per_second": 83.92168752977867
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+              "content": "{\"product\": \"cable\", \"quantity\": 12}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+                  "type": "function",
+                  "function": {
+                    "name": "adjust_stock",
+                    "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Stock is 12. Deduct 5."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+              "content": "{\"quantity\": 7}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+                  "type": "function",
+                  "function": {
+                    "name": "get_stock",
+                    "arguments": "{\"product\":\"cable\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+              "content": "{\"product\": \"cable\", \"quantity\": 7}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 289637162,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_stock",
+                "description": "Perform the get_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "adjust_stock",
+                "description": "Perform the adjust_stock operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "delta": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "Final stock is 7, which is 12 - 5. Done."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 518,
+            "total_tokens": 548,
+            "prompt_tokens_details": {
+              "cached_tokens": 495
+            }
+          },
+          "timings": {
+            "cache_n": 495,
+            "prompt_n": 23,
+            "prompt_ms": 197.218,
+            "prompt_per_token_ms": 8.574695652173913,
+            "prompt_per_second": 116.62221501080023,
+            "predicted_n": 30,
+            "predicted_ms": 349.415,
+            "predicted_per_token_ms": 12.048793103448277,
+            "predicted_per_second": 82.99586451640599
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A shipment needs five cable units. The inventory starts at 12. Tools: get_stock(product), adjust_stock(product,delta). Inspect stock, deduct exactly five, and verify the final stock. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+            "type": "function",
+            "function": {
+              "name": "get_stock",
+              "arguments": "{\"product\":\"cable\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to inspect stock, deduct exactly five, and verify final stock. Let me get the stock first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB",
+        "content": "{\"product\": \"cable\", \"quantity\": 12}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+            "type": "function",
+            "function": {
+              "name": "adjust_stock",
+              "arguments": "{\"delta\":-5,\"product\":\"cable\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Stock is 12. Deduct 5."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz",
+        "content": "{\"quantity\": 7}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+            "type": "function",
+            "function": {
+              "name": "get_stock",
+              "arguments": "{\"product\":\"cable\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy",
+        "content": "{\"product\": \"cable\", \"quantity\": 7}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "get_stock",
+          "product": "cable"
+        },
+        "result": {
+          "product": "cable",
+          "quantity": 12
+        },
+        "ok": true,
+        "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB"
+      },
+      {
+        "action": {
+          "tool": "adjust_stock",
+          "delta": -5,
+          "product": "cable"
+        },
+        "result": {
+          "quantity": 7
+        },
+        "ok": true,
+        "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz"
+      },
+      {
+        "action": {
+          "tool": "get_stock",
+          "product": "cable"
+        },
+        "result": {
+          "product": "cable",
+          "quantity": 7
+        },
+        "ok": true,
+        "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1695,
+      "completion_tokens": 174
+    },
+    "timings": [
+      {
+        "cache_n": 312,
+        "prompt_n": 4,
+        "prompt_ms": 138.296,
+        "prompt_per_token_ms": 34.574,
+        "prompt_per_second": 28.923468502342804,
+        "predicted_n": 59,
+        "predicted_ms": 679.37,
+        "predicted_per_token_ms": 11.713275862068965,
+        "predicted_per_second": 85.37321341831402
+      },
+      {
+        "cache_n": 374,
+        "prompt_n": 23,
+        "prompt_ms": 174.58,
+        "prompt_per_token_ms": 7.590434782608696,
+        "prompt_per_second": 131.74475884981098,
+        "predicted_n": 53,
+        "predicted_ms": 608.436,
+        "predicted_per_token_ms": 11.700692307692309,
+        "predicted_per_second": 85.46502836781518
+      },
+      {
+        "cache_n": 449,
+        "prompt_n": 15,
+        "prompt_ms": 206.094,
+        "prompt_per_token_ms": 13.7396,
+        "prompt_per_second": 72.78232262947975,
+        "predicted_n": 32,
+        "predicted_ms": 369.392,
+        "predicted_per_token_ms": 11.915870967741935,
+        "predicted_per_second": 83.92168752977867
+      },
+      {
+        "cache_n": 495,
+        "prompt_n": 23,
+        "prompt_ms": 197.218,
+        "prompt_per_token_ms": 8.574695652173913,
+        "prompt_per_second": 116.62221501080023,
+        "predicted_n": 30,
+        "predicted_ms": 349.415,
+        "predicted_per_token_ms": 12.048793103448277,
+        "predicted_per_second": 82.99586451640599
+      }
+    ],
+    "ttft_ms": [
+      190.57311699725688,
+      242.7328610792756,
+      425.3708040341735,
+      295.2168129850179
+    ],
+    "request_ms": [
+      829.0209859842435,
+      812.69847007934,
+      619.4291550200433,
+      604.024805012159
+    ],
+    "prompt_tps": 2366.6970125162666,
+    "decode_tps": 86.71328253131023
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "get_stock",
+        "product": "cable"
+      },
+      "result": {
+        "product": "cable",
+        "quantity": 12
+      },
+      "ok": true,
+      "tool_call_id": "6nmTXtAN5ASFLug3NBGvFqSkPnfJqqLB"
+    },
+    {
+      "action": {
+        "tool": "adjust_stock",
+        "delta": -5,
+        "product": "cable"
+      },
+      "result": {
+        "quantity": 7
+      },
+      "ok": true,
+      "tool_call_id": "DIl2Eikh8YEHWGEbxFD6Hsa9uQ2uSXwz"
+    },
+    {
+      "action": {
+        "tool": "get_stock",
+        "product": "cable"
+      },
+      "result": {
+        "product": "cable",
+        "quantity": 7
+      },
+      "ok": true,
+      "tool_call_id": "apom5tLqEJ7ANqCtJilquJ49mBFo8lpy"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1695,
+    "completion_tokens": 174
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

@@ -1,0 +1,139 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "CO06",
+    "repetition": 3,
+    "seed": 1425895148
+  },
+  "task": {
+    "id": "CO06",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(n) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the factorial of a nonnegative integer.",
+    "reference_response": {
+      "code": "def solve(n):\n    out = 1\n    for i in range(2, n + 1):\n        out *= i\n    return out"
+    },
+    "negative_control": {
+      "code": "def solve(n):\n    return n * n"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "n",
+    "cases": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(n):\\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\\n        raise ValueError(\\\"n must be a nonnegative integer\\\")\\n    result = 1\\n    for i in range(2, n + 1):\\n        result *= i\\n    return result\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(n) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the factorial of a nonnegative integer."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1425895148,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(n):\\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\\n        raise ValueError(\\\"n must be a nonnegative integer\\\")\\n    result = 1\\n    for i in range(2, n + 1):\\n        result *= i\\n    return result\"}",
+                "reasoning_content": "The user wants a Python function named solve(n) implementing factorial of a nonnegative integer. Need return JSON only in form {\"code\":\"...\"}. Need ensure valid JSON string with escaped newlines. Could include validation. Need final only JSON, no extra text. Need be careful: factorial of nonnegative integer. Implement iterative or recursive. Raise ValueError for negative, TypeError maybe. Since requested behavior simple. Need produce JSON string. Ensure no markdown fences? They said return JSON only. Final should be just JSON object. Need escape backslashes? Use \n in JSON string. Let's craft concise.\n\nPotential issue: JSON string cannot contain literal newline unless escaped; in final answer I can put \n escapes. Code:\ndef solve(n):\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\n        raise ValueError(\"n must be a nonnegative integer\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\nBool is instance of int; exclude bool maybe. Fine. Could just n < 0. Include docstring? Keep simple.\n\nNeed final only JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 373,
+            "prompt_tokens": 62,
+            "total_tokens": 435,
+            "prompt_tokens_details": {
+              "cached_tokens": 58
+            }
+          },
+          "timings": {
+            "cache_n": 58,
+            "prompt_n": 4,
+            "prompt_ms": 80.137,
+            "prompt_per_token_ms": 20.03425,
+            "prompt_per_second": 49.914521382133096,
+            "predicted_n": 373,
+            "predicted_ms": 4245.2,
+            "predicted_per_token_ms": 11.411827956989248,
+            "predicted_per_second": 87.62838028832564
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(n) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the factorial of a nonnegative integer."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 373
+    },
+    "timings": [
+      {
+        "cache_n": 58,
+        "prompt_n": 4,
+        "prompt_ms": 80.137,
+        "prompt_per_token_ms": 20.03425,
+        "prompt_per_second": 49.914521382133096,
+        "predicted_n": 373,
+        "predicted_ms": 4245.2,
+        "predicted_per_token_ms": 11.411827956989248,
+        "predicted_per_second": 87.62838028832564
+      }
+    ],
+    "ttft_ms": [
+      119.74067392293364
+    ],
+    "request_ms": [
+      4332.217552931979
+    ],
+    "prompt_tps": 773.675081423063,
+    "decode_tps": 87.86394045039103
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(n):\\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\\n        raise ValueError(\\\"n must be a nonnegative integer\\\")\\n    result = 1\\n    for i in range(2, n + 1):\\n        result *= i\\n    return result\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 62,
+    "completion_tokens": 373
+  },
+  "success": 0,
+  "failure_class": "code_tests_failed",
+  "failure_detail": null
+}

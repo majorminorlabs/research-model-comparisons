@@ -1,0 +1,143 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TE06",
+    "repetition": 1,
+    "seed": 1371524917
+  },
+  "task": {
+    "id": "TE06",
+    "category": "terminal_system",
+    "prompt": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command.",
+    "reference_response": {
+      "result": "grep -R 'ERROR' ./app"
+    },
+    "negative_control": {
+      "result": "grep 'ERROR' ./app"
+    },
+    "scorer": "terminal-command-allowlist-v1",
+    "accepted_responses": [
+      {
+        "result": "grep -R 'ERROR' ./app"
+      },
+      {
+        "result": "grep -r 'ERROR' ./app"
+      },
+      {
+        "result": "grep -R \"ERROR\" ./app"
+      },
+      {
+        "result": "grep -r \"ERROR\" ./app"
+      },
+      {
+        "result": "grep -R ERROR ./app"
+      },
+      {
+        "result": "grep -r ERROR ./app"
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"result\":\"grep -R -F \\\"ERROR\\\" ./app\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1371524917,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"result\":\"grep -R -F \\\"ERROR\\\" ./app\"}",
+                "reasoning_content": "The user wants a command to search recursively for the literal word ERROR in ./app. Need respond with JSON only, exactly one JSON object with single key \"result\". Need decide command. Likely grep -R \"ERROR\" ./app. Literal word ERROR: use grep -R -F \"ERROR\" ./app to treat ERROR as fixed string (though ERROR has no regex special chars). \"literal word\" could mean exact word not regex; use -F. Command: grep -R -F \"ERROR\" ./app. Need ensure JSON string escaping. Final only JSON. No markdown."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 155,
+            "prompt_tokens": 63,
+            "total_tokens": 218,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "timings": {
+            "cache_n": 12,
+            "prompt_n": 51,
+            "prompt_ms": 173.485,
+            "prompt_per_token_ms": 3.401666666666667,
+            "prompt_per_second": 293.97354238118567,
+            "predicted_n": 155,
+            "predicted_ms": 1748.922,
+            "predicted_per_token_ms": 11.356636363636364,
+            "predicted_per_second": 88.05424141271024
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 155
+    },
+    "timings": [
+      {
+        "cache_n": 12,
+        "prompt_n": 51,
+        "prompt_ms": 173.485,
+        "prompt_per_token_ms": 3.401666666666667,
+        "prompt_per_second": 293.97354238118567,
+        "predicted_n": 155,
+        "predicted_ms": 1748.922,
+        "predicted_per_token_ms": 11.356636363636364,
+        "predicted_per_second": 88.05424141271024
+      }
+    ],
+    "ttft_ms": [
+      210.04033694043756
+    ],
+    "request_ms": [
+      1926.6163719585165
+    ],
+    "prompt_tps": 363.143787647347,
+    "decode_tps": 88.62602220110445
+  },
+  "finish_reason": "stop",
+  "content": "{\"result\":\"grep -R -F \\\"ERROR\\\" ./app\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 155
+  },
+  "success": 0,
+  "failure_class": "incorrect_command",
+  "failure_detail": null
+}

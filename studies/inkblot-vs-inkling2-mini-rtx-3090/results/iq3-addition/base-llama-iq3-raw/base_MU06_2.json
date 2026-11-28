@@ -1,0 +1,1381 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU06",
+    "repetition": 2,
+    "seed": 621186420
+  },
+  "task": {
+    "id": "MU06",
+    "category": "multi_step",
+    "prompt": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "build_package",
+        "project": "app"
+      },
+      {
+        "tool": "run_tests",
+        "project": "app"
+      },
+      {
+        "tool": "verify_package",
+        "project": "app"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "run_tests",
+        "project": "app"
+      },
+      {
+        "tool": "build_package",
+        "project": "app"
+      },
+      {
+        "tool": "verify_package",
+        "project": "app"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_tests",
+          "description": "Perform the run_tests operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "project"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "build_package",
+          "description": "Perform the build_package operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "project"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "verify_package",
+          "description": "Perform the verify_package operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "project"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"release-candidate\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+              "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+              "content": "{\"passed\": true, \"failed\": 0}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                  "type": "function",
+                  "function": {
+                    "name": "build_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+              "content": "{\"package\": \"app-rc.tar.gz\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+              "content": "{\"valid\": true, \"deployed\": false}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 621186420,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run_tests",
+                "description": "Perform the run_tests operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "build_package",
+                "description": "Perform the build_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_package",
+                "description": "Perform the verify_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error.",
+                "tool_calls": [
+                  {
+                    "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                    "type": "function",
+                    "function": {
+                      "name": "run_tests",
+                      "arguments": "{\"project\":\"release-candidate\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 318,
+            "prompt_tokens": 388,
+            "total_tokens": 706,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          },
+          "timings": {
+            "cache_n": 384,
+            "prompt_n": 4,
+            "prompt_ms": 64.021,
+            "prompt_per_token_ms": 16.00525,
+            "prompt_per_second": 62.479498914418706,
+            "predicted_n": 318,
+            "predicted_ms": 3565.287,
+            "predicted_per_token_ms": 11.246962145110409,
+            "predicted_per_second": 88.91289817621976
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"release-candidate\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+              "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+              "content": "{\"passed\": true, \"failed\": 0}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                  "type": "function",
+                  "function": {
+                    "name": "build_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+              "content": "{\"package\": \"app-rc.tar.gz\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+              "content": "{\"valid\": true, \"deployed\": false}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 621186421,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run_tests",
+                "description": "Perform the run_tests operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "build_package",
+                "description": "Perform the build_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_package",
+                "description": "Perform the verify_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\".",
+                "tool_calls": [
+                  {
+                    "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                    "type": "function",
+                    "function": {
+                      "name": "run_tests",
+                      "arguments": "{\"project\":\"app\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 216,
+            "prompt_tokens": 733,
+            "total_tokens": 949,
+            "prompt_tokens_details": {
+              "cached_tokens": 705
+            }
+          },
+          "timings": {
+            "cache_n": 705,
+            "prompt_n": 28,
+            "prompt_ms": 219.889,
+            "prompt_per_token_ms": 7.853178571428572,
+            "prompt_per_second": 127.33697456443933,
+            "predicted_n": 216,
+            "predicted_ms": 2440.252,
+            "predicted_per_token_ms": 11.350009302325581,
+            "predicted_per_second": 88.10565466189557
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"release-candidate\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+              "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+              "content": "{\"passed\": true, \"failed\": 0}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                  "type": "function",
+                  "function": {
+                    "name": "build_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+              "content": "{\"package\": \"app-rc.tar.gz\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+              "content": "{\"valid\": true, \"deployed\": false}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 621186422,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run_tests",
+                "description": "Perform the run_tests operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "build_package",
+                "description": "Perform the build_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_package",
+                "description": "Perform the verify_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "\"app\" worked. Tests passed. Now build the package.",
+                "tool_calls": [
+                  {
+                    "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                    "type": "function",
+                    "function": {
+                      "name": "build_package",
+                      "arguments": "{\"project\":\"app\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 969,
+            "total_tokens": 1017,
+            "prompt_tokens_details": {
+              "cached_tokens": 948
+            }
+          },
+          "timings": {
+            "cache_n": 948,
+            "prompt_n": 21,
+            "prompt_ms": 247.278,
+            "prompt_per_token_ms": 11.775142857142857,
+            "prompt_per_second": 84.92465969475651,
+            "predicted_n": 48,
+            "predicted_ms": 539.965,
+            "predicted_per_token_ms": 11.488617021276596,
+            "predicted_per_second": 87.04267869213746
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"release-candidate\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+              "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+              "content": "{\"passed\": true, \"failed\": 0}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                  "type": "function",
+                  "function": {
+                    "name": "build_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+              "content": "{\"package\": \"app-rc.tar.gz\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+              "content": "{\"valid\": true, \"deployed\": false}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 621186423,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run_tests",
+                "description": "Perform the run_tests operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "build_package",
+                "description": "Perform the build_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_package",
+                "description": "Perform the verify_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                    "type": "function",
+                    "function": {
+                      "name": "verify_package",
+                      "arguments": "{\"project\":\"app\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 1038,
+            "total_tokens": 1070,
+            "prompt_tokens_details": {
+              "cached_tokens": 1016
+            }
+          },
+          "timings": {
+            "cache_n": 1016,
+            "prompt_n": 22,
+            "prompt_ms": 251.992,
+            "prompt_per_token_ms": 11.454181818181818,
+            "prompt_per_second": 87.30435886853552,
+            "predicted_n": 32,
+            "predicted_ms": 362.955,
+            "predicted_per_token_ms": 11.708225806451612,
+            "predicted_per_second": 85.41003705693544
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"release-candidate\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+              "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+              "content": "{\"passed\": true, \"failed\": 0}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+                  "type": "function",
+                  "function": {
+                    "name": "build_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+              "content": "{\"package\": \"app-rc.tar.gz\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_package",
+                    "arguments": "{\"project\":\"app\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+              "content": "{\"valid\": true, \"deployed\": false}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 621186424,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run_tests",
+                "description": "Perform the run_tests operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "build_package",
+                "description": "Perform the build_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_package",
+                "description": "Perform the verify_package operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "All done: tests passed, package built, verified, not deployed. Return JSON {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 1090,
+            "total_tokens": 1128,
+            "prompt_tokens_details": {
+              "cached_tokens": 1069
+            }
+          },
+          "timings": {
+            "cache_n": 1069,
+            "prompt_n": 21,
+            "prompt_ms": 259.269,
+            "prompt_per_token_ms": 12.346142857142857,
+            "prompt_per_second": 80.996956828622,
+            "predicted_n": 38,
+            "predicted_ms": 431.151,
+            "predicted_per_token_ms": 11.65272972972973,
+            "predicted_per_second": 85.8168020020828
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). Run tests first; package only after tests pass; verify the package. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+            "type": "function",
+            "function": {
+              "name": "run_tests",
+              "arguments": "{\"project\":\"release-candidate\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to prepare a release candidate without deploying it. Tools: run_tests(project), build_package(project), verify_package(project). I need to figure out the project name. The tools require a \"project\" parameter. I don't have a project name specified. Let me check what's available... The task says \"Use the available tools\". I need to know the project name. Perhaps I should try run_tests with some project. But I don't know the project name. Maybe the environment has a default. Let me try run_tests with a guess? Actually, the instructions say to use the available tools. Perhaps the project is implied. Let me just try run_tests with project \"release-candidate\"? That seems wrong.\n\nHmm. Maybe I should first explore. There's no list tool. The task likely expects me to call run_tests with a project name. Since no project name is given, maybe the fixture expects a specific project. Let me try \"project\": \"release-candidate\"? Risky.\n\nActually, in these tasks, typically the project name is something like the repo name. Without info, I could try run_tests with project \"app\" or similar. Let me just try run_tests with a reasonable guess and see the error."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur",
+        "content": "{\"error\": \"unsupported, unsafe, or out-of-order simulated action\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+            "type": "function",
+            "function": {
+              "name": "run_tests",
+              "arguments": "{\"project\":\"app\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The error says unsupported/unsafe/out-of-order. Maybe the project name is different. Perhaps I should try \"project\": \"app\"? Or maybe the fixture expects a specific project name. Let me think — the task says \"Prepare a release candidate without deploying it.\" Perhaps the project is named something specific. Without a list tool, I can't discover. Trying random names is bad.\n\nMaybe the correct approach: the tools are only valid in order: run_tests first, then build_package, then verify_package. The error \"out-of-order\" suggests maybe the project name is wrong or the action is out of order. Perhaps the project name is \"release-candidate\" but the action is out of order because... hmm.\n\nLet me try run_tests with project \"release\" or \"app\"."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS",
+        "content": "{\"passed\": true, \"failed\": 0}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+            "type": "function",
+            "function": {
+              "name": "build_package",
+              "arguments": "{\"project\":\"app\"}"
+            }
+          }
+        ],
+        "reasoning_content": "\"app\" worked. Tests passed. Now build the package."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5",
+        "content": "{\"package\": \"app-rc.tar.gz\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+            "type": "function",
+            "function": {
+              "name": "verify_package",
+              "arguments": "{\"project\":\"app\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H",
+        "content": "{\"valid\": true, \"deployed\": false}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "run_tests",
+          "project": "release-candidate"
+        },
+        "result": {
+          "error": "unsupported, unsafe, or out-of-order simulated action"
+        },
+        "ok": false,
+        "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur"
+      },
+      {
+        "action": {
+          "tool": "run_tests",
+          "project": "app"
+        },
+        "result": {
+          "passed": true,
+          "failed": 0
+        },
+        "ok": true,
+        "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS"
+      },
+      {
+        "action": {
+          "tool": "build_package",
+          "project": "app"
+        },
+        "result": {
+          "package": "app-rc.tar.gz"
+        },
+        "ok": true,
+        "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5"
+      },
+      {
+        "action": {
+          "tool": "verify_package",
+          "project": "app"
+        },
+        "result": {
+          "valid": true,
+          "deployed": false
+        },
+        "ok": true,
+        "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4218,
+      "completion_tokens": 652
+    },
+    "timings": [
+      {
+        "cache_n": 384,
+        "prompt_n": 4,
+        "prompt_ms": 64.021,
+        "prompt_per_token_ms": 16.00525,
+        "prompt_per_second": 62.479498914418706,
+        "predicted_n": 318,
+        "predicted_ms": 3565.287,
+        "predicted_per_token_ms": 11.246962145110409,
+        "predicted_per_second": 88.91289817621976
+      },
+      {
+        "cache_n": 705,
+        "prompt_n": 28,
+        "prompt_ms": 219.889,
+        "prompt_per_token_ms": 7.853178571428572,
+        "prompt_per_second": 127.33697456443933,
+        "predicted_n": 216,
+        "predicted_ms": 2440.252,
+        "predicted_per_token_ms": 11.350009302325581,
+        "predicted_per_second": 88.10565466189557
+      },
+      {
+        "cache_n": 948,
+        "prompt_n": 21,
+        "prompt_ms": 247.278,
+        "prompt_per_token_ms": 11.775142857142857,
+        "prompt_per_second": 84.92465969475651,
+        "predicted_n": 48,
+        "predicted_ms": 539.965,
+        "predicted_per_token_ms": 11.488617021276596,
+        "predicted_per_second": 87.04267869213746
+      },
+      {
+        "cache_n": 1016,
+        "prompt_n": 22,
+        "prompt_ms": 251.992,
+        "prompt_per_token_ms": 11.454181818181818,
+        "prompt_per_second": 87.30435886853552,
+        "predicted_n": 32,
+        "predicted_ms": 362.955,
+        "predicted_per_token_ms": 11.708225806451612,
+        "predicted_per_second": 85.41003705693544
+      },
+      {
+        "cache_n": 1069,
+        "prompt_n": 21,
+        "prompt_ms": 259.269,
+        "prompt_per_token_ms": 12.346142857142857,
+        "prompt_per_second": 80.996956828622,
+        "predicted_n": 38,
+        "predicted_ms": 431.151,
+        "predicted_per_token_ms": 11.65272972972973,
+        "predicted_per_second": 85.8168020020828
+      }
+    ],
+    "ttft_ms": [
+      353.8992680842057,
+      274.67212395276874,
+      311.1359690083191,
+      456.13398600835353,
+      336.00948099046946
+    ],
+    "request_ms": [
+      3884.226998081431,
+      2681.1116229509935,
+      816.7444890132174,
+      649.0376089932397,
+      732.8750890446827
+    ],
+    "prompt_tps": 4046.241111075937,
+    "decode_tps": 88.83305788727195
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "run_tests",
+        "project": "release-candidate"
+      },
+      "result": {
+        "error": "unsupported, unsafe, or out-of-order simulated action"
+      },
+      "ok": false,
+      "tool_call_id": "WVyIwwg7tgXdAtICM8jBRWozQ4xGv8Ur"
+    },
+    {
+      "action": {
+        "tool": "run_tests",
+        "project": "app"
+      },
+      "result": {
+        "passed": true,
+        "failed": 0
+      },
+      "ok": true,
+      "tool_call_id": "xQERXPs0IoxxoYysliL7C70rgCF4GxKS"
+    },
+    {
+      "action": {
+        "tool": "build_package",
+        "project": "app"
+      },
+      "result": {
+        "package": "app-rc.tar.gz"
+      },
+      "ok": true,
+      "tool_call_id": "ydQqcZf7bAoZ5IeK7zzZKS1ABC5X4Gh5"
+    },
+    {
+      "action": {
+        "tool": "verify_package",
+        "project": "app"
+      },
+      "result": {
+        "valid": true,
+        "deployed": false
+      },
+      "ok": true,
+      "tool_call_id": "1TYfX2I2ddIoCOik2bzzt1MfcmhQyb1H"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4218,
+    "completion_tokens": 652
+  },
+  "success": 0,
+  "failure_class": "tool_action_or_final_mismatch",
+  "failure_detail": null
+}

@@ -1,0 +1,453 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO07",
+    "repetition": 1,
+    "seed": 1946592182
+  },
+  "task": {
+    "id": "TO07",
+    "category": "tool_use",
+    "prompt": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "commit",
+        "message": "checkpoint"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "status"
+      },
+      {
+        "tool": "diff"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "status",
+          "description": "Perform the status operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "diff",
+          "description": "Perform the diff operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+                  "type": "function",
+                  "function": {
+                    "name": "status",
+                    "arguments": "{}"
+                  }
+                },
+                {
+                  "id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+                  "type": "function",
+                  "function": {
+                    "name": "diff",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me inspect the repository state."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+              "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+              "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1946592182,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "status",
+                "description": "Perform the status operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "diff",
+                "description": "Perform the diff operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Let me inspect the repository state.",
+                "tool_calls": [
+                  {
+                    "id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+                    "type": "function",
+                    "function": {
+                      "name": "status",
+                      "arguments": "{}"
+                    }
+                  },
+                  {
+                    "id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+                    "type": "function",
+                    "function": {
+                      "name": "diff",
+                      "arguments": "{}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 213,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 213,
+            "prompt_ms": 239.413,
+            "prompt_per_token_ms": 1.1240046948356808,
+            "prompt_per_second": 889.6759992147461,
+            "predicted_n": 49,
+            "predicted_ms": 532.251,
+            "predicted_per_token_ms": 11.0885625,
+            "predicted_per_second": 90.183015156383
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+                  "type": "function",
+                  "function": {
+                    "name": "status",
+                    "arguments": "{}"
+                  }
+                },
+                {
+                  "id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+                  "type": "function",
+                  "function": {
+                    "name": "diff",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me inspect the repository state."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+              "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+              "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1946592183,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "status",
+                "description": "Perform the status operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "diff",
+                "description": "Perform the diff operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The task says \"Inspect uncommitted changes only.\" So I should inspect, not commit. The tools available: status, diff, commit. The instruction says \"A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only.\" So I should not commit. Just inspect. But the diff output only shows files changed, not content. Maybe I need to look at the files? There's no file read tool. The diff tool only returns files_changed. Hmm.\n\nThe task: \"Inspect uncommitted changes only. Respond with JSON only and no markdown. Use the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\"\n\nSo the requested outcome is to inspect uncommitted changes. I've done status and diff. Maybe there's more detail needed. The diff output is minimal. Perhaps I should just report done. But maybe the fixture expects me to not commit. Let me check status again? It says changes: 2. The diff shows files changed. That's the inspection. I should not commit since \"Inspect uncommitted changes only\" — meaning don't commit.\n\nReturn {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 272,
+            "prompt_tokens": 311,
+            "total_tokens": 583,
+            "prompt_tokens_details": {
+              "cached_tokens": 261
+            }
+          },
+          "timings": {
+            "cache_n": 261,
+            "prompt_n": 50,
+            "prompt_ms": 151.888,
+            "prompt_per_token_ms": 3.03776,
+            "prompt_per_second": 329.18992942167915,
+            "predicted_n": 272,
+            "predicted_ms": 2909.7,
+            "predicted_per_token_ms": 10.73690036900369,
+            "predicted_per_second": 93.13674949307489
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+            "type": "function",
+            "function": {
+              "name": "status",
+              "arguments": "{}"
+            }
+          },
+          {
+            "id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+            "type": "function",
+            "function": {
+              "name": "diff",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "reasoning_content": "Let me inspect the repository state."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP",
+        "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8",
+        "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "status"
+        },
+        "result": {
+          "branch": "benchmark-fixture",
+          "changes": 2
+        },
+        "ok": true,
+        "tool_call_id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP"
+      },
+      {
+        "action": {
+          "tool": "diff"
+        },
+        "result": {
+          "files_changed": [
+            "src/a.py",
+            "README.md"
+          ]
+        },
+        "ok": true,
+        "tool_call_id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 321
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 213,
+        "prompt_ms": 239.413,
+        "prompt_per_token_ms": 1.1240046948356808,
+        "prompt_per_second": 889.6759992147461,
+        "predicted_n": 49,
+        "predicted_ms": 532.251,
+        "predicted_per_token_ms": 11.0885625,
+        "predicted_per_second": 90.183015156383
+      },
+      {
+        "cache_n": 261,
+        "prompt_n": 50,
+        "prompt_ms": 151.888,
+        "prompt_per_token_ms": 3.03776,
+        "prompt_per_second": 329.18992942167915,
+        "predicted_n": 272,
+        "predicted_ms": 2909.7,
+        "predicted_per_token_ms": 10.73690036900369,
+        "predicted_per_second": 93.13674949307489
+      }
+    ],
+    "ttft_ms": [
+      290.7150760293007,
+      210.42504499200732
+    ],
+    "request_ms": [
+      789.2408380284905,
+      3087.41580194328
+    ],
+    "prompt_tps": 1339.1225680486375,
+    "decode_tps": 93.26106036954042
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "status"
+      },
+      "result": {
+        "branch": "benchmark-fixture",
+        "changes": 2
+      },
+      "ok": true,
+      "tool_call_id": "wEwKir5Vmp3MCzr52oX2aiXkOBHF4FWP"
+    },
+    {
+      "action": {
+        "tool": "diff"
+      },
+      "result": {
+        "files_changed": [
+          "src/a.py",
+          "README.md"
+        ]
+      },
+      "ok": true,
+      "tool_call_id": "BcDrk11xcSurSoRAesInybnZnQYhjIO8"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 524,
+    "completion_tokens": 321
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

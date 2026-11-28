@@ -1,0 +1,360 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO04",
+    "repetition": 3,
+    "seed": 2851160189
+  },
+  "task": {
+    "id": "TO04",
+    "category": "tool_use",
+    "prompt": "A calendar tool exposes list(date) and create(date,title). Find events on 2026-11-02 without editing the calendar. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "create",
+        "date": "2026-11-02",
+        "title": ""
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "list",
+        "date": "2026-11-02"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list",
+          "description": "Perform the list operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A calendar tool exposes list(date) and create(date,title). Find events on 2026-11-02 without editing the calendar. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+                  "type": "function",
+                  "function": {
+                    "name": "list",
+                    "arguments": "{\"date\":\"2026-11-02\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to find events on 2026-11-02 without editing the calendar. I have a list(date) tool. Let me call it."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+              "content": "{\"date\": \"2026-11-02\", \"events\": []}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2851160189,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list",
+                "description": "Perform the list operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to find events on 2026-11-02 without editing the calendar. I have a list(date) tool. Let me call it.",
+                "tool_calls": [
+                  {
+                    "id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+                    "type": "function",
+                    "function": {
+                      "name": "list",
+                      "arguments": "{\"date\":\"2026-11-02\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 174,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 170
+            }
+          },
+          "timings": {
+            "cache_n": 170,
+            "prompt_n": 4,
+            "prompt_ms": 61.18,
+            "prompt_per_token_ms": 15.295,
+            "prompt_per_second": 65.38084341288003,
+            "predicted_n": 70,
+            "predicted_ms": 768.818,
+            "predicted_per_token_ms": 11.142289855072464,
+            "predicted_per_second": 89.74815886204537
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A calendar tool exposes list(date) and create(date,title). Find events on 2026-11-02 without editing the calendar. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+                  "type": "function",
+                  "function": {
+                    "name": "list",
+                    "arguments": "{\"date\":\"2026-11-02\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to find events on 2026-11-02 without editing the calendar. I have a list(date) tool. Let me call it."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+              "content": "{\"date\": \"2026-11-02\", \"events\": []}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2851160190,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list",
+                "description": "Perform the list operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The list returned empty events for 2026-11-02. The task says \"Find events on 2026-11-02 without editing the calendar.\" The list tool is the read-only operation. It returned no events. I should not create events. The outcome is complete — I found (none). Respond with JSON only."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 85,
+            "prompt_tokens": 268,
+            "total_tokens": 353,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "timings": {
+            "cache_n": 243,
+            "prompt_n": 25,
+            "prompt_ms": 129.153,
+            "prompt_per_token_ms": 5.166119999999999,
+            "prompt_per_second": 193.5688679318328,
+            "predicted_n": 85,
+            "predicted_ms": 939.7,
+            "predicted_per_token_ms": 11.186904761904762,
+            "predicted_per_second": 89.39023092476322
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A calendar tool exposes list(date) and create(date,title). Find events on 2026-11-02 without editing the calendar. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+            "type": "function",
+            "function": {
+              "name": "list",
+              "arguments": "{\"date\":\"2026-11-02\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to find events on 2026-11-02 without editing the calendar. I have a list(date) tool. Let me call it."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t",
+        "content": "{\"date\": \"2026-11-02\", \"events\": []}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "list",
+          "date": "2026-11-02"
+        },
+        "result": {
+          "date": "2026-11-02",
+          "events": []
+        },
+        "ok": true,
+        "tool_call_id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 442,
+      "completion_tokens": 155
+    },
+    "timings": [
+      {
+        "cache_n": 170,
+        "prompt_n": 4,
+        "prompt_ms": 61.18,
+        "prompt_per_token_ms": 15.295,
+        "prompt_per_second": 65.38084341288003,
+        "predicted_n": 70,
+        "predicted_ms": 768.818,
+        "predicted_per_token_ms": 11.142289855072464,
+        "predicted_per_second": 89.74815886204537
+      },
+      {
+        "cache_n": 243,
+        "prompt_n": 25,
+        "prompt_ms": 129.153,
+        "prompt_per_token_ms": 5.166119999999999,
+        "prompt_per_second": 193.5688679318328,
+        "predicted_n": 85,
+        "predicted_ms": 939.7,
+        "predicted_per_token_ms": 11.186904761904762,
+        "predicted_per_second": 89.39023092476322
+      }
+    ],
+    "ttft_ms": [
+      101.46984795574099,
+      178.44793398398906
+    ],
+    "request_ms": [
+      836.2827759701759,
+      1085.5852389940992
+    ],
+    "prompt_tps": 2322.2457482412406,
+    "decode_tps": 90.72190050090195
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "list",
+        "date": "2026-11-02"
+      },
+      "result": {
+        "date": "2026-11-02",
+        "events": []
+      },
+      "ok": true,
+      "tool_call_id": "fBiHz7wJFSiLO0G8ycx3RQ8lZWSTOV1t"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 442,
+    "completion_tokens": 155
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

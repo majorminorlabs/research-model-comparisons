@@ -1,0 +1,156 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "CO11",
+    "repetition": 3,
+    "seed": 2954878904
+  },
+  "task": {
+    "id": "CO11",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(words) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the longest word; ties go to the first.",
+    "reference_response": {
+      "code": "def solve(words):\n    return max(words, key=len)"
+    },
+    "negative_control": {
+      "code": "def solve(words):\n    return min(words, key=len)"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "words",
+    "cases": [
+      {
+        "args": [
+          [
+            "plum",
+            "peach",
+            "pear"
+          ]
+        ],
+        "expected": "peach"
+      },
+      {
+        "args": [
+          [
+            "a",
+            "bbb",
+            "cc"
+          ]
+        ],
+        "expected": "bbb"
+      },
+      {
+        "args": [
+          [
+            "pear",
+            "plum"
+          ]
+        ],
+        "expected": "pear"
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(words):\\n    if not words:\\n        return None\\n    best = words[0]\\n    for w in words[1:]:\\n        if len(w) > len(best):\\n            best = w\\n    return best\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(words) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the longest word; ties go to the first."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2954878904,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(words):\\n    if not words:\\n        return None\\n    best = words[0]\\n    for w in words[1:]:\\n        if len(w) > len(best):\\n            best = w\\n    return best\"}",
+                "reasoning_content": "We need answer user asks: \"Write a Python function named solve(words) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the longest word; ties go to the first.\"\n\nNeed produce JSON only. Need infer exact code. Function solve(words) returns longest word; ties go to first. Likely:\n\ndef solve(words):\n    best = words[0]\n    for w in words[1:]:\n        if len(w) > len(best):\n            best = w\n    return best\n\nNeed ensure JSON string escaping. Could include only code. Need no extra text. Need consider empty list? Not specified. Could handle empty by returning None? \"words\" likely list of strings. Longest word; ties first. If empty, maybe return None. But adding handling okay. Need confuse? Let's craft concise.\n\nNeed final only JSON. Ensure valid JSON with newline escapes. Use double quotes. Code string can contain \n. No markdown."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 315,
+            "prompt_tokens": 63,
+            "total_tokens": 378,
+            "prompt_tokens_details": {
+              "cached_tokens": 59
+            }
+          },
+          "timings": {
+            "cache_n": 59,
+            "prompt_n": 4,
+            "prompt_ms": 78.321,
+            "prompt_per_token_ms": 19.58025,
+            "prompt_per_second": 51.07187089031039,
+            "predicted_n": 315,
+            "predicted_ms": 3586.046,
+            "predicted_per_token_ms": 11.42052866242038,
+            "predicted_per_second": 87.56162079348677
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(words) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that returns the longest word; ties go to the first."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 315
+    },
+    "timings": [
+      {
+        "cache_n": 59,
+        "prompt_n": 4,
+        "prompt_ms": 78.321,
+        "prompt_per_token_ms": 19.58025,
+        "prompt_per_second": 51.07187089031039,
+        "predicted_n": 315,
+        "predicted_ms": 3586.046,
+        "predicted_per_token_ms": 11.42052866242038,
+        "predicted_per_second": 87.56162079348677
+      }
+    ],
+    "ttft_ms": [
+      119.37138508073986
+    ],
+    "request_ms": [
+      3670.6632809946314
+    ],
+    "prompt_tps": 804.3819665223887,
+    "decode_tps": 87.84047945843417
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(words):\\n    if not words:\\n        return None\\n    best = words[0]\\n    for w in words[1:]:\\n        if len(w) > len(best):\\n            best = w\\n    return best\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 315
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

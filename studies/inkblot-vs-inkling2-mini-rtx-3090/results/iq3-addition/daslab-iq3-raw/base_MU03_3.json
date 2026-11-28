@@ -1,0 +1,1237 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU03",
+    "repetition": 3,
+    "seed": 635055237
+  },
+  "task": {
+    "id": "MU03",
+    "category": "multi_step",
+    "prompt": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "D"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      {
+        "tool": "complete_task",
+        "id": "A"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "complete_task",
+          "description": "Perform the complete_task operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                },
+                {
+                  "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                },
+                {
+                  "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D completed. Now B and C should be completable."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 635055237,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "Let me look at the environment.",
+                "tool_calls": [
+                  {
+                    "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"A\"}"
+                    }
+                  },
+                  {
+                    "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"B\"}"
+                    }
+                  },
+                  {
+                    "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"C\"}"
+                    }
+                  },
+                  {
+                    "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"D\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 135,
+            "prompt_tokens": 197,
+            "total_tokens": 332,
+            "prompt_tokens_details": {
+              "cached_tokens": 193
+            }
+          },
+          "timings": {
+            "cache_n": 193,
+            "prompt_n": 4,
+            "prompt_ms": 102.401,
+            "prompt_per_token_ms": 25.60025,
+            "prompt_per_second": 39.06211853399869,
+            "predicted_n": 135,
+            "predicted_ms": 1447.464,
+            "predicted_per_token_ms": 10.80197014925373,
+            "predicted_per_second": 92.57570481891088
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                },
+                {
+                  "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                },
+                {
+                  "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D completed. Now B and C should be completable."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 635055238,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "D completed. Now B and C should be completable.",
+                "tool_calls": [
+                  {
+                    "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"B\"}"
+                    }
+                  },
+                  {
+                    "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"C\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 404,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 331
+            }
+          },
+          "timings": {
+            "cache_n": 331,
+            "prompt_n": 73,
+            "prompt_ms": 193.489,
+            "prompt_per_token_ms": 2.6505342465753423,
+            "prompt_per_second": 377.2824294921158,
+            "predicted_n": 78,
+            "predicted_ms": 829.569,
+            "predicted_per_token_ms": 10.773623376623377,
+            "predicted_per_second": 92.81928326637085
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                },
+                {
+                  "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                },
+                {
+                  "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D completed. Now B and C should be completable."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 635055239,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+                    "type": "function",
+                    "function": {
+                      "name": "complete_task",
+                      "arguments": "{\"id\":\"A\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 512,
+            "total_tokens": 544,
+            "prompt_tokens_details": {
+              "cached_tokens": 481
+            }
+          },
+          "timings": {
+            "cache_n": 481,
+            "prompt_n": 31,
+            "prompt_ms": 177.42,
+            "prompt_per_token_ms": 5.723225806451612,
+            "prompt_per_second": 174.72663735768234,
+            "predicted_n": 32,
+            "predicted_ms": 343.146,
+            "predicted_per_token_ms": 11.069225806451614,
+            "predicted_per_second": 90.34055474929038
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                },
+                {
+                  "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                },
+                {
+                  "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"D\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Let me look at the environment."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+              "content": "{\"error\": \"task dependency or duplicate violation\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+              "content": "{\"completed\": \"D\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"B\"}"
+                  }
+                },
+                {
+                  "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"C\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "D completed. Now B and C should be completable."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+              "content": "{\"completed\": \"B\"}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+              "content": "{\"completed\": \"C\"}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+                  "type": "function",
+                  "function": {
+                    "name": "complete_task",
+                    "arguments": "{\"id\":\"A\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+              "content": "{\"completed\": \"A\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 635055240,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "complete_task",
+                "description": "Perform the complete_task operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "All done. Return JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 559,
+            "total_tokens": 579,
+            "prompt_tokens_details": {
+              "cached_tokens": 543
+            }
+          },
+          "timings": {
+            "cache_n": 543,
+            "prompt_n": 16,
+            "prompt_ms": 174.194,
+            "prompt_per_token_ms": 10.887125,
+            "prompt_per_second": 91.85161371803852,
+            "predicted_n": 20,
+            "predicted_ms": 214.89,
+            "predicted_per_token_ms": 11.309999999999999,
+            "predicted_per_second": 88.41732979664015
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Complete project tasks. D is required by B and C; both B and C are required by A. Tool: complete_task(id). Use the available tools to complete the objective, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"A\"}"
+            }
+          },
+          {
+            "id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"B\"}"
+            }
+          },
+          {
+            "id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"C\"}"
+            }
+          },
+          {
+            "id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"D\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Let me look at the environment."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l",
+        "content": "{\"error\": \"task dependency or duplicate violation\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM",
+        "content": "{\"error\": \"task dependency or duplicate violation\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r",
+        "content": "{\"error\": \"task dependency or duplicate violation\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83",
+        "content": "{\"completed\": \"D\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"B\"}"
+            }
+          },
+          {
+            "id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"C\"}"
+            }
+          }
+        ],
+        "reasoning_content": "D completed. Now B and C should be completable."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk",
+        "content": "{\"completed\": \"B\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A",
+        "content": "{\"completed\": \"C\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+            "type": "function",
+            "function": {
+              "name": "complete_task",
+              "arguments": "{\"id\":\"A\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo",
+        "content": "{\"completed\": \"A\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "A"
+        },
+        "result": {
+          "error": "task dependency or duplicate violation"
+        },
+        "ok": false,
+        "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "B"
+        },
+        "result": {
+          "error": "task dependency or duplicate violation"
+        },
+        "ok": false,
+        "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "C"
+        },
+        "result": {
+          "error": "task dependency or duplicate violation"
+        },
+        "ok": false,
+        "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "D"
+        },
+        "result": {
+          "completed": "D"
+        },
+        "ok": true,
+        "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "B"
+        },
+        "result": {
+          "completed": "B"
+        },
+        "ok": true,
+        "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "C"
+        },
+        "result": {
+          "completed": "C"
+        },
+        "ok": true,
+        "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A"
+      },
+      {
+        "action": {
+          "tool": "complete_task",
+          "id": "A"
+        },
+        "result": {
+          "completed": "A"
+        },
+        "ok": true,
+        "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1672,
+      "completion_tokens": 265
+    },
+    "timings": [
+      {
+        "cache_n": 193,
+        "prompt_n": 4,
+        "prompt_ms": 102.401,
+        "prompt_per_token_ms": 25.60025,
+        "prompt_per_second": 39.06211853399869,
+        "predicted_n": 135,
+        "predicted_ms": 1447.464,
+        "predicted_per_token_ms": 10.80197014925373,
+        "predicted_per_second": 92.57570481891088
+      },
+      {
+        "cache_n": 331,
+        "prompt_n": 73,
+        "prompt_ms": 193.489,
+        "prompt_per_token_ms": 2.6505342465753423,
+        "prompt_per_second": 377.2824294921158,
+        "predicted_n": 78,
+        "predicted_ms": 829.569,
+        "predicted_per_token_ms": 10.773623376623377,
+        "predicted_per_second": 92.81928326637085
+      },
+      {
+        "cache_n": 481,
+        "prompt_n": 31,
+        "prompt_ms": 177.42,
+        "prompt_per_token_ms": 5.723225806451612,
+        "prompt_per_second": 174.72663735768234,
+        "predicted_n": 32,
+        "predicted_ms": 343.146,
+        "predicted_per_token_ms": 11.069225806451614,
+        "predicted_per_second": 90.34055474929038
+      },
+      {
+        "cache_n": 543,
+        "prompt_n": 16,
+        "prompt_ms": 174.194,
+        "prompt_per_token_ms": 10.887125,
+        "prompt_per_second": 91.85161371803852,
+        "predicted_n": 20,
+        "predicted_ms": 214.89,
+        "predicted_per_token_ms": 11.309999999999999,
+        "predicted_per_second": 88.41732979664015
+      }
+    ],
+    "ttft_ms": [
+      141.5850049816072,
+      250.4025800153613,
+      370.36656797863543,
+      241.33912497200072
+    ],
+    "request_ms": [
+      1556.7514880094677,
+      1046.1831039283425,
+      551.4228699030355,
+      423.5203060088679
+    ],
+    "prompt_tps": 2582.2234302799675,
+    "decode_tps": 93.47215182417077
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      "result": {
+        "error": "task dependency or duplicate violation"
+      },
+      "ok": false,
+      "tool_call_id": "26FAAuWwBHcswTGoB8tshljCbOoUXH8l"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      "result": {
+        "error": "task dependency or duplicate violation"
+      },
+      "ok": false,
+      "tool_call_id": "58wviZSB5ZffEBCdqHRDM8ocfwVB0vOM"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      "result": {
+        "error": "task dependency or duplicate violation"
+      },
+      "ok": false,
+      "tool_call_id": "bOiqi4nS7rDuQqV7kHleb0vlglgxnk9r"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "D"
+      },
+      "result": {
+        "completed": "D"
+      },
+      "ok": true,
+      "tool_call_id": "GgGjC3ge31nfrf9Euv7QzqpmI6LzHn83"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "B"
+      },
+      "result": {
+        "completed": "B"
+      },
+      "ok": true,
+      "tool_call_id": "wMpDIroDRTz11L3af8Danh4qhwmC8xzk"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "C"
+      },
+      "result": {
+        "completed": "C"
+      },
+      "ok": true,
+      "tool_call_id": "tQmRtP67CHt92O2IWvwubstx5MhXmk3A"
+    },
+    {
+      "action": {
+        "tool": "complete_task",
+        "id": "A"
+      },
+      "result": {
+        "completed": "A"
+      },
+      "ok": true,
+      "tool_call_id": "4AIJ2u6vTdrLElNdLMhyYjsR8jeixkDo"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1672,
+    "completion_tokens": 265
+  },
+  "success": 0,
+  "failure_class": "tool_action_or_final_mismatch",
+  "failure_detail": null
+}

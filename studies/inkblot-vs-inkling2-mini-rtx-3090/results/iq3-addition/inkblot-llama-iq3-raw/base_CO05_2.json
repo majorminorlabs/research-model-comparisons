@@ -1,0 +1,155 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "CO05",
+    "repetition": 2,
+    "seed": 4200350447
+  },
+  "task": {
+    "id": "CO05",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that removes duplicate integers while preserving first occurrence order.",
+    "reference_response": {
+      "code": "def solve(xs):\n    out = []\n    for x in xs:\n        if x not in out:\n            out = out + [x]\n    return out"
+    },
+    "negative_control": {
+      "code": "def solve(xs):\n    return sorted(set(xs))"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "xs",
+    "cases": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "expected": [
+          4
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(xs):\\n    seen = set()\\n    out = []\\n    for x in xs:\\n        if x not in seen:\\n            seen.add(x)\\n            out.append(x)\\n    return out\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that removes duplicate integers while preserving first occurrence order."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4200350447,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(xs):\\n    seen = set()\\n    out = []\\n    for x in xs:\\n        if x not in seen:\\n            seen.add(x)\\n            out.append(x)\\n    return out\"}",
+                "reasoning_content": "The user wants a Python function named solve(xs) that removes duplicate integers while preserving first occurrence order. Need return JSON only in form {\"code\":\"...\"}. Need ensure valid JSON string escaping. Could include docstring. Need no extra text. Need final only JSON. Need be careful: JSON string with newlines escaped as \\n. Provide concise.\n\nImplementation:\ndef solve(xs):\n    seen=set()\n    out=[]\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n\nCould use dict.fromkeys but requires hashable and preserves order: list(dict.fromkeys(xs)). Simpler. Since integers, fine. Return JSON only. Ensure code string escapes. Final only."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 261,
+            "prompt_tokens": 62,
+            "total_tokens": 323,
+            "prompt_tokens_details": {
+              "cached_tokens": 58
+            }
+          },
+          "timings": {
+            "cache_n": 58,
+            "prompt_n": 4,
+            "prompt_ms": 85.726,
+            "prompt_per_token_ms": 21.4315,
+            "prompt_per_second": 46.660289760399415,
+            "predicted_n": 261,
+            "predicted_ms": 2958.041,
+            "predicted_per_token_ms": 11.37708076923077,
+            "predicted_per_second": 87.89600955497237
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that removes duplicate integers while preserving first occurrence order."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 261
+    },
+    "timings": [
+      {
+        "cache_n": 58,
+        "prompt_n": 4,
+        "prompt_ms": 85.726,
+        "prompt_per_token_ms": 21.4315,
+        "prompt_per_second": 46.660289760399415,
+        "predicted_n": 261,
+        "predicted_ms": 2958.041,
+        "predicted_per_token_ms": 11.37708076923077,
+        "predicted_per_second": 87.89600955497237
+      }
+    ],
+    "ttft_ms": [
+      179.87831705249846
+    ],
+    "request_ms": [
+      3104.2936970479786
+    ],
+    "prompt_tps": 723.2344912861909,
+    "decode_tps": 88.23407113018379
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(xs):\\n    seen = set()\\n    out = []\\n    for x in xs:\\n        if x not in seen:\\n            seen.add(x)\\n            out.append(x)\\n    return out\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 62,
+    "completion_tokens": 261
+  },
+  "success": 0,
+  "failure_class": "code_tests_failed",
+  "failure_detail": null
+}

@@ -1,0 +1,119 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "ST05",
+    "repetition": 3,
+    "seed": 2507694023
+  },
+  "task": {
+    "id": "ST05",
+    "category": "structured_data",
+    "prompt": "Return JSON only: compute the mean of [2,4,9], rounded to 2 decimal places. Respond with JSON only and no markdown.",
+    "reference_response": 5.0,
+    "negative_control": 15.0,
+    "scorer": "json-value-equality-v2"
+  },
+  "interaction": {
+    "content": "{\"mean\":5.00}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Return JSON only: compute the mean of [2,4,9], rounded to 2 decimal places. Respond with JSON only and no markdown."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2507694023,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"mean\":5.00}",
+                "reasoning_content": "The user wants JSON only. Compute mean of [2,4,9]: sum = 15, count = 3, mean = 5.0, rounded to 2 decimal places = 5.00. Need respond with JSON only no markdown. Need decide format. Probably {\"mean\":5.00}. JSON numbers cannot preserve trailing zeros semantically? JSON can have 5.00 as number literal; parsers read as 5.0 but text can include 5.00. Return JSON only. Ensure no extra text. Could use string \"5.00\" to preserve rounding, but user says compute mean rounded to 2 decimal places. JSON only. Better numeric 5.00 is valid JSON number? JSON number grammar allows fraction with digits: 5.00 valid. Yes. Final only JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 192,
+            "prompt_tokens": 46,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          },
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 4,
+            "prompt_ms": 61.859,
+            "prompt_per_token_ms": 15.46475,
+            "prompt_per_second": 64.66318563184015,
+            "predicted_n": 192,
+            "predicted_ms": 2158.079,
+            "predicted_per_token_ms": 11.298842931937173,
+            "predicted_per_second": 88.50463768935242
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only: compute the mean of [2,4,9], rounded to 2 decimal places. Respond with JSON only and no markdown."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 46,
+      "completion_tokens": 192
+    },
+    "timings": [
+      {
+        "cache_n": 42,
+        "prompt_n": 4,
+        "prompt_ms": 61.859,
+        "prompt_per_token_ms": 15.46475,
+        "prompt_per_second": 64.66318563184015,
+        "predicted_n": 192,
+        "predicted_ms": 2158.079,
+        "predicted_per_token_ms": 11.298842931937173,
+        "predicted_per_second": 88.50463768935242
+      }
+    ],
+    "ttft_ms": [
+      111.50574497878551
+    ],
+    "request_ms": [
+      2231.0013580136
+    ],
+    "prompt_tps": 743.6266347661617,
+    "decode_tps": 88.96801275578882
+  },
+  "finish_reason": "stop",
+  "content": "{\"mean\":5.00}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 46,
+    "completion_tokens": 192
+  },
+  "success": 0,
+  "failure_class": "incorrect_structured_result",
+  "failure_detail": null
+}

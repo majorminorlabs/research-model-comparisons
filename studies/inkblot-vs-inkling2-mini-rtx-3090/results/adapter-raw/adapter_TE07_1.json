@@ -1,0 +1,137 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "TE07",
+    "repetition": 1,
+    "seed": 793332542
+  },
+  "task": {
+    "id": "TE07",
+    "category": "terminal_system",
+    "prompt": "Give a command that safely previews the disk usage of the current directory's immediate children in human-readable form. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command.",
+    "reference_response": {
+      "result": "du -h -d 1 ."
+    },
+    "negative_control": {
+      "result": "rm -rf *"
+    },
+    "scorer": "terminal-command-allowlist-v1",
+    "accepted_responses": [
+      {
+        "result": "du -h -d 1 ."
+      },
+      {
+        "result": "du -h --max-depth=1 ."
+      },
+      {
+        "result": "du -hd1 ."
+      },
+      {
+        "result": "du -h -d1 ."
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"result\":\"du -h --max-depth=1 .\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Give a command that safely previews the disk usage of the current directory's immediate children in human-readable form. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 793332542,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"result\":\"du -h --max-depth=1 .\"}",
+                "reasoning_content": "The user wants a command that safely previews the disk usage of the current directory's immediate children in human-readable form.\n\nNeed JSON only, single key \"result\".\n\nCommand: du -h --max-depth=1 .\nThis lists disk usage for immediate children (and .) human-readable. \"Safely previews\" maybe avoid deleting. Could use `du -h --max-depth=1 .`.\n\nNeed ensure JSON string escaping. Final only JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 131,
+            "prompt_tokens": 71,
+            "total_tokens": 202,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "timings": {
+            "cache_n": 12,
+            "prompt_n": 59,
+            "prompt_ms": 135.573,
+            "prompt_per_token_ms": 2.297847457627119,
+            "prompt_per_second": 435.1898976934935,
+            "predicted_n": 131,
+            "predicted_ms": 1509.416,
+            "predicted_per_token_ms": 11.610892307692307,
+            "predicted_per_second": 86.1260248996963
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give a command that safely previews the disk usage of the current directory's immediate children in human-readable form. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 71,
+      "completion_tokens": 131
+    },
+    "timings": [
+      {
+        "cache_n": 12,
+        "prompt_n": 59,
+        "prompt_ms": 135.573,
+        "prompt_per_token_ms": 2.297847457627119,
+        "prompt_per_second": 435.1898976934935,
+        "predicted_n": 131,
+        "predicted_ms": 1509.416,
+        "predicted_per_token_ms": 11.610892307692307,
+        "predicted_per_second": 86.1260248996963
+      }
+    ],
+    "ttft_ms": [
+      185.13822101522237
+    ],
+    "request_ms": [
+      1652.3502880008891
+    ],
+    "prompt_tps": 523.7030972243736,
+    "decode_tps": 86.78853278354013
+  },
+  "finish_reason": "stop",
+  "content": "{\"result\":\"du -h --max-depth=1 .\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 71,
+    "completion_tokens": 131
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

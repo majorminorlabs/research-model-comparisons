@@ -1,0 +1,377 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO08",
+    "repetition": 2,
+    "seed": 4143462784
+  },
+  "task": {
+    "id": "TO08",
+    "category": "tool_use",
+    "prompt": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-02"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-01"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "forecast",
+          "description": "Perform the forecast operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city",
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+                  "type": "function",
+                  "function": {
+                    "name": "forecast",
+                    "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to request the forecast for Oslo on 2026-12-01 using the forecast tool. Then respond with JSON only. After the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\n\nLet me call the forecast tool."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+              "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4143462784,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "forecast",
+                "description": "Perform the forecast operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to request the forecast for Oslo on 2026-12-01 using the forecast tool. Then respond with JSON only. After the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\n\nLet me call the forecast tool.",
+                "tool_calls": [
+                  {
+                    "id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+                    "type": "function",
+                    "function": {
+                      "name": "forecast",
+                      "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 102,
+            "prompt_tokens": 186,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "timings": {
+            "cache_n": 182,
+            "prompt_n": 4,
+            "prompt_ms": 59.854,
+            "prompt_per_token_ms": 14.9635,
+            "prompt_per_second": 66.82928459250844,
+            "predicted_n": 102,
+            "predicted_ms": 1096.735,
+            "predicted_per_token_ms": 10.858762376237623,
+            "predicted_per_second": 92.09152621189259
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-daslab-GSQ-RCO-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+                  "type": "function",
+                  "function": {
+                    "name": "forecast",
+                    "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to request the forecast for Oslo on 2026-12-01 using the forecast tool. Then respond with JSON only. After the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\n\nLet me call the forecast tool."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+              "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4143462785,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "forecast",
+                "description": "Perform the forecast operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The forecast tool returned the forecast. The user asked to respond with JSON only and no markdown. After the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\n\nSo I should return {\"done\":true}. But the user also said \"Respond with JSON only and no markdown.\" The requested outcome is to request the forecast. After completion, return {\"done\":true}. So final answer should be {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 324,
+            "total_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 287
+            }
+          },
+          "timings": {
+            "cache_n": 287,
+            "prompt_n": 37,
+            "prompt_ms": 163.265,
+            "prompt_per_token_ms": 4.412567567567567,
+            "prompt_per_second": 226.62542492267173,
+            "predicted_n": 116,
+            "predicted_ms": 1236.484,
+            "predicted_per_token_ms": 10.752034782608694,
+            "predicted_per_second": 93.00565150863255
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A weather tool exposes forecast(city,date). Request the forecast for Oslo on 2026-12-01. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+            "type": "function",
+            "function": {
+              "name": "forecast",
+              "arguments": "{\"city\":\"Oslo\",\"date\":\"2026-12-01\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to request the forecast for Oslo on 2026-12-01 using the forecast tool. Then respond with JSON only. After the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.\n\nLet me call the forecast tool."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W",
+        "content": "{\"city\": \"Oslo\", \"date\": \"2026-12-01\", \"forecast\": \"cloudy\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "forecast",
+          "city": "Oslo",
+          "date": "2026-12-01"
+        },
+        "result": {
+          "city": "Oslo",
+          "date": "2026-12-01",
+          "forecast": "cloudy"
+        },
+        "ok": true,
+        "tool_call_id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 510,
+      "completion_tokens": 218
+    },
+    "timings": [
+      {
+        "cache_n": 182,
+        "prompt_n": 4,
+        "prompt_ms": 59.854,
+        "prompt_per_token_ms": 14.9635,
+        "prompt_per_second": 66.82928459250844,
+        "predicted_n": 102,
+        "predicted_ms": 1096.735,
+        "predicted_per_token_ms": 10.858762376237623,
+        "predicted_per_second": 92.09152621189259
+      },
+      {
+        "cache_n": 287,
+        "prompt_n": 37,
+        "prompt_ms": 163.265,
+        "prompt_per_token_ms": 4.412567567567567,
+        "prompt_per_second": 226.62542492267173,
+        "predicted_n": 116,
+        "predicted_ms": 1236.484,
+        "predicted_per_token_ms": 10.752034782608694,
+        "predicted_per_second": 93.00565150863255
+      }
+    ],
+    "ttft_ms": [
+      153.45185797195882,
+      216.7511599836871
+    ],
+    "request_ms": [
+      1215.679362998344,
+      1419.6838400093839
+    ],
+    "prompt_tps": 2285.775751952994,
+    "decode_tps": 93.43314965290442
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "forecast",
+        "city": "Oslo",
+        "date": "2026-12-01"
+      },
+      "result": {
+        "city": "Oslo",
+        "date": "2026-12-01",
+        "forecast": "cloudy"
+      },
+      "ok": true,
+      "tool_call_id": "UuLyUl0FfqmCxclo1uKmtbjJ447tq45W"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 510,
+    "completion_tokens": 218
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

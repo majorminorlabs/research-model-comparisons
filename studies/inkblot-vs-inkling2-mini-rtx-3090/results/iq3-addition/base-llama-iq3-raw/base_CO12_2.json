@@ -1,0 +1,168 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "CO12",
+    "repetition": 2,
+    "seed": 4272491631
+  },
+  "task": {
+    "id": "CO12",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list.",
+    "reference_response": {
+      "code": "def solve(xs):\n    return sum(xs, [])"
+    },
+    "negative_control": {
+      "code": "def solve(xs):\n    return xs"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "xs",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              5
+            ],
+            [],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(xs):\\n    out = []\\n    for item in xs:\\n        if isinstance(item, list):\\n            out.extend(item)\\n        else:\\n            out.append(item)\\n    return out\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/base-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 4272491631,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(xs):\\n    out = []\\n    for item in xs:\\n        if isinstance(item, list):\\n            out.extend(item)\\n        else:\\n            out.append(item)\\n    return out\"}",
+                "reasoning_content": "The user wants a Python function named solve(xs) that flattens one level of a nested integer list. Need return JSON only in form {\"code\":\"...\"}. Need ensure valid JSON string with escaped newlines. Need think about exact behavior: \"flattens one level of a nested integer list\". Likely input is list of integers or lists of integers, output list of integers. One-level flatten: for each element in xs, if isinstance(element, list), extend with element else append element. Should handle nested lists deeper? \"one level\" means only one nesting level; if element is list, its elements are integers. Could use itertools.chain? But one-level flatten: [x for item in xs for x in (item if isinstance(item, list) else [item])]. Need maybe handle tuples? Requested nested integer list; keep simple. Need produce JSON only. No markdown. Need ensure code string valid. Could include docstring? Keep concise.\n\nNeed be careful JSON escaping. Final only JSON. No extra text.\n\nPotential edge cases: xs could be list of ints and lists. If element is bool? bool is int subclass; fine. If element is list, extend. If element is nested list of lists, one-level flatten would put inner list as element? Actually one-level flatten of nested integer list: input [1,[2,3],4] -> [1,2,3,4]. If input [1,[2,[3]]], one-level flatten -> [1,2,[3],4]? Hmm \"flattens one level\" means removes exactly one level of nesting: any list elements are replaced by their contents. If an inner list contains a list, that inner list remains as an element (because only one level removed). So using extend with item works: if item is list, extend with item; if item contains list, it remains. Good.\n\nNeed maybe use isinstance(item, (list, tuple))? Requested list; use list only. If input has tuples, treat as scalar? Better only list.\n\nNeed final JSON string. Ensure no unescaped newline? JSON can contain \\n. Use one-line code maybe. {\"code\":\"def solve(xs):\\n    out = []\\n    for item in xs:\\n        if isinstance(item, list):\\n            out.extend(item)\\n        else:\\n            out.append(item)\\n    return out\"}\n\nNeed final only."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 642,
+            "prompt_tokens": 63,
+            "total_tokens": 705,
+            "prompt_tokens_details": {
+              "cached_tokens": 59
+            }
+          },
+          "timings": {
+            "cache_n": 59,
+            "prompt_n": 4,
+            "prompt_ms": 62.021,
+            "prompt_per_token_ms": 15.50525,
+            "prompt_per_second": 64.4942841940633,
+            "predicted_n": 642,
+            "predicted_ms": 7187.066,
+            "predicted_per_token_ms": 11.212271450858035,
+            "predicted_per_second": 89.18799409940024
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 642
+    },
+    "timings": [
+      {
+        "cache_n": 59,
+        "prompt_n": 4,
+        "prompt_ms": 62.021,
+        "prompt_per_token_ms": 15.50525,
+        "prompt_per_second": 64.4942841940633,
+        "predicted_n": 642,
+        "predicted_ms": 7187.066,
+        "predicted_per_token_ms": 11.212271450858035,
+        "predicted_per_second": 89.18799409940024
+      }
+    ],
+    "ttft_ms": [
+      196.41667103860527
+    ],
+    "request_ms": [
+      7339.711881009862
+    ],
+    "prompt_tps": 1015.7849760564969,
+    "decode_tps": 89.32713293574875
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(xs):\\n    out = []\\n    for item in xs:\\n        if isinstance(item, list):\\n            out.extend(item)\\n        else:\\n            out.append(item)\\n    return out\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 642
+  },
+  "success": 0,
+  "failure_class": "code_tests_failed",
+  "failure_detail": null
+}

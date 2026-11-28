@@ -1,0 +1,756 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU04",
+    "repetition": 1,
+    "seed": 1722175545
+  },
+  "task": {
+    "id": "MU04",
+    "category": "multi_step",
+    "prompt": "Schedule a review for 2026-11-03 from 10:00 to 11:00. Existing events are 09:00-10:00 and 11:00-12:00. Tools: find_availability(date,start,end), create_event(date,start,end,title). Check availability first, then create only if free. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "create_event",
+        "date": "2026-11-03",
+        "start": "09:30",
+        "end": "10:30",
+        "title": "Review"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "find_availability",
+        "date": "2026-11-03",
+        "start": "10:00",
+        "end": "11:00"
+      },
+      {
+        "tool": "create_event",
+        "date": "2026-11-03",
+        "start": "10:00",
+        "end": "11:00",
+        "title": "Review"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "find_availability",
+          "description": "Perform the find_availability operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "date",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "create_event",
+          "description": "Perform the create_event operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "date",
+              "start",
+              "end",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Schedule a review for 2026-11-03 from 10:00 to 11:00. Existing events are 09:00-10:00 and 11:00-12:00. Tools: find_availability(date,start,end), create_event(date,start,end,title). Check availability first, then create only if free. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+                  "type": "function",
+                  "function": {
+                    "name": "find_availability",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to schedule a review for 2026-11-03 from 10:00 to 11:00. There are existing events 09:00-10:00 and 11:00-12:00. I need to check availability first, then create only if free.\n\nLet me call find_availability first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+              "content": "{\"available\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+                  "type": "function",
+                  "function": {
+                    "name": "create_event",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\",\"title\":\"Review\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The slot is available. Now create the event."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+              "content": "{\"created\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1722175545,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "find_availability",
+                "description": "Perform the find_availability operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "create_event",
+                "description": "Perform the create_event operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to schedule a review for 2026-11-03 from 10:00 to 11:00. There are existing events 09:00-10:00 and 11:00-12:00. I need to check availability first, then create only if free.\n\nLet me call find_availability first.",
+                "tool_calls": [
+                  {
+                    "id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+                    "type": "function",
+                    "function": {
+                      "name": "find_availability",
+                      "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 131,
+            "prompt_tokens": 422,
+            "total_tokens": 553,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 422,
+            "prompt_ms": 378.218,
+            "prompt_per_token_ms": 0.8962511848341232,
+            "prompt_per_second": 1115.758636553522,
+            "predicted_n": 131,
+            "predicted_ms": 1504.149,
+            "predicted_per_token_ms": 11.570376923076923,
+            "predicted_per_second": 86.42760790320641
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Schedule a review for 2026-11-03 from 10:00 to 11:00. Existing events are 09:00-10:00 and 11:00-12:00. Tools: find_availability(date,start,end), create_event(date,start,end,title). Check availability first, then create only if free. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+                  "type": "function",
+                  "function": {
+                    "name": "find_availability",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to schedule a review for 2026-11-03 from 10:00 to 11:00. There are existing events 09:00-10:00 and 11:00-12:00. I need to check availability first, then create only if free.\n\nLet me call find_availability first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+              "content": "{\"available\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+                  "type": "function",
+                  "function": {
+                    "name": "create_event",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\",\"title\":\"Review\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The slot is available. Now create the event."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+              "content": "{\"created\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1722175546,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "find_availability",
+                "description": "Perform the find_availability operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "create_event",
+                "description": "Perform the create_event operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The slot is available. Now create the event.",
+                "tool_calls": [
+                  {
+                    "id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+                    "type": "function",
+                    "function": {
+                      "name": "create_event",
+                      "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\",\"title\":\"Review\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 566,
+            "total_tokens": 644,
+            "prompt_tokens_details": {
+              "cached_tokens": 552
+            }
+          },
+          "timings": {
+            "cache_n": 552,
+            "prompt_n": 14,
+            "prompt_ms": 207.427,
+            "prompt_per_token_ms": 14.816214285714285,
+            "prompt_per_second": 67.49362426299373,
+            "predicted_n": 78,
+            "predicted_ms": 889.962,
+            "predicted_per_token_ms": 11.557948051948053,
+            "predicted_per_second": 86.52054806834448
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-llama-IQ3_S.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Schedule a review for 2026-11-03 from 10:00 to 11:00. Existing events are 09:00-10:00 and 11:00-12:00. Tools: find_availability(date,start,end), create_event(date,start,end,title). Check availability first, then create only if free. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+                  "type": "function",
+                  "function": {
+                    "name": "find_availability",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to schedule a review for 2026-11-03 from 10:00 to 11:00. There are existing events 09:00-10:00 and 11:00-12:00. I need to check availability first, then create only if free.\n\nLet me call find_availability first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+              "content": "{\"available\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+                  "type": "function",
+                  "function": {
+                    "name": "create_event",
+                    "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\",\"title\":\"Review\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The slot is available. Now create the event."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+              "content": "{\"created\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1722175547,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "find_availability",
+                "description": "Perform the find_availability operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "create_event",
+                "description": "Perform the create_event operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "start",
+                    "end",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The event was created successfully. Now return JSON exactly {\"done\":true}."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 657,
+            "total_tokens": 689,
+            "prompt_tokens_details": {
+              "cached_tokens": 643
+            }
+          },
+          "timings": {
+            "cache_n": 643,
+            "prompt_n": 14,
+            "prompt_ms": 217.769,
+            "prompt_per_token_ms": 15.554928571428572,
+            "prompt_per_second": 64.28830549802773,
+            "predicted_n": 32,
+            "predicted_ms": 368.471,
+            "predicted_per_token_ms": 11.886161290322582,
+            "predicted_per_second": 84.13145132181366
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Schedule a review for 2026-11-03 from 10:00 to 11:00. Existing events are 09:00-10:00 and 11:00-12:00. Tools: find_availability(date,start,end), create_event(date,start,end,title). Check availability first, then create only if free. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+            "type": "function",
+            "function": {
+              "name": "find_availability",
+              "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to schedule a review for 2026-11-03 from 10:00 to 11:00. There are existing events 09:00-10:00 and 11:00-12:00. I need to check availability first, then create only if free.\n\nLet me call find_availability first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo",
+        "content": "{\"available\": true}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+            "type": "function",
+            "function": {
+              "name": "create_event",
+              "arguments": "{\"date\":\"2026-11-03\",\"end\":\"11:00\",\"start\":\"10:00\",\"title\":\"Review\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The slot is available. Now create the event."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L",
+        "content": "{\"created\": true}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "find_availability",
+          "date": "2026-11-03",
+          "end": "11:00",
+          "start": "10:00"
+        },
+        "result": {
+          "available": true
+        },
+        "ok": true,
+        "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo"
+      },
+      {
+        "action": {
+          "tool": "create_event",
+          "date": "2026-11-03",
+          "end": "11:00",
+          "start": "10:00",
+          "title": "Review"
+        },
+        "result": {
+          "created": true
+        },
+        "ok": true,
+        "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1645,
+      "completion_tokens": 241
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 422,
+        "prompt_ms": 378.218,
+        "prompt_per_token_ms": 0.8962511848341232,
+        "prompt_per_second": 1115.758636553522,
+        "predicted_n": 131,
+        "predicted_ms": 1504.149,
+        "predicted_per_token_ms": 11.570376923076923,
+        "predicted_per_second": 86.42760790320641
+      },
+      {
+        "cache_n": 552,
+        "prompt_n": 14,
+        "prompt_ms": 207.427,
+        "prompt_per_token_ms": 14.816214285714285,
+        "prompt_per_second": 67.49362426299373,
+        "predicted_n": 78,
+        "predicted_ms": 889.962,
+        "predicted_per_token_ms": 11.557948051948053,
+        "predicted_per_second": 86.52054806834448
+      },
+      {
+        "cache_n": 643,
+        "prompt_n": 14,
+        "prompt_ms": 217.769,
+        "prompt_per_token_ms": 15.554928571428572,
+        "prompt_per_second": 64.28830549802773,
+        "predicted_n": 32,
+        "predicted_ms": 368.471,
+        "predicted_per_token_ms": 11.886161290322582,
+        "predicted_per_second": 84.13145132181366
+      }
+    ],
+    "ttft_ms": [
+      469.31301802396774,
+      261.69930794276297,
+      266.62107300944626
+    ],
+    "request_ms": [
+      1938.3267420344055,
+      1117.2476429492235,
+      600.3845010418445
+    ],
+    "prompt_tps": 2047.5122415093588,
+    "decode_tps": 87.23722951934097
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "find_availability",
+        "date": "2026-11-03",
+        "end": "11:00",
+        "start": "10:00"
+      },
+      "result": {
+        "available": true
+      },
+      "ok": true,
+      "tool_call_id": "tNvKSwNFGi1dRyWnRNWFTpbsyjaA2dZo"
+    },
+    {
+      "action": {
+        "tool": "create_event",
+        "date": "2026-11-03",
+        "end": "11:00",
+        "start": "10:00",
+        "title": "Review"
+      },
+      "result": {
+        "created": true
+      },
+      "ok": true,
+      "tool_call_id": "PSvJqfKhCgMPyS9XdGfo3CF9vP4kiU4L"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1645,
+    "completion_tokens": 241
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

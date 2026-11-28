@@ -1,0 +1,168 @@
+{
+  "trial": {
+    "model": "adapter",
+    "task_id": "CO12",
+    "repetition": 1,
+    "seed": 1002158820
+  },
+  "task": {
+    "id": "CO12",
+    "category": "coding",
+    "prompt": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list.",
+    "reference_response": {
+      "code": "def solve(xs):\n    return sum(xs, [])"
+    },
+    "negative_control": {
+      "code": "def solve(xs):\n    return xs"
+    },
+    "scorer": "restricted-python-function-cases-v1",
+    "kind": "python_function",
+    "signature": "xs",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              5
+            ],
+            [],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"code\":\"def solve(xs):\\n    return [x for sub in xs for x in sub]\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/study/models/gguf/inkblot-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1002158820,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"code\":\"def solve(xs):\\n    return [x for sub in xs for x in sub]\"}",
+                "reasoning_content": "The user wants a Python function named solve(xs) that flattens one level of a nested integer list. Return JSON only in form {\"code\":\"...\"}.\n\nNeed to produce final answer only JSON. Need ensure code string escapes newlines. Simplest:\n\ndef solve(xs):\n    return [x for sub in xs for x in sub]\n\nNeed consider if xs is list of lists of ints. Yes.\n\nFinal should be JSON only. No markdown. Ensure valid JSON string with \\n."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 149,
+            "prompt_tokens": 63,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "timings": {
+            "cache_n": 12,
+            "prompt_n": 51,
+            "prompt_ms": 152.25,
+            "prompt_per_token_ms": 2.985294117647059,
+            "prompt_per_second": 334.97536945812806,
+            "predicted_n": 149,
+            "predicted_ms": 1694.034,
+            "predicted_per_token_ms": 11.446175675675676,
+            "predicted_per_second": 87.36542477895956
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named solve(xs) implementing the requested behavior. Return JSON only in the form {\"code\":\"...\"}. The behavior: Implement a function that flattens one level of a nested integer list."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 149
+    },
+    "timings": [
+      {
+        "cache_n": 12,
+        "prompt_n": 51,
+        "prompt_ms": 152.25,
+        "prompt_per_token_ms": 2.985294117647059,
+        "prompt_per_second": 334.97536945812806,
+        "predicted_n": 149,
+        "predicted_ms": 1694.034,
+        "predicted_per_token_ms": 11.446175675675676,
+        "predicted_per_second": 87.36542477895956
+      }
+    ],
+    "ttft_ms": [
+      202.260495047085
+    ],
+    "request_ms": [
+      1855.044960975647
+    ],
+    "prompt_tps": 413.7931034482759,
+    "decode_tps": 87.95573170314172
+  },
+  "finish_reason": "stop",
+  "content": "{\"code\":\"def solve(xs):\\n    return [x for sub in xs for x in sub]\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 149
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}
