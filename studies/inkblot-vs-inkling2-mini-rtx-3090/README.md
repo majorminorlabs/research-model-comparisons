@@ -1,6 +1,6 @@
 # Inkblot vs Inkling 2 Mini on RTX 3090
 
-Model comparison · study date 2026-11-27 · publication version v1.0.0
+Model comparison · study date 2026-11-27 · publication version v1.0.1
 
 | Encoding | Inkling 2 Mini | Inkblot-2-mini | Math, base / Inkblot |
 |---|---:|---:|---:|

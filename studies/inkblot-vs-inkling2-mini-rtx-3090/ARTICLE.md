@@ -1,31 +1,31 @@
 # Inkblot vs Inkling 2 Mini on RTX 3090: Q4_K_M and IQ3_S compared
 
-On a 120-trial agentic suite and a synthetic algebra holdout, Inkblot-2-mini scored 90 vs 87 at Q4_K_M and tied the base at 81 at IQ3_S. The evidence does not support a general gain.
+Inkblot scored 90/120 against the base model’s 87/120 at Q4_K_M. At matched IQ3_S, both scored 81/120. Each arm ran the same 40 tasks three times.
 
-## Findings first
+## Results
 
-I compared Ex0bit's Inkblot-2-mini with the model it is built from, Thinking Machines' Inkling 2 Mini, on one RTX 3090 24GB. Both models were converted and quantized the same way with the same pinned llama.cpp build, and both ran with identical runtime settings. Within those conditions:
+This study compares Ex0bit's Inkblot-2-mini with its base model, Thinking Machines' Inkling 2 Mini, on one RTX 3090 24GB. Both models were converted and quantized with the same pinned llama.cpp build and run with identical settings.
 
 - **Q4_K_M:** Inkblot scored 90/120 on a 40-task agentic coding and tool-use suite run three times, against 87/120 for the base. On a 60-item synthetic algebra holdout, the base scored 60/60 and Inkblot 59/60.
 - **IQ3_S (generic llama.cpp recipe):** Inkblot and the base both scored 81/120 on the suite and 60/60 on the algebra set.
-- **IQ3_S (ISTA-DASLab GSQ-RCO, base model only):** 84/120 on the suite and 60/60 on algebra. This file uses a different quantization method, so this is an encoding comparison of the base model, rather than evidence about Inkblot weight changes.
+- **IQ3_S (ISTA-DASLab GSQ-RCO, base model only):** 84/120 on the suite and 60/60 on algebra. GSQ-RCO is a different quantization method, so this compares encodings of the base model and says nothing about Inkblot's weight changes.
 - **Speed:** at Q4_K_M, Inkblot was about 0.5–1.5% slower than the base. At generic IQ3_S, the two were within about 1%.
 
-I ran no statistical significance test; statistical superiority is not established. Taken together, the results do not support a general Inkblot gain on this suite or this math set. They also do not replicate the evaluations Ex0bit reported, for reasons explained below.
+No significance test was run. Inkblot's small Q4_K_M lead disappeared at IQ3_S. These tests differ from Ex0bit's reported evaluations.
 
-## What was claimed
+## What Ex0bit reported
 
 The Inkblot-2-mini model card and the Recursive-Self-Improving-Loopers repository report DeepScaleR-Test (n=64) rising from 50.0% for the base to 68.8% after three generations and 70.3% after four. They report LiveCodeBench v6 (n=32) at 34.4% to 40.6%, along with GSM8K test (n=128) and a 2025–2026 Olympiad set (n=64). The authors describe generating and self-checking candidate solutions. The identity, size, item IDs, and split rules of the "blind math" set they mention are not disclosed. The repository's training code expects local `data/train_math.jsonl` and `data/gate_math.jsonl` files, but those files, their problem IDs, and a source inventory are absent from the public checkout.
 
 ## Methods
 
-**Weights.** I used Inkling 2 Mini at revision `c9d028302cd0f035fdf8e7e91f089a4ce94d2195` and Inkblot-2-mini at revision `fb0b924f46a74331e34ce4f4288177f9dc0383c8`. Each was converted to FP16 GGUF and then quantized with the same llama.cpp converter and quantizer. The Q4_K_M files are each about 17.48 GB, and each quantizer reported fallback quantization for 24 of 704 tensors. For IQ3_S, both models were quantized with the same llama.cpp `IQ3_S` command, which reported 3.8657 bpw; the same 24 tensors, all down-expert tensors, fell back to `IQ4_NL`. The ISTA-DASLab file is a non-uniform, per-tensor gradient-searched GSQ-RCO IQ3_S encoding of the base model that reports 3.4375 bpw. Inkblot did not receive GSQ-RCO in this study. Byte counts, SHA-256 hashes, and conversion commands are in [logs/weights.md](https://github.com/majorminorlabs/research-model-comparisons/blob/main/studies/inkblot-vs-inkling2-mini-rtx-3090/logs/weights.md).
+**Weights.** Inkling 2 Mini at revision `c9d028302cd0f035fdf8e7e91f089a4ce94d2195` and Inkblot-2-mini at revision `fb0b924f46a74331e34ce4f4288177f9dc0383c8`, each converted to FP16 GGUF and then quantized with the same llama.cpp converter and quantizer. The Q4_K_M files are each about 17.48 GB, and each quantizer reported fallback quantization for 24 of 704 tensors. For IQ3_S, both models were quantized with the same llama.cpp `IQ3_S` command, which reported 3.8657 bpw; the same 24 tensors, all down-expert tensors, fell back to `IQ4_NL`. The ISTA-DASLab file is a non-uniform, per-tensor gradient-searched GSQ-RCO IQ3_S encoding of the base model that reports 3.4375 bpw. Inkblot did not receive GSQ-RCO in this study. Byte counts, SHA-256 hashes, and conversion commands are in [logs/weights.md](https://github.com/majorminorlabs/research-model-comparisons/blob/main/studies/inkblot-vs-inkling2-mini-rtx-3090/logs/weights.md).
 
-**Engine and settings.** llama.cpp tag b12810 (commit `ca123ba76311290ec6ab041dd2058fed8d9f03d2`), which includes PR #33073 (Inkling-2-Mini DFlash2) and PR #33060 (fused CUDA Inkling 2 kernels), built for compute capability 8.6. Quality runs used 99 GPU layers, a 16,384-token context, batch 2,048, microbatch 512, F16 K/V cache, flash attention on auto, and 8 threads. Quality runs used greedy decoding.
+**Engine and settings.** llama.cpp tag b12810 (commit `ca123ba76311290ec6ab041dd2058fed8d9f03d2`), which includes PR #33073 (Inkling-2-Mini DFlash2) and PR #33060 (fused CUDA Inkling 2 kernels), built for compute capability 8.6. Quality runs used 99 GPU layers, a 16,384-token context, batch 2,048, microbatch 512, F16 K/V cache, flash attention on auto, 8 threads, and greedy decoding.
 
-**Suite.** The MAJOR//minor agentic suite has 40 tasks across coding, multi-step, structured data, terminal/system, and tool use. Each task ran three times, for 120 trials per arm, and was scored by a fixed scorer. Three repeats of 40 tasks are not 120 independent tasks. Under greedy decoding the repeats of a task are strongly correlated, and a 3-trial difference is the size of one task flipping in all three repeats.
+**Suite.** The MAJOR//minor agentic suite has 40 tasks across coding, multi-step, structured data, terminal/system, and tool use. Each task ran three times, for 120 trials per arm, and was scored by a fixed scorer. The 120 trials are not independent: under greedy decoding, repeats of a task are strongly correlated, and a 3-trial difference is the size of one task flipping in all three repeats.
 
-**Held-out math.** Post-release Parametric Algebra 60 is a locally generated set of 30 linear-equation and 30 quadratic-root-sum problems, created after the base model, Inkblot, and the pinned loop-repository revision were published. I searched the public loop repository's code, tests, docs, and results and found none of these problem IDs. That shows the set is disjoint from the disclosed loop. It does not rule out pretraining exposure to generic algebra patterns. Each item got one greedy answer, scored by exact match after normalizing integers and fractions. Prompts and keys are in [suite/heldout_math.jsonl](https://github.com/majorminorlabs/research-model-comparisons/blob/main/studies/inkblot-vs-inkling2-mini-rtx-3090/suite/heldout_math.jsonl).
+**Held-out math.** Post-release Parametric Algebra 60 is a locally generated set of 30 linear-equation and 30 quadratic-root-sum problems, created after the base model, Inkblot, and the pinned loop-repository revision were published. None of its problem IDs appear in the public loop repository's code, tests, docs, or results. That check covers only the disclosed material; pretraining exposure to generic algebra patterns remains possible. Each item got one greedy answer, scored by exact match after normalizing integers and fractions. Prompts and keys are in [suite/heldout_math.jsonl](https://github.com/majorminorlabs/research-model-comparisons/blob/main/studies/inkblot-vs-inkling2-mini-rtx-3090/suite/heldout_math.jsonl).
 
 **Speed.** Each figure is the median of three separate llama-bench runs: 512-token prefill and 128-token decode, at context depth 0 and 8,192.
 
@@ -65,21 +65,21 @@ One base prefill replicate at depth 0 was an outlier (394.6 tok/s). The median i
 | **Overall** | **84/120** | **81/120** | **81/120** |
 | Held-out math | 60/60 | 60/60 | 60/60 |
 
-In the matched generic pair, Inkblot gained six multi-step trials and lost three structured-data trials and three tool-use trials, for a net of zero. The only clean weight comparison at IQ3_S is therefore a tie. The DASLab file scored three trials above the generic IQ3_S base and three below the Q4_K_M base. Because only the base model was tested with GSQ-RCO, that result says something about the quantization method and nothing about Inkblot. No IQ3_S trial was length-truncated, and no repeated-span loops were found.
+In the matched generic pair, Inkblot gained six multi-step trials and lost three structured-data trials and three tool-use trials, for a net of zero. The only matched weight comparison at IQ3_S is a tie. The DASLab file scored three trials above the generic IQ3_S base and three below the Q4_K_M base. Both files use the base weights; this is a comparison of their encodings. No IQ3_S trial was length-truncated, and no repeated-span loops were found.
 
 Median decode at depth 0 was 99.5 tok/s for DASLab, 95.1 tok/s for the generic base, and 94.8 tok/s for generic Inkblot. At depth 8,192, generic Inkblot was 1.0% faster on prefill and 0.4% slower on decode than the generic base. Medians are in [iq3-speed-medians.csv](https://github.com/majorminorlabs/research-model-comparisons/blob/main/studies/inkblot-vs-inkling2-mini-rtx-3090/results/iq3-addition/iq3-speed-medians.csv).
 
 ## Filled context and a draft-model check
 
-With F16 K/V, the DASLab file produced 32 tokens after a 389,088-token filled prompt, peaking at 24,076 MiB. At 393,184 prompt tokens it ran out of memory. The generic IQ3_S files, which are larger, failed to allocate KV cache at the 389,088-token prompt and succeeded at 131,040 prompt tokens plus 32 output tokens. These runs show that generation succeeded after a filled prompt. They do not show long-context reasoning or retrieval quality.
+With F16 K/V, the DASLab file produced 32 tokens after a 389,088-token filled prompt, peaking at 24,076 MiB. At 393,184 prompt tokens it ran out of memory. The generic IQ3_S files, which are larger, failed to allocate KV cache at the 389,088-token prompt and succeeded at 131,040 prompt tokens plus 32 output tokens. These runs measure memory capacity, not long-context reasoning or retrieval quality.
 
-I also ran a two-prompt check with a DSpark Q8_0 draft model on the DASLab base. The server accepted 248 of 397 draft tokens (62.5%), and median client decode rose from 84.7 to 105.7 tok/s on two responses capped at 192 tokens. Two prompts are too few to support any general speedup claim.
+A two-prompt check paired a DSpark Q8_0 draft model with the DASLab base. The server accepted 248 of 397 draft tokens (62.5%), and median client decode rose from 84.7 to 105.7 tok/s on two responses capped at 192 tokens. Two prompts are too few to establish a general speedup.
 
-## Caveats
+## Limitations
 
-- The algebra set is synthetic and elementary. Every arm scored 59 or 60 out of 60, so it sits at a ceiling and cannot separate the models. It is not Ex0bit's blind-math set, and it is not a contest benchmark. I did not replicate any contest benchmark cleanly.
-- I did not run LiveCodeBench v6. Its release spans May 2023–April 2025, the base card gives no training cutoff, and the n=32 item IDs and verifier revision are undisclosed. With that information missing, I could not set up a contamination-controlled window. This was a provenance limitation, not a hardware one.
-- All suite differences are a few task-level flips under greedy decoding, on one GPU and one engine build, with no significance test.
+- The algebra set is synthetic and elementary. Every arm scored 59 or 60 out of 60, so it is at ceiling and cannot separate the models. It is neither Ex0bit's blind-math set nor a contest benchmark, and no contest benchmark was replicated.
+- LiveCodeBench v6 was not run. Its problems span May 2023–April 2025, the base card gives no training cutoff, and Ex0bit's n=32 item IDs and verifier revision are undisclosed, so no contamination-controlled window could be defined.
+- All suite differences amount to a few task-level flips under greedy decoding, on one GPU and one engine build.
 
 Per-trial outputs, databases, and raw responses are in [results/](https://github.com/majorminorlabs/research-model-comparisons/tree/main/studies/inkblot-vs-inkling2-mini-rtx-3090/results). The full study is at [the study repository](https://github.com/majorminorlabs/research-model-comparisons/tree/main/studies/inkblot-vs-inkling2-mini-rtx-3090).
 
@@ -92,5 +92,3 @@ Per-trial outputs, databases, and raw responses are in [results/](https://github
 - [llama.cpp b12810](https://github.com/ggml-org/llama.cpp/tree/b12810), including [PR #33073](https://github.com/ggml-org/llama.cpp/pull/33073) and [PR #33060](https://github.com/ggml-org/llama.cpp/pull/33060)
 - [LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench), referenced but not run
 - MAJOR//minor for the 120-trial agentic coding and tool-use suite
-
-No Unsloth artifacts were used.
