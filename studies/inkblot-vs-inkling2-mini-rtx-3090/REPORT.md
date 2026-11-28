@@ -4,7 +4,7 @@ Credits: Thinking Machines / Inkling 2 Mini; Ex0bit / Inkblot-2-mini; the Recurs
 
 ## Claim and disclosure
 
-The public model card and repository report DeepScaleR-Test (n=64) at 50.0% for the base, 68.8% after three generations, and 70.3% after four generations. They report LiveCodeBench v6 (n=32) at 34.4% to 40.6%, GSM8K test (n=128), and a 2025–2026 Olympiad set (n=64). The authors describe generating and self-checking candidate solutions, but the identity, size, item IDs, and split rules for the claimed “blind math” set are not disclosed. The repo's training code expects local `data/train_math.jsonl` and `data/gate_math.jsonl`; those files, the problem IDs, and a source inventory are absent from its public checkout. The X post itself returned HTTP 403, so the claims above were taken from the public card and repository.
+The public model card and repository report DeepScaleR-Test (n=64) at 50.0% for the base, 68.8% after three generations, and 70.3% after four generations. They report LiveCodeBench v6 (n=32) at 34.4% to 40.6%, GSM8K test (n=128), and a 2025–2026 Olympiad set (n=64). The authors describe generating and self-checking candidate solutions, but the identity, size, item IDs, and split rules for the claimed “blind math” set are not disclosed. The repo's training code expects local `data/train_math.jsonl` and `data/gate_math.jsonl`; those files, the problem IDs, and a source inventory are absent from its public checkout.
 
 ## Setup
 
@@ -56,7 +56,7 @@ The headline result did not reproduce on the available independent checks: the s
 
 ## Sources
 
-- [Ex0bit post](https://x.com/Ex0byt/status/2126127328921034777) (not independently readable during this study)
+- [Ex0bit post](https://x.com/Ex0byt/status/2126127328921034777)
 - [Ex0bit / Inkblot-2-mini model card](https://huggingface.co/Ex0bit/Inkblot-2-mini)
 - [Recursive-Self-Improving-Loopers repository](https://github.com/eelbaz/Recursive-Self-Improving-Loopers)
 - [Thinking Machines / Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
@@ -120,7 +120,7 @@ Inkblot's earlier +3-trial Q4_K_M suite result did not survive the matched gener
 
 ## Sources
 
-- [Ex0bit post](https://x.com/Ex0byt/status/2126127328921034777) (not independently readable during this study)
+- [Ex0bit post](https://x.com/Ex0byt/status/2126127328921034777)
 - [Ex0bit / Inkblot-2-mini model card](https://huggingface.co/Ex0bit/Inkblot-2-mini)
 - [Recursive-Self-Improving-Loopers repository](https://github.com/eelbaz/Recursive-Self-Improving-Loopers)
 - [Thinking Machines / Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)

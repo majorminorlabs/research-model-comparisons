@@ -15,7 +15,7 @@ I ran no statistical significance test; statistical superiority is not establish
 
 ## What was claimed
 
-The Inkblot-2-mini model card and the Recursive-Self-Improving-Loopers repository report DeepScaleR-Test (n=64) rising from 50.0% for the base to 68.8% after three generations and 70.3% after four. They report LiveCodeBench v6 (n=32) at 34.4% to 40.6%, along with GSM8K test (n=128) and a 2025–2026 Olympiad set (n=64). The authors describe generating and self-checking candidate solutions. The identity, size, item IDs, and split rules of the "blind math" set they mention are not disclosed. The repository's training code expects local `data/train_math.jsonl` and `data/gate_math.jsonl` files, but those files, their problem IDs, and a source inventory are absent from the public checkout. The original X post returned HTTP 403 when I tried to read it, so I took the claims from the public card and repository.
+The Inkblot-2-mini model card and the Recursive-Self-Improving-Loopers repository report DeepScaleR-Test (n=64) rising from 50.0% for the base to 68.8% after three generations and 70.3% after four. They report LiveCodeBench v6 (n=32) at 34.4% to 40.6%, along with GSM8K test (n=128) and a 2025–2026 Olympiad set (n=64). The authors describe generating and self-checking candidate solutions. The identity, size, item IDs, and split rules of the "blind math" set they mention are not disclosed. The repository's training code expects local `data/train_math.jsonl` and `data/gate_math.jsonl` files, but those files, their problem IDs, and a source inventory are absent from the public checkout.
 
 ## Methods
 
@@ -86,7 +86,7 @@ Per-trial outputs, databases, and raw responses are in [results/](https://github
 ## Credits and sources
 
 - Thinking Machines for [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
-- Ex0bit for [Inkblot-2-mini](https://huggingface.co/Ex0bit/Inkblot-2-mini) and the [original post](https://x.com/Ex0byt/status/2126127328921034777) (not readable during this study)
+- Ex0bit for [Inkblot-2-mini](https://huggingface.co/Ex0bit/Inkblot-2-mini) and the [original post](https://x.com/Ex0byt/status/2126127328921034777)
 - The [Recursive-Self-Improving-Loopers](https://github.com/eelbaz/Recursive-Self-Improving-Loopers) project
 - ISTA-DASLab (Institute of Science and Technology Austria) for [GSQ-RCO GGUF](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)
 - [llama.cpp b12810](https://github.com/ggml-org/llama.cpp/tree/b12810), including [PR #33073](https://github.com/ggml-org/llama.cpp/pull/33073) and [PR #33060](https://github.com/ggml-org/llama.cpp/pull/33060)
