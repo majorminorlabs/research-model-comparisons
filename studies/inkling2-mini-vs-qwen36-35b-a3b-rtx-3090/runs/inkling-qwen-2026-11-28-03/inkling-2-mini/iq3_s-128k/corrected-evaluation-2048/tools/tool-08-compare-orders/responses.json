@@ -1,0 +1,306 @@
+[
+  {
+    "elapsed_seconds": 1.9279634889680892,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-1042\"}}<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-7788\"}}<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 2048,
+            "min_keep": 0,
+            "min_p": 0.0,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 2048,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 50,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": false,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Compare the status of ORD-1042 and ORD-7788.<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1416.775,
+            "predicted_n": 118,
+            "predicted_per_second": 82.58192020610188,
+            "predicted_per_token_ms": 12.109188034188035,
+            "prompt_ms": 407.502,
+            "prompt_n": 493,
+            "prompt_per_second": 1209.8100132023892,
+            "prompt_per_token_ms": 0.8265760649087222
+          },
+          "tokens": [],
+          "tokens_cached": 610,
+          "tokens_evaluated": 493,
+          "tokens_predicted": 118,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": "",
+              "reasoning_content": "The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"order_id\":\"ORD-1042\"}",
+                    "name": "lookup_order"
+                  },
+                  "id": "oRS9OP5U9Oq1xqekIkuJtsmZeuu9Mtu1",
+                  "type": "function"
+                },
+                {
+                  "function": {
+                    "arguments": "{\"order_id\":\"ORD-7788\"}",
+                    "name": "lookup_order"
+                  },
+                  "id": "UUi9y2TSTXWC2atI1ERIn0vzU0xOZKwd",
+                  "type": "function"
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795901667,
+        "id": "chatcmpl-69tA9iYPYw2RpTvEHnWLU689DOxmwE1m",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 1416.775,
+          "predicted_n": 118,
+          "predicted_per_second": 82.58192020610188,
+          "predicted_per_token_ms": 12.109188034188035,
+          "prompt_ms": 407.502,
+          "prompt_n": 493,
+          "prompt_per_second": 1209.8100132023892,
+          "prompt_per_token_ms": 0.8265760649087222
+        },
+        "usage": {
+          "completion_tokens": 118,
+          "prompt_tokens": 493,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 611
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"lookup_order\",\"arguments\":\"{\\\"order_id\\\":\\\"ORD-1042\\\"}\"},\"id\":\"oRS9OP5U9Oq1xqekIkuJtsmZeuu9Mtu1\"},{\"type\":\"function\",\"function\":{\"name\":\"lookup_order\",\"arguments\":\"{\\\"order_id\\\":\\\"ORD-7788\\\"}\"},\"id\":\"UUi9y2TSTXWC2atI1ERIn0vzU0xOZKwd\"}]}}],\"created\":1795901667,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":118,\"prompt_tokens\":493,\"total_tokens\":611,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-69tA9iYPYw2RpTvEHnWLU689DOxmwE1m\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-1042\\\"}}<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-7788\\\"}}<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"tokens_predicted\":118,\"tokens_evaluated\":493,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":50,\"top_p\":1.0,\"min_p\":0.0,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":2048,\"n_predict\":2048,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Compare the status of ORD-1042 and ORD-7788.<|end_message|>\",\"has_new_line\":false,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":610,\"timings\":{\"cache_n\":0,\"prompt_n\":493,\"prompt_ms\":407.502,\"prompt_per_token_ms\":0.8265760649087222,\"prompt_per_second\":1209.8100132023892,\"predicted_n\":118,\"predicted_ms\":1416.775,\"predicted_per_token_ms\":12.109188034188035,\"predicted_per_second\":82.58192020610188}},\"timings\":{\"cache_n\":0,\"prompt_n\":493,\"prompt_ms\":407.502,\"prompt_per_token_ms\":0.8265760649087222,\"prompt_per_second\":1209.8100132023892,\"predicted_n\":118,\"predicted_ms\":1416.775,\"predicted_per_token_ms\":12.109188034188035,\"predicted_per_second\":82.58192020610188}}"
+  },
+  {
+    "elapsed_seconds": 4.533520621014759,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>Both orders found. Let me compare:\n\nORD-1042: carrier ParcelFox, ETA 2026-12-02, status shipped\nORD-7788: carrier ParcelFox, ETA 2026-11-25, status delivered\n\nComparison: same carrier. ORD-7788 is delivered (ETA 2026-11-25), ORD-1042 is shipped with ETA 2026-12-02. So ORD-7788 is ahead/completed; ORD-1042 is in transit.\n\nI should present this clearly. No need for more tools.<|end_message|><|message_model|><|content_text|>Here's the comparison:\n\n| Order | Status | Carrier | ETA |\n|---|---|---|---|\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\n\nKey differences:\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\n- Both use the same carrier, ParcelFox.\n\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 2048,
+            "min_keep": 0,
+            "min_p": 0.0,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 2048,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 50,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": true,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Compare the status of ORD-1042 and ORD-7788.<|end_message|><|message_model|><|content_thinking|>The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-1042\"}}<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-7788\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>lookup_order<|content_text|>{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}<|end_message|><|message_tool|>lookup_order<|content_text|>{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3773.481,
+            "predicted_n": 318,
+            "predicted_per_second": 84.00731314136735,
+            "predicted_per_token_ms": 11.903725552050474,
+            "prompt_ms": 608.829,
+            "prompt_n": 686,
+            "prompt_per_second": 1126.7531605754655,
+            "prompt_per_token_ms": 0.88750583090379
+          },
+          "tokens": [],
+          "tokens_cached": 1003,
+          "tokens_evaluated": 686,
+          "tokens_predicted": 318,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Here's the comparison:\n\n| Order | Status | Carrier | ETA |\n|---|---|---|---|\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\n\nKey differences:\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\n- Both use the same carrier, ParcelFox.\n\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.",
+              "reasoning_content": "Both orders found. Let me compare:\n\nORD-1042: carrier ParcelFox, ETA 2026-12-02, status shipped\nORD-7788: carrier ParcelFox, ETA 2026-11-25, status delivered\n\nComparison: same carrier. ORD-7788 is delivered (ETA 2026-11-25), ORD-1042 is shipped with ETA 2026-12-02. So ORD-7788 is ahead/completed; ORD-1042 is in transit.\n\nI should present this clearly. No need for more tools.",
+              "role": "assistant"
+            }
+          }
+        ],
+        "created": 1795901672,
+        "id": "chatcmpl-FAyvVcwAYNQrMJK9oPwgBQE2DLwvyHMl",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 3773.481,
+          "predicted_n": 318,
+          "predicted_per_second": 84.00731314136735,
+          "predicted_per_token_ms": 11.903725552050474,
+          "prompt_ms": 608.829,
+          "prompt_n": 686,
+          "prompt_per_second": 1126.7531605754655,
+          "prompt_per_token_ms": 0.88750583090379
+        },
+        "usage": {
+          "completion_tokens": 318,
+          "prompt_tokens": 686,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1004
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Here's the comparison:\\n\\n| Order | Status | Carrier | ETA |\\n|---|---|---|---|\\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\\n\\nKey differences:\\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\\n- Both use the same carrier, ParcelFox.\\n\\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.\",\"reasoning_content\":\"Both orders found. Let me compare:\\n\\nORD-1042: carrier ParcelFox, ETA 2026-12-02, status shipped\\nORD-7788: carrier ParcelFox, ETA 2026-11-25, status delivered\\n\\nComparison: same carrier. ORD-7788 is delivered (ETA 2026-11-25), ORD-1042 is shipped with ETA 2026-12-02. So ORD-7788 is ahead/completed; ORD-1042 is in transit.\\n\\nI should present this clearly. No need for more tools.\"}}],\"created\":1795901672,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":318,\"prompt_tokens\":686,\"total_tokens\":1004,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FAyvVcwAYNQrMJK9oPwgBQE2DLwvyHMl\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>Both orders found. Let me compare:\\n\\nORD-1042: carrier ParcelFox, ETA 2026-12-02, status shipped\\nORD-7788: carrier ParcelFox, ETA 2026-11-25, status delivered\\n\\nComparison: same carrier. ORD-7788 is delivered (ETA 2026-11-25), ORD-1042 is shipped with ETA 2026-12-02. So ORD-7788 is ahead/completed; ORD-1042 is in transit.\\n\\nI should present this clearly. No need for more tools.<|end_message|><|message_model|><|content_text|>Here's the comparison:\\n\\n| Order | Status | Carrier | ETA |\\n|---|---|---|---|\\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\\n\\nKey differences:\\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\\n- Both use the same carrier, ParcelFox.\\n\\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"tokens_predicted\":318,\"tokens_evaluated\":686,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":50,\"top_p\":1.0,\"min_p\":0.0,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":2048,\"n_predict\":2048,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Compare the status of ORD-1042 and ORD-7788.<|end_message|><|message_model|><|content_thinking|>The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-1042\\\"}}<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-7788\\\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>lookup_order<|content_text|>{\\\"carrier\\\": \\\"ParcelFox\\\", \\\"eta\\\": \\\"2026-12-02\\\", \\\"status\\\": \\\"shipped\\\"}<|end_message|><|message_tool|>lookup_order<|content_text|>{\\\"carrier\\\": \\\"ParcelFox\\\", \\\"eta\\\": \\\"2026-11-25\\\", \\\"status\\\": \\\"delivered\\\"}<|end_message|>\",\"has_new_line\":true,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":1003,\"timings\":{\"cache_n\":0,\"prompt_n\":686,\"prompt_ms\":608.829,\"prompt_per_token_ms\":0.88750583090379,\"prompt_per_second\":1126.7531605754655,\"predicted_n\":318,\"predicted_ms\":3773.481,\"predicted_per_token_ms\":11.903725552050474,\"predicted_per_second\":84.00731314136735}},\"timings\":{\"cache_n\":0,\"prompt_n\":686,\"prompt_ms\":608.829,\"prompt_per_token_ms\":0.88750583090379,\"prompt_per_second\":1126.7531605754655,\"predicted_n\":318,\"predicted_ms\":3773.481,\"predicted_per_token_ms\":11.903725552050474,\"predicted_per_second\":84.00731314136735}}"
+  }
+]

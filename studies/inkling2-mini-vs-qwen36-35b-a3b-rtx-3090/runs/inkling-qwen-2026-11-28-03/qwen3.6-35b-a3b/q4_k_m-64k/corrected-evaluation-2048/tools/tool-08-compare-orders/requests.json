@@ -1,0 +1,306 @@
+[
+  {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "Compare the status of ORD-1042 and ORD-7788.",
+        "role": "user"
+      },
+      {
+        "content": "",
+        "reasoning_content": "Thinking Process:\n1.  **Identify User Request**: The user wants to compare the status of two orders: ORD-1042 and ORD-7788.\n2.  **Identify Required Tool**: `lookup_order` is needed to get the details/status of each order.\n3.  **Prepare Tool Calls**:\n   - `lookup_order(order_id=\"ORD-1042\")`\n   - `lookup_order(order_id=\"ORD-7788\")`\n4.  **Execute Tool Calls**: Call both functions.\n5.  **Process Results**: Extract the status from each order's response and compare them.\n6.  **Formulate Response**: Present the status of both orders clearly.\n\nLet's make the tool calls. \nWait, I should check the exact parameter format. `lookup_order` takes `order_id` as a string.\nI will call it twice.✅\nProceed. \n`lookup_order(order_id=\"ORD-1042\")`\n`lookup_order(order_id=\"ORD-7788\")`\nDone. \nOutput matches tool schema. No extra info needed. \nProceeding. \n[Self-Correction/Verification during thought]\n- Check function signature: `lookup_order(order_id: string)`\n- Parameters are correct.\n- I will execute both calls. \n- After getting results, I will compare the statuses. \n- Ready. \n*Self-Correction/Note*: I'll just call the tools now. \n`lookup_order` for ORD-1042\n`lookup_order` for ORD-7788\nLet's do it. \n[Output Generation] -> calls tools. \n*(Done)*",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"order_id\":\"ORD-1042\"}",
+              "name": "lookup_order"
+            },
+            "id": "705IjlHig1iRCwQCa7uEDMsGiNgnhEPd",
+            "type": "function"
+          },
+          {
+            "function": {
+              "arguments": "{\"order_id\":\"ORD-7788\"}",
+              "name": "lookup_order"
+            },
+            "id": "8LdotObLtozwWcSGnCSQeXZuFJb6GNgz",
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}",
+        "name": "lookup_order",
+        "role": "tool",
+        "tool_call_id": "705IjlHig1iRCwQCa7uEDMsGiNgnhEPd"
+      },
+      {
+        "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}",
+        "name": "lookup_order",
+        "role": "tool",
+        "tool_call_id": "8LdotObLtozwWcSGnCSQeXZuFJb6GNgz"
+      },
+      {
+        "content": "Here is the comparison of the two orders:\n\n* **ORD-1042**: Status is **Shipped** (ETA: December 2, 2026)\n* **ORD-7788**: Status is **Delivered** (ETA: November 25, 2026)\n\nBoth orders were handled by ParcelFox, but ORD-7788 has already been delivered, while ORD-1042 is still in transit.",
+        "reasoning_content": "The results show:\n- ORD-1042: status is \"shipped\", carrier is ParcelFox, ETA is 2026-12-02\n- ORD-7788: status is \"delivered\", carrier is ParcelFox, ETA is 2026-11-25\n\nI will now compare the statuses as requested and present the information clearly.",
+        "role": "assistant"
+      }
+    ],
+    "model": "local-model",
+    "seed": 20261128,
+    "stream": false,
+    "temperature": 0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "function": {
+          "description": "Look up a mock order by its exact order ID.",
+          "name": "lookup_order",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.",
+          "name": "calculator",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Find a product in the mock catalog by its name or description.",
+          "name": "search_product",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check mock inventory for an exact SKU.",
+          "name": "get_stock",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Get the fixed mock weather forecast for a named city.",
+          "name": "get_weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ],
+    "top_p": 1
+  },
+  {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "Compare the status of ORD-1042 and ORD-7788.",
+        "role": "user"
+      },
+      {
+        "content": "",
+        "reasoning_content": "Thinking Process:\n1.  **Identify User Request**: The user wants to compare the status of two orders: ORD-1042 and ORD-7788.\n2.  **Identify Required Tool**: `lookup_order` is needed to get the details/status of each order.\n3.  **Prepare Tool Calls**:\n   - `lookup_order(order_id=\"ORD-1042\")`\n   - `lookup_order(order_id=\"ORD-7788\")`\n4.  **Execute Tool Calls**: Call both functions.\n5.  **Process Results**: Extract the status from each order's response and compare them.\n6.  **Formulate Response**: Present the status of both orders clearly.\n\nLet's make the tool calls. \nWait, I should check the exact parameter format. `lookup_order` takes `order_id` as a string.\nI will call it twice.✅\nProceed. \n`lookup_order(order_id=\"ORD-1042\")`\n`lookup_order(order_id=\"ORD-7788\")`\nDone. \nOutput matches tool schema. No extra info needed. \nProceeding. \n[Self-Correction/Verification during thought]\n- Check function signature: `lookup_order(order_id: string)`\n- Parameters are correct.\n- I will execute both calls. \n- After getting results, I will compare the statuses. \n- Ready. \n*Self-Correction/Note*: I'll just call the tools now. \n`lookup_order` for ORD-1042\n`lookup_order` for ORD-7788\nLet's do it. \n[Output Generation] -> calls tools. \n*(Done)*",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"order_id\":\"ORD-1042\"}",
+              "name": "lookup_order"
+            },
+            "id": "705IjlHig1iRCwQCa7uEDMsGiNgnhEPd",
+            "type": "function"
+          },
+          {
+            "function": {
+              "arguments": "{\"order_id\":\"ORD-7788\"}",
+              "name": "lookup_order"
+            },
+            "id": "8LdotObLtozwWcSGnCSQeXZuFJb6GNgz",
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}",
+        "name": "lookup_order",
+        "role": "tool",
+        "tool_call_id": "705IjlHig1iRCwQCa7uEDMsGiNgnhEPd"
+      },
+      {
+        "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}",
+        "name": "lookup_order",
+        "role": "tool",
+        "tool_call_id": "8LdotObLtozwWcSGnCSQeXZuFJb6GNgz"
+      },
+      {
+        "content": "Here is the comparison of the two orders:\n\n* **ORD-1042**: Status is **Shipped** (ETA: December 2, 2026)\n* **ORD-7788**: Status is **Delivered** (ETA: November 25, 2026)\n\nBoth orders were handled by ParcelFox, but ORD-7788 has already been delivered, while ORD-1042 is still in transit.",
+        "reasoning_content": "The results show:\n- ORD-1042: status is \"shipped\", carrier is ParcelFox, ETA is 2026-12-02\n- ORD-7788: status is \"delivered\", carrier is ParcelFox, ETA is 2026-11-25\n\nI will now compare the statuses as requested and present the information clearly.",
+        "role": "assistant"
+      }
+    ],
+    "model": "local-model",
+    "seed": 20261128,
+    "stream": false,
+    "temperature": 0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "function": {
+          "description": "Look up a mock order by its exact order ID.",
+          "name": "lookup_order",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.",
+          "name": "calculator",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Find a product in the mock catalog by its name or description.",
+          "name": "search_product",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check mock inventory for an exact SKU.",
+          "name": "get_stock",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Get the fixed mock weather forecast for a named city.",
+          "name": "get_weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ],
+    "top_p": 1
+  }
+]

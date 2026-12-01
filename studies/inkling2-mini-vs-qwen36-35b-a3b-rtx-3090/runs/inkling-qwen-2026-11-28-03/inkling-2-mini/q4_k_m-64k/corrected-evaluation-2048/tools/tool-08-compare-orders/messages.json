@@ -1,0 +1,46 @@
+[
+  {
+    "content": "Compare the status of ORD-1042 and ORD-7788.",
+    "role": "user"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I should look up both orders. These are independent calls, so I can make them in parallel.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-1042\"}",
+          "name": "lookup_order"
+        },
+        "id": "YTBZhrqBXAB7ogmgghQjApcwlDziBDaV",
+        "type": "function"
+      },
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-7788\"}",
+          "name": "lookup_order"
+        },
+        "id": "m620ckIgFEDsig4lFe1gbc635WTdl994",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "YTBZhrqBXAB7ogmgghQjApcwlDziBDaV"
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "m620ckIgFEDsig4lFe1gbc635WTdl994"
+  },
+  {
+    "content": "Here's the comparison:\n\n| | ORD-1042 | ORD-7788 |\n|---|---|---|\n| Status | shipped | delivered |\n| Carrier | ParcelFox | ParcelFox |\n| ETA | 2026-12-02 | 2026-11-25 |\n\nBoth orders shipped via ParcelFox. ORD-7788 is further along — it's already delivered (ETA 2026-11-25), while ORD-1042 is still in transit (shipped, ETA 2026-12-02).",
+    "reasoning_content": "Both orders are returned. Let me compare:\n\nORD-1042: carrier ParcelFox, eta 2026-12-02, status shipped\nORD-7788: carrier ParcelFox, eta 2026-11-25, status delivered\n\nBoth are ParcelFox. ORD-7788 is delivered (eta 2026-11-25), ORD-1042 is shipped with eta 2026-12-02.\n\nI should present a clear comparison. No need for more tools.",
+    "role": "assistant"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "elapsed_seconds": 1.375472376937978,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-7788\"}}<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 384,
+            "min_keep": 0,
+            "min_p": 0.0,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 384,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 50,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": false,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Check order ORD-7788 and tell me whether it has arrived.<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 873.185,
+            "predicted_n": 72,
+            "predicted_per_second": 81.31152046817114,
+            "predicted_per_token_ms": 12.29838028169014,
+            "prompt_ms": 375.021,
+            "prompt_n": 492,
+            "prompt_per_second": 1311.9265321142016,
+            "prompt_per_token_ms": 0.7622378048780488
+          },
+          "tokens": [],
+          "tokens_cached": 563,
+          "tokens_evaluated": 492,
+          "tokens_predicted": 72,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": "",
+              "reasoning_content": "The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"order_id\":\"ORD-7788\"}",
+                    "name": "lookup_order"
+                  },
+                  "id": "4ESItd2srDeAX8lctPmrngOknR38GYSp",
+                  "type": "function"
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795897668,
+        "id": "chatcmpl-oM0RwyIOpd036CDKlEDv37uPGfJE4EeH",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 873.185,
+          "predicted_n": 72,
+          "predicted_per_second": 81.31152046817114,
+          "predicted_per_token_ms": 12.29838028169014,
+          "prompt_ms": 375.021,
+          "prompt_n": 492,
+          "prompt_per_second": 1311.9265321142016,
+          "prompt_per_token_ms": 0.7622378048780488
+        },
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 492,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 564
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"lookup_order\",\"arguments\":\"{\\\"order_id\\\":\\\"ORD-7788\\\"}\"},\"id\":\"4ESItd2srDeAX8lctPmrngOknR38GYSp\"}]}}],\"created\":1795897668,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":72,\"prompt_tokens\":492,\"total_tokens\":564,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-oM0RwyIOpd036CDKlEDv37uPGfJE4EeH\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-7788\\\"}}<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"tokens_predicted\":72,\"tokens_evaluated\":492,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":50,\"top_p\":1.0,\"min_p\":0.0,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":384,\"n_predict\":384,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Check order ORD-7788 and tell me whether it has arrived.<|end_message|>\",\"has_new_line\":false,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":563,\"timings\":{\"cache_n\":0,\"prompt_n\":492,\"prompt_ms\":375.021,\"prompt_per_token_ms\":0.7622378048780488,\"prompt_per_second\":1311.9265321142016,\"predicted_n\":72,\"predicted_ms\":873.185,\"predicted_per_token_ms\":12.29838028169014,\"predicted_per_second\":81.31152046817114}},\"timings\":{\"cache_n\":0,\"prompt_n\":492,\"prompt_ms\":375.021,\"prompt_per_token_ms\":0.7622378048780488,\"prompt_per_second\":1311.9265321142016,\"predicted_n\":72,\"predicted_ms\":873.185,\"predicted_per_token_ms\":12.29838028169014,\"predicted_per_second\":81.31152046817114}}"
+  },
+  {
+    "elapsed_seconds": 1.6522832069313154,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>The order lookup returned status \"delivered\", carrier ParcelFox, eta 2026-11-25. So yes, it has arrived. I should answer directly. No need for other tools.<|end_message|><|message_model|><|content_text|>Yes — order ORD-7788 has arrived. The mock order record shows status \"delivered\" (carrier ParcelFox, ETA 2026-11-25).<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 384,
+            "min_keep": 0,
+            "min_p": 0.0,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 384,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 50,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": false,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Check order ORD-7788 and tell me whether it has arrived.<|end_message|><|message_model|><|content_thinking|>The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"ORD-7788\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>lookup_order<|content_text|>{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 983.388,
+            "predicted_n": 84,
+            "predicted_per_second": 84.40208747717077,
+            "predicted_per_token_ms": 11.848048192771085,
+            "prompt_ms": 540.141,
+            "prompt_n": 601,
+            "prompt_per_second": 1112.6724318279857,
+            "prompt_per_token_ms": 0.8987371048252911
+          },
+          "tokens": [],
+          "tokens_cached": 684,
+          "tokens_evaluated": 601,
+          "tokens_predicted": 84,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yes — order ORD-7788 has arrived. The mock order record shows status \"delivered\" (carrier ParcelFox, ETA 2026-11-25).",
+              "reasoning_content": "The order lookup returned status \"delivered\", carrier ParcelFox, eta 2026-11-25. So yes, it has arrived. I should answer directly. No need for other tools.",
+              "role": "assistant"
+            }
+          }
+        ],
+        "created": 1795897669,
+        "id": "chatcmpl-poypCsE4QkzU7tRBWnehIPkKfEvK1AX9",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 983.388,
+          "predicted_n": 84,
+          "predicted_per_second": 84.40208747717077,
+          "predicted_per_token_ms": 11.848048192771085,
+          "prompt_ms": 540.141,
+          "prompt_n": 601,
+          "prompt_per_second": 1112.6724318279857,
+          "prompt_per_token_ms": 0.8987371048252911
+        },
+        "usage": {
+          "completion_tokens": 84,
+          "prompt_tokens": 601,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 685
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Yes — order ORD-7788 has arrived. The mock order record shows status \\\"delivered\\\" (carrier ParcelFox, ETA 2026-11-25).\",\"reasoning_content\":\"The order lookup returned status \\\"delivered\\\", carrier ParcelFox, eta 2026-11-25. So yes, it has arrived. I should answer directly. No need for other tools.\"}}],\"created\":1795897669,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":84,\"prompt_tokens\":601,\"total_tokens\":685,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-poypCsE4QkzU7tRBWnehIPkKfEvK1AX9\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>The order lookup returned status \\\"delivered\\\", carrier ParcelFox, eta 2026-11-25. So yes, it has arrived. I should answer directly. No need for other tools.<|end_message|><|message_model|><|content_text|>Yes — order ORD-7788 has arrived. The mock order record shows status \\\"delivered\\\" (carrier ParcelFox, ETA 2026-11-25).<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/iq3_s/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\"tokens_predicted\":84,\"tokens_evaluated\":601,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":50,\"top_p\":1.0,\"min_p\":0.0,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":384,\"n_predict\":384,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Check order ORD-7788 and tell me whether it has arrived.<|end_message|><|message_model|><|content_thinking|>The user wants me to check order ORD-7788 and tell whether it has arrived. I have a lookup_order tool. Let me call it.<|end_message|><|message_model|>lookup_order<|content_invoke_tool_json|>{\\\"name\\\":\\\"lookup_order\\\",\\\"args\\\":{\\\"order_id\\\":\\\"ORD-7788\\\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>lookup_order<|content_text|>{\\\"carrier\\\": \\\"ParcelFox\\\", \\\"eta\\\": \\\"2026-11-25\\\", \\\"status\\\": \\\"delivered\\\"}<|end_message|>\",\"has_new_line\":false,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":684,\"timings\":{\"cache_n\":0,\"prompt_n\":601,\"prompt_ms\":540.141,\"prompt_per_token_ms\":0.8987371048252911,\"prompt_per_second\":1112.6724318279857,\"predicted_n\":84,\"predicted_ms\":983.388,\"predicted_per_token_ms\":11.848048192771085,\"predicted_per_second\":84.40208747717077}},\"timings\":{\"cache_n\":0,\"prompt_n\":601,\"prompt_ms\":540.141,\"prompt_per_token_ms\":0.8987371048252911,\"prompt_per_second\":1112.6724318279857,\"predicted_n\":84,\"predicted_ms\":983.388,\"predicted_per_token_ms\":11.848048192771085,\"predicted_per_second\":84.40208747717077}}"
+  }
+]

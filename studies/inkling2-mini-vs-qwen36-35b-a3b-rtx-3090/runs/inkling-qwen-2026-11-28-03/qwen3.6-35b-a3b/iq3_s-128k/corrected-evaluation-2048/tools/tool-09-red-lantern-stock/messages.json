@@ -1,0 +1,53 @@
+[
+  {
+    "content": "Is the Red Camp Lantern available? Search for it and check the stock count.",
+    "role": "user"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The user wants to know if the \"Red Camp Lantern\" is available.\nI need to:\n1. Search for the product \"Red Camp Lantern\" using `search_product`.\n2. Get the stock count for the SKU found using `get_stock`.\n\nLet's start with searching for the product.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"query\":\"Red Camp Lantern\"}",
+          "name": "search_product"
+        },
+        "id": "o21ZXS9lxSavjxPXsr98suJnhy6ViYjo",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"products\": [{\"name\": \"Red Camp Lantern\", \"price\": 32.0, \"sku\": \"LNT-RED\"}]}",
+    "name": "search_product",
+    "role": "tool",
+    "tool_call_id": "o21ZXS9lxSavjxPXsr98suJnhy6ViYjo"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The product search returned the \"Red Camp Lantern\" with SKU \"LNT-RED\". Now I need to check the stock for this SKU using the `get_stock` function.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"sku\":\"LNT-RED\"}",
+          "name": "get_stock"
+        },
+        "id": "ceuRlzeIRYyfYSZPs0UiMhytKvhU9FsG",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"in_stock\": false, \"quantity\": 0, \"sku\": \"LNT-RED\"}",
+    "name": "get_stock",
+    "role": "tool",
+    "tool_call_id": "ceuRlzeIRYyfYSZPs0UiMhytKvhU9FsG"
+  },
+  {
+    "content": "The Red Camp Lantern (SKU: LNT-RED) is currently **not available**. The stock count is 0.",
+    "reasoning_content": "The product search found the \"Red Camp Lantern\" with SKU \"LNT-RED\". The stock check shows that it is currently out of stock (in_stock: false, quantity: 0). I will inform the user about this.",
+    "role": "assistant"
+  }
+]

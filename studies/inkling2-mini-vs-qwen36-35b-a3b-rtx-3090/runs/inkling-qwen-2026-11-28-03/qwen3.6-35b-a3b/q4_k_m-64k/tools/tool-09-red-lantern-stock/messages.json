@@ -1,0 +1,53 @@
+[
+  {
+    "content": "Is the Red Camp Lantern available? Search for it and check the stock count.",
+    "role": "user"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The user wants to know if the \"Red Camp Lantern\" is available.\nI need to:\n1. Search for the product \"Red Camp Lantern\" to get its SKU.\n2. Check the stock count for that SKU.\n\nLet's start by searching for the product.\nFunction: `search_product` with query \"Red Camp Lantern\".\nThen, use the result to call `get_stock`.\nLet's do the first step.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"query\":\"Red Camp Lantern\"}",
+          "name": "search_product"
+        },
+        "id": "d4vlcLnoHkPcUZgpaIm5M8b9gMYqwxXw",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"products\": [{\"name\": \"Red Camp Lantern\", \"price\": 32.0, \"sku\": \"LNT-RED\"}]}",
+    "name": "search_product",
+    "role": "tool",
+    "tool_call_id": "d4vlcLnoHkPcUZgpaIm5M8b9gMYqwxXw"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The product search returned the SKU \"LNT-RED\" for the Red Camp Lantern. Now I need to check the stock count for this SKU using the `get_stock` function.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"sku\":\"LNT-RED\"}",
+          "name": "get_stock"
+        },
+        "id": "sdnUUthfScyGH9PcMvPwDpHqPoPNpV5H",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"in_stock\": false, \"quantity\": 0, \"sku\": \"LNT-RED\"}",
+    "name": "get_stock",
+    "role": "tool",
+    "tool_call_id": "sdnUUthfScyGH9PcMvPwDpHqPoPNpV5H"
+  },
+  {
+    "content": "The Red Camp Lantern (SKU: LNT-RED) is currently **out of stock**. There are 0 units available.",
+    "reasoning_content": "The search returned the product \"Red Camp Lantern\" with SKU \"LNT-RED\". The stock check shows that it is currently out of stock (in_stock: false, quantity: 0). I can now provide the answer to the user.",
+    "role": "assistant"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "content": "Compare the status of ORD-1042 and ORD-7788.",
+    "role": "user"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The user wants to compare the status of two orders: ORD-1042 and ORD-7788. I need to look up both orders. Let me call lookup_order for both in parallel.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-1042\"}",
+          "name": "lookup_order"
+        },
+        "id": "oRS9OP5U9Oq1xqekIkuJtsmZeuu9Mtu1",
+        "type": "function"
+      },
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-7788\"}",
+          "name": "lookup_order"
+        },
+        "id": "UUi9y2TSTXWC2atI1ERIn0vzU0xOZKwd",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "oRS9OP5U9Oq1xqekIkuJtsmZeuu9Mtu1"
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "UUi9y2TSTXWC2atI1ERIn0vzU0xOZKwd"
+  },
+  {
+    "content": "Here's the comparison:\n\n| Order | Status | Carrier | ETA |\n|---|---|---|---|\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\n\nKey differences:\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\n- Both use the same carrier, ParcelFox.\n\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.",
+    "reasoning_content": "Both orders found. Let me compare:\n\nORD-1042: carrier ParcelFox, ETA 2026-12-02, status shipped\nORD-7788: carrier ParcelFox, ETA 2026-11-25, status delivered\n\nComparison: same carrier. ORD-7788 is delivered (ETA 2026-11-25), ORD-1042 is shipped with ETA 2026-12-02. So ORD-7788 is ahead/completed; ORD-1042 is in transit.\n\nI should present this clearly. No need for more tools.",
+    "role": "assistant"
+  }
+]

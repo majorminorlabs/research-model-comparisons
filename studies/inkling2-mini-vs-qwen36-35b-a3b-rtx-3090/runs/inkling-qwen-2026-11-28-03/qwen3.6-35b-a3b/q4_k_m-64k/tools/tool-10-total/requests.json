@@ -1,0 +1,119 @@
+[
+  {
+    "max_tokens": 384,
+    "messages": [
+      {
+        "content": "A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.",
+        "role": "user"
+      },
+      {
+        "content": "",
+        "reasoning_content": "Thinking Process:\n1.  **Identify the core task**: Calculate the final total of an item with a given price, shipping fee, and discount.\n2.  **Extract values**:\n   - Item price: $32\n   - Shipping fee: $5\n   - Discount: $2\n3.  **Formulate the calculation**: Final Total = Item Price + Shipping Fee - Discount\n   - Calculation: 32 + 5 - 2\n4.  **Use the calculator tool**:\n   - Expression: \"32 + 5 - 2\"\n5.  **Execute tool call**: `calculator(expression=\"32 + 5 - 2\")`\n6.  **Process result**: The calculator will return 35.\n7.  **Formulate response**: State the calculation and the final total clearly. \"The final total is $35.\" (32 + 5 - 2 = 35)\n   - Check for any ambiguity: Usually, discounts are applied to the item price, and shipping is added. Sometimes shipping is discounted, but standard retail math is (Item - Discount) + Shipping, or Item + Shipping - Discount. Both yield the same result here: (32 - 2) + 5 = 35, or 32 + 5 - 2 = 35.\n   - I will just use the calculator as requested.\n   - Call calculator.✅\n   - Output result.✅\n   - All steps clear. Proceed. \n   - Tool call: `calculator(expression=\"32 + 5 - 2\")` -> returns 35.\n   - Response: The final total is $35. (32 + 5 - 2 = 35)✅\n   - Ready. \n  ",
+        "role": "assistant"
+      }
+    ],
+    "model": "local-model",
+    "seed": 20261128,
+    "stream": false,
+    "temperature": 0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "function": {
+          "description": "Look up a mock order by its exact order ID.",
+          "name": "lookup_order",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.",
+          "name": "calculator",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Find a product in the mock catalog by its name or description.",
+          "name": "search_product",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check mock inventory for an exact SKU.",
+          "name": "get_stock",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Get the fixed mock weather forecast for a named city.",
+          "name": "get_weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ],
+    "top_p": 1
+  }
+]

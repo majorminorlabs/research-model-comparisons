@@ -1,0 +1,298 @@
+[
+  {
+    "elapsed_seconds": 2.6019241439644247,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\n\nThis is straightforward: 32 + 5 - 2 = 35.\n\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.<|end_message|><|message_model|>calculator<|content_invoke_tool_json|>{\"name\":\"calculator\",\"args\":{\"expression\":\"32 + 5 - 2\"}}<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 384,
+            "min_keep": 0,
+            "min_p": 0.05000000074505806,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 384,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 40,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": true,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 2119.852,
+            "predicted_n": 159,
+            "predicted_per_second": 74.5335051692288,
+            "predicted_per_token_ms": 13.41678481012658,
+            "prompt_ms": 345.683,
+            "prompt_n": 498,
+            "prompt_per_second": 1440.6262384901775,
+            "prompt_per_token_ms": 0.6941425702811245
+          },
+          "tokens": [],
+          "tokens_cached": 656,
+          "tokens_evaluated": 498,
+          "tokens_predicted": 159,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": "",
+              "reasoning_content": "The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\n\nThis is straightforward: 32 + 5 - 2 = 35.\n\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"expression\":\"32 + 5 - 2\"}",
+                    "name": "calculator"
+                  },
+                  "id": "c73Vdu25kGcgul7IFFBw1ENUjzsF9cJW",
+                  "type": "function"
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795896230,
+        "id": "chatcmpl-pseCFlYS9ChK4XNV5Ad8C4BxM3UcfWCU",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 2119.852,
+          "predicted_n": 159,
+          "predicted_per_second": 74.5335051692288,
+          "predicted_per_token_ms": 13.41678481012658,
+          "prompt_ms": 345.683,
+          "prompt_n": 498,
+          "prompt_per_second": 1440.6262384901775,
+          "prompt_per_token_ms": 0.6941425702811245
+        },
+        "usage": {
+          "completion_tokens": 159,
+          "prompt_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 657
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\\n\\nThis is straightforward: 32 + 5 - 2 = 35.\\n\\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"calculator\",\"arguments\":\"{\\\"expression\\\":\\\"32 + 5 - 2\\\"}\"},\"id\":\"c73Vdu25kGcgul7IFFBw1ENUjzsF9cJW\"}]}}],\"created\":1795896230,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":159,\"prompt_tokens\":498,\"total_tokens\":657,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pseCFlYS9ChK4XNV5Ad8C4BxM3UcfWCU\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\\n\\nThis is straightforward: 32 + 5 - 2 = 35.\\n\\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.<|end_message|><|message_model|>calculator<|content_invoke_tool_json|>{\\\"name\\\":\\\"calculator\\\",\\\"args\\\":{\\\"expression\\\":\\\"32 + 5 - 2\\\"}}<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf\",\"tokens_predicted\":159,\"tokens_evaluated\":498,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":40,\"top_p\":1.0,\"min_p\":0.05000000074505806,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":384,\"n_predict\":384,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.<|end_message|>\",\"has_new_line\":true,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":656,\"timings\":{\"cache_n\":0,\"prompt_n\":498,\"prompt_ms\":345.683,\"prompt_per_token_ms\":0.6941425702811245,\"prompt_per_second\":1440.6262384901775,\"predicted_n\":159,\"predicted_ms\":2119.852,\"predicted_per_token_ms\":13.41678481012658,\"predicted_per_second\":74.5335051692288}},\"timings\":{\"cache_n\":0,\"prompt_n\":498,\"prompt_ms\":345.683,\"prompt_per_token_ms\":0.6941425702811245,\"prompt_per_second\":1440.6262384901775,\"predicted_n\":159,\"predicted_ms\":2119.852,\"predicted_per_token_ms\":13.41678481012658,\"predicted_per_second\":74.5335051692288}}"
+  },
+  {
+    "elapsed_seconds": 1.3894491069950163,
+    "parsed": {
+      "body": {
+        "__verbose": {
+          "content": "<|message_model|><|content_thinking|>The calculation confirms 35.0. Now provide the answer.<|end_message|><|message_model|><|content_text|>Final total: **$35**\n\nCalculation: $32 (item) + $5 (shipping) − $2 (discount) = $35.<|end_message|>",
+          "generation_settings": {
+            "adaptive_decay": 0.8999999761581421,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "chat_format": "peg-native",
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "generation_prompt": "",
+            "grammar": "json-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= trigger\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\ntool-call ::= <[200001]> (until-20 <[200049]> \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]>)\ntool-calls-rest ::= \"{\" space \"\\\"name\\\"\" space \":\" space \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\" space \",\" space \"\\\"args\\\"\" space \":\" space json-value space \"}\" <[200010]> tool-call*\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\nuntil-20 ::= | !<[200049]> until-20\n",
+            "grammar_lazy": false,
+            "grammar_triggers": [],
+            "ignore_eos": false,
+            "logit_bias": [],
+            "lora": [],
+            "max_tokens": 384,
+            "min_keep": 0,
+            "min_p": 0.05000000074505806,
+            "mirostat": 0,
+            "mirostat_eta": 0.10000000149011612,
+            "mirostat_tau": 5.0,
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_predict": 384,
+            "n_probs": 0,
+            "post_sampling_probs": false,
+            "presence_penalty": 0.0,
+            "preserved_tokens": [
+              200001,
+              200004,
+              200008,
+              200010,
+              200049
+            ],
+            "reasoning_format": "deepseek",
+            "reasoning_in_content": false,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "seed": 20261128,
+            "speculative.types": "none",
+            "stop": [],
+            "stream": false,
+            "temperature": 0.0,
+            "timings_per_token": false,
+            "top_k": 40,
+            "top_n_sigma": -1.0,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612
+          },
+          "has_new_line": true,
+          "id_slot": 0,
+          "index": 0,
+          "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+          "prompt": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Look up a mock order by its exact order ID.\",\"name\":\"lookup_order\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\",\"name\":\"calculator\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"expression\":{\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Find a product in the mock catalog by its name or description.\",\"name\":\"search_product\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Check mock inventory for an exact SKU.\",\"name\":\"get_stock\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"sku\":{\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"},\"type\":\"function\"},{\"description\":\"Get the fixed mock weather forecast for a named city.\",\"name\":\"get_weather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.<|end_message|><|message_model|><|content_thinking|>The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\n\nThis is straightforward: 32 + 5 - 2 = 35.\n\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.<|end_message|><|message_model|>calculator<|content_invoke_tool_json|>{\"name\":\"calculator\",\"args\":{\"expression\":\"32 + 5 - 2\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>calculator<|content_text|>{\"result\": 35.0}<|end_message|>",
+          "stop": true,
+          "stop_type": "eos",
+          "stopping_word": "",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 715.819,
+            "predicted_n": 54,
+            "predicted_per_second": 74.04106345319138,
+            "predicted_per_token_ms": 13.506018867924528,
+            "prompt_ms": 586.886,
+            "prompt_n": 671,
+            "prompt_per_second": 1143.322553272697,
+            "prompt_per_token_ms": 0.8746438152011922
+          },
+          "tokens": [],
+          "tokens_cached": 724,
+          "tokens_evaluated": 671,
+          "tokens_predicted": 54,
+          "truncated": false
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Final total: **$35**\n\nCalculation: $32 (item) + $5 (shipping) − $2 (discount) = $35.",
+              "reasoning_content": "The calculation confirms 35.0. Now provide the answer.",
+              "role": "assistant"
+            }
+          }
+        ],
+        "created": 1795896231,
+        "id": "chatcmpl-qtReNNMvjKxs190NBx5NhN8y7CVau75l",
+        "model": "/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+        "object": "chat.completion",
+        "system_fingerprint": "b12833-31b1752ed",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 715.819,
+          "predicted_n": 54,
+          "predicted_per_second": 74.04106345319138,
+          "predicted_per_token_ms": 13.506018867924528,
+          "prompt_ms": 586.886,
+          "prompt_n": 671,
+          "prompt_per_second": 1143.322553272697,
+          "prompt_per_token_ms": 0.8746438152011922
+        },
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 671,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 725
+        }
+      },
+      "status": "200"
+    },
+    "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Final total: **$35**\\n\\nCalculation: $32 (item) + $5 (shipping) − $2 (discount) = $35.\",\"reasoning_content\":\"The calculation confirms 35.0. Now provide the answer.\"}}],\"created\":1795896231,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf\",\"system_fingerprint\":\"b12833-31b1752ed\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":671,\"total_tokens\":725,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qtReNNMvjKxs190NBx5NhN8y7CVau75l\",\"__verbose\":{\"index\":0,\"content\":\"<|message_model|><|content_thinking|>The calculation confirms 35.0. Now provide the answer.<|end_message|><|message_model|><|content_text|>Final total: **$35**\\n\\nCalculation: $32 (item) + $5 (shipping) − $2 (discount) = $35.<|end_message|>\",\"tokens\":[],\"id_slot\":0,\"stop\":true,\"model\":\"/workspace/experiment/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf\",\"tokens_predicted\":54,\"tokens_evaluated\":671,\"generation_settings\":{\"seed\":20261128,\"temperature\":0.0,\"dynatemp_range\":0.0,\"dynatemp_exponent\":1.0,\"top_k\":40,\"top_p\":1.0,\"min_p\":0.05000000074505806,\"top_n_sigma\":-1.0,\"xtc_probability\":0.0,\"xtc_threshold\":0.10000000149011612,\"typical_p\":1.0,\"repeat_last_n\":64,\"repeat_penalty\":1.0,\"presence_penalty\":0.0,\"frequency_penalty\":0.0,\"dry_multiplier\":0.0,\"dry_base\":1.75,\"dry_allowed_length\":2,\"dry_penalty_last_n\":64,\"dry_sequence_breakers\":[\"\\n\",\":\",\"\\\"\",\"*\"],\"mirostat\":0,\"mirostat_tau\":5.0,\"mirostat_eta\":0.10000000149011612,\"adaptive_target\":-1.0,\"adaptive_decay\":0.8999999761581421,\"stop\":[],\"max_tokens\":384,\"n_predict\":384,\"n_keep\":0,\"n_discard\":0,\"ignore_eos\":false,\"stream\":false,\"logit_bias\":[],\"n_probs\":0,\"min_keep\":0,\"grammar\":\"json-array ::= \\\"[\\\" space (\\\"]\\\" | json-value (space \\\",\\\" space json-value)* space \\\"]\\\")\\njson-bool ::= \\\"true\\\" | \\\"false\\\"\\njson-null ::= \\\"null\\\"\\njson-number ::= \\\"-\\\"? (\\\"0\\\" | [1-9] [0-9]*) (\\\".\\\" [0-9]+)? ((\\\"e\\\" | \\\"E\\\") [+-]? [0-9]+)?\\njson-object ::= \\\"{\\\" space (\\\"}\\\" | json-string space \\\":\\\" space json-value (space \\\",\\\" space json-string space \\\":\\\" space json-value)* space \\\"}\\\")\\njson-string ::= \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\"\\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\\nroot ::= trigger\\nspace ::= | \\\" \\\" | \\\"\\\\n\\\"{1,2} [ \\\\t]{0,20}\\ntool-call ::= <[200001]> (until-20 <[200049]> \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]>)\\ntool-calls-rest ::= \\\"{\\\" space \\\"\\\\\\\"name\\\\\\\"\\\" space \\\":\\\" space \\\"\\\\\\\"\\\" ( [^\\\"\\\\\\\\] | \\\"\\\\\\\\\\\" ( [\\\"\\\\\\\\/ bfnrt] | \\\"u\\\" [0-9a-fA-F]{4} ) )* \\\"\\\\\\\"\\\" space \\\",\\\" space \\\"\\\\\\\"args\\\\\\\"\\\" space \\\":\\\" space json-value space \\\"}\\\" <[200010]> tool-call*\\ntrigger ::= | <[200049]> tool-calls-rest | !<[200049]> trigger\\nuntil-20 ::= | !<[200049]> until-20\\n\",\"grammar_lazy\":false,\"grammar_triggers\":[],\"preserved_tokens\":[200001,200004,200008,200010,200049],\"chat_format\":\"peg-native\",\"reasoning_format\":\"deepseek\",\"reasoning_in_content\":false,\"generation_prompt\":\"\",\"samplers\":[\"penalties\",\"dry\",\"top_n_sigma\",\"top_k\",\"typ_p\",\"top_p\",\"min_p\",\"xtc\",\"temperature\"],\"speculative.types\":\"none\",\"timings_per_token\":false,\"post_sampling_probs\":false,\"backend_sampling\":false,\"lora\":[]},\"prompt\":\"<|message_system|>tool_declare<|content_xml|>[{\\\"description\\\":\\\"Look up a mock order by its exact order ID.\\\",\\\"name\\\":\\\"lookup_order\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"order_id\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"order_id\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.\\\",\\\"name\\\":\\\"calculator\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"expression\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"expression\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Find a product in the mock catalog by its name or description.\\\",\\\"name\\\":\\\"search_product\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"query\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"query\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Check mock inventory for an exact SKU.\\\",\\\"name\\\":\\\"get_stock\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sku\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"sku\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"},{\\\"description\\\":\\\"Get the fixed mock weather forecast for a named city.\\\",\\\"name\\\":\\\"get_weather\\\",\\\"parameters\\\":{\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"city\\\":{\\\"type\\\":\\\"string\\\"}},\\\"required\\\":[\\\"city\\\"],\\\"type\\\":\\\"object\\\"},\\\"type\\\":\\\"function\\\"}]<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.<|end_message|><|message_model|><|content_thinking|>The user asks a simple arithmetic question: A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\\n\\nThis is straightforward: 32 + 5 - 2 = 35.\\n\\nI could use the calculator tool, but it's simple arithmetic. The instructions say to use tools when needed. The calculator tool exists for basic arithmetic. I can just compute mentally, but maybe use calculator to be safe. The question doesn't require any external data. I'll just answer directly, or use calculator. Let me use calculator to be precise.<|end_message|><|message_model|>calculator<|content_invoke_tool_json|>{\\\"name\\\":\\\"calculator\\\",\\\"args\\\":{\\\"expression\\\":\\\"32 + 5 - 2\\\"}}<|end_message|><|content_model_end_sampling|><|message_tool|>calculator<|content_text|>{\\\"result\\\": 35.0}<|end_message|>\",\"has_new_line\":true,\"truncated\":false,\"stop_type\":\"eos\",\"stopping_word\":\"\",\"tokens_cached\":724,\"timings\":{\"cache_n\":0,\"prompt_n\":671,\"prompt_ms\":586.886,\"prompt_per_token_ms\":0.8746438152011922,\"prompt_per_second\":1143.322553272697,\"predicted_n\":54,\"predicted_ms\":715.819,\"predicted_per_token_ms\":13.506018867924528,\"predicted_per_second\":74.04106345319138}},\"timings\":{\"cache_n\":0,\"prompt_n\":671,\"prompt_ms\":586.886,\"prompt_per_token_ms\":0.8746438152011922,\"prompt_per_second\":1143.322553272697,\"predicted_n\":54,\"predicted_ms\":715.819,\"predicted_per_token_ms\":13.506018867924528,\"predicted_per_second\":74.04106345319138}}"
+  }
+]

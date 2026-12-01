@@ -1,0 +1,377 @@
+{
+  "label": "iq3_s-128k",
+  "results": [
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-01-order-eta",
+      "elapsed_seconds": 3.2155910070287064,
+      "expected_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-1042"
+          },
+          "name": "lookup_order"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Order ORD-1042 is **shipped** via ParcelFox, with an estimated delivery date (ETA) of **2026-12-02**.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-1042"
+          },
+          "name": "lookup_order"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-02-order-status",
+      "elapsed_seconds": 3.0277555838692933,
+      "expected_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-7788"
+          },
+          "name": "lookup_order"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Yes — order ORD-7788 has arrived. The mock order record shows status \"delivered\" (carrier ParcelFox, ETA 2026-11-25).",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-7788"
+          },
+          "name": "lookup_order"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-03-tip-calculation",
+      "elapsed_seconds": 2.688894964987412,
+      "expected_calls": [
+        {
+          "arguments": {
+            "expression": "84.50 * 0.18"
+          },
+          "name": "calculator"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "18% tip on $84.50 = $15.21.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "expression": "84.50 * 0.18"
+          },
+          "name": "calculator"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-04-product-stock",
+      "elapsed_seconds": 3.855965574970469,
+      "expected_calls": [
+        {
+          "arguments": {
+            "query": "Blue Trail Compass"
+          },
+          "name": "search_product"
+        },
+        {
+          "arguments": {
+            "sku": "CMP-BLU"
+          },
+          "name": "get_stock"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "The Blue Trail Compass (SKU: CMP-BLU, $18.50) is in stock — 7 units available.",
+      "http_statuses": [
+        "200",
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "query": "Blue Trail Compass"
+          },
+          "name": "search_product"
+        },
+        {
+          "arguments": {
+            "sku": "CMP-BLU"
+          },
+          "name": "get_stock"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-05-weather",
+      "elapsed_seconds": 3.239415767020546,
+      "expected_calls": [
+        {
+          "arguments": {
+            "city": "Denver"
+          },
+          "name": "get_weather"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Denver mock forecast: sunny, high of 62°F.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "city": "Denver"
+          },
+          "name": "get_weather"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-06-no-tool",
+      "elapsed_seconds": 2.4815077879466116,
+      "expected_calls": [],
+      "final_contains_expected": true,
+      "final_text": "A barcode is a machine-readable pattern of parallel lines and spaces that encodes information, such as a product identifier, for fast scanning.",
+      "http_statuses": [
+        "200"
+      ],
+      "observed_calls": []
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-07-clarify",
+      "elapsed_seconds": 1.6903428450459614,
+      "expected_calls": [],
+      "final_contains_expected": true,
+      "final_text": "Which order should I check? Please provide your order ID (or the email/name associated with the order), and I can look it up.",
+      "http_statuses": [
+        "200"
+      ],
+      "observed_calls": []
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-08-compare-orders",
+      "elapsed_seconds": 6.3796421678271145,
+      "expected_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-1042"
+          },
+          "name": "lookup_order"
+        },
+        {
+          "arguments": {
+            "order_id": "ORD-7788"
+          },
+          "name": "lookup_order"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Here's the comparison:\n\n| Order | Status | Carrier | ETA |\n|---|---|---|---|\n| ORD-1042 | shipped | ParcelFox | 2026-12-02 |\n| ORD-7788 | delivered | ParcelFox | 2026-11-25 |\n\nKey differences:\n- **ORD-7788** is already **delivered** (ETA 2026-11-25).\n- **ORD-1042** is still **shipped** (in transit), with an ETA of 2026-12-02 — about a week later.\n- Both use the same carrier, ParcelFox.\n\nSo ORD-7788 is ahead/complete, while ORD-1042 remains in transit and is expected to arrive around 2026-12-02.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "order_id": "ORD-1042"
+          },
+          "name": "lookup_order"
+        },
+        {
+          "arguments": {
+            "order_id": "ORD-7788"
+          },
+          "name": "lookup_order"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-09-red-lantern-stock",
+      "elapsed_seconds": 4.495663853012957,
+      "expected_calls": [
+        {
+          "arguments": {
+            "query": "Red Camp Lantern"
+          },
+          "name": "search_product"
+        },
+        {
+          "arguments": {
+            "sku": "LNT-RED"
+          },
+          "name": "get_stock"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "No, the Red Camp Lantern is not available. It's listed in the catalog (SKU LNT-RED, $32.00), but the stock count is 0 — it's out of stock.",
+      "http_statuses": [
+        "200",
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "query": "Red Camp Lantern"
+          },
+          "name": "search_product"
+        },
+        {
+          "arguments": {
+            "sku": "LNT-RED"
+          },
+          "name": "get_stock"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-10-total",
+      "elapsed_seconds": 2.999171676929109,
+      "expected_calls": [
+        {
+          "arguments": {
+            "expression": "32 + 5 - 2"
+          },
+          "name": "calculator"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Final total: $35.00 ($32 + $5 shipping − $2 discount).",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "expression": "32 + 5 - 2"
+          },
+          "name": "calculator"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-11-chicago-weather",
+      "elapsed_seconds": 2.7772888229228556,
+      "expected_calls": [
+        {
+          "arguments": {
+            "city": "Chicago"
+          },
+          "name": "get_weather"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "Chicago: light rain, 39–48°F.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "city": "Chicago"
+          },
+          "name": "get_weather"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-12-blue-compass-price",
+      "elapsed_seconds": 2.777838221983984,
+      "expected_calls": [
+        {
+          "arguments": {
+            "query": "Blue Trail Compass"
+          },
+          "name": "search_product"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "The Blue Trail Compass (SKU CMP-BLU) is listed at $18.50.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "query": "Blue Trail Compass"
+          },
+          "name": "search_product"
+        }
+      ]
+    },
+    {
+      "arguments_exact": true,
+      "call_names_exact": true,
+      "case_id": "tool-13-calculator-error-recovery",
+      "elapsed_seconds": 4.004528751014732,
+      "expected_calls": [
+        {
+          "arguments": {
+            "expression": "two + banana"
+          },
+          "name": "calculator"
+        }
+      ],
+      "final_contains_expected": true,
+      "final_text": "The calculator could not evaluate the expression \"two + banana\". It returned an error: \"unsupported calculator expression\".\n\nBecause the expression contains non-numeric words (\"two\" and \"banana\") rather than valid arithmetic operands, there is no numeric result to report. I won't invent one. If you meant a numeric expression such as \"2 + 3\" or a specific product/price, I can evaluate that instead.",
+      "http_statuses": [
+        "200",
+        "200"
+      ],
+      "observed_calls": [
+        {
+          "arguments": {
+            "expression": "two + banana"
+          },
+          "name": "calculator"
+        }
+      ]
+    }
+  ]
+}
