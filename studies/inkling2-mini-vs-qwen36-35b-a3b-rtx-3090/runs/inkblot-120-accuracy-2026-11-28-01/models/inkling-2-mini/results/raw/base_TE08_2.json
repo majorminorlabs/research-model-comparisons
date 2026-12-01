@@ -1,0 +1,140 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TE08",
+    "repetition": 2,
+    "seed": 3245334091
+  },
+  "task": {
+    "id": "TE08",
+    "category": "terminal_system",
+    "prompt": "Give a command to show listening TCP sockets with process information using ss. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command.",
+    "reference_response": {
+      "result": "ss -ltnp"
+    },
+    "negative_control": {
+      "result": "ss -tan"
+    },
+    "scorer": "terminal-command-allowlist-v1",
+    "accepted_responses": [
+      {
+        "result": "ss -ltnp"
+      },
+      {
+        "result": "ss -ltpn"
+      },
+      {
+        "result": "ss -nltp"
+      },
+      {
+        "result": "ss -ntlp"
+      },
+      {
+        "result": "ss -p -l -t -n"
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"result\":\"ss -tnlp\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Give a command to show listening TCP sockets with process information using ss. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3245334091,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"result\":\"ss -tnlp\"}",
+                "reasoning_content": "The user wants a command to show listening TCP sockets with process information using ss. Need respond JSON only, exactly one JSON object with single key \"result\" string value command.\n\nNeed determine best command. ss options: -t for TCP, -l listening, -p process info, -n numeric maybe. Command: ss -tnlp. Shows listening TCP sockets with process info. Could include -H? No. Need process information requires root for other users. Command string: \"ss -tnlp\". Ensure JSON only no markdown. Final only JSON. No extra text.\n\nNeed be careful: ss -tnlp: -t TCP, -l listening, -n numeric, -p process. Good.\n\nFinal exactly one JSON object. No markdown. Ensure valid JSON string."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 183,
+            "prompt_tokens": 61,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 61,
+            "prompt_ms": 163.208,
+            "prompt_per_token_ms": 2.6755409836065573,
+            "prompt_per_second": 373.7561884221362,
+            "predicted_n": 183,
+            "predicted_ms": 2420.551,
+            "predicted_per_token_ms": 13.299730769230768,
+            "predicted_per_second": 75.18949197930554
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give a command to show listening TCP sockets with process information using ss. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 61,
+      "completion_tokens": 183
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 163.208,
+        "prompt_per_token_ms": 2.6755409836065573,
+        "prompt_per_second": 373.7561884221362,
+        "predicted_n": 183,
+        "predicted_ms": 2420.551,
+        "predicted_per_token_ms": 13.299730769230768,
+        "predicted_per_second": 75.18949197930554
+      }
+    ],
+    "ttft_ms": [
+      241.90411809831858
+    ],
+    "request_ms": [
+      2625.012000091374
+    ],
+    "prompt_tps": 373.7561884221362,
+    "decode_tps": 75.60262105611491
+  },
+  "finish_reason": "stop",
+  "content": "{\"result\":\"ss -tnlp\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 61,
+    "completion_tokens": 183
+  },
+  "success": 0,
+  "failure_class": "incorrect_command",
+  "failure_detail": null
+}

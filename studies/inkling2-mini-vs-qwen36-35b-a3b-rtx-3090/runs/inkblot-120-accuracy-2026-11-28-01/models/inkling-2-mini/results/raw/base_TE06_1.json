@@ -1,0 +1,143 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TE06",
+    "repetition": 1,
+    "seed": 1371524917
+  },
+  "task": {
+    "id": "TE06",
+    "category": "terminal_system",
+    "prompt": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command.",
+    "reference_response": {
+      "result": "grep -R 'ERROR' ./app"
+    },
+    "negative_control": {
+      "result": "grep 'ERROR' ./app"
+    },
+    "scorer": "terminal-command-allowlist-v1",
+    "accepted_responses": [
+      {
+        "result": "grep -R 'ERROR' ./app"
+      },
+      {
+        "result": "grep -r 'ERROR' ./app"
+      },
+      {
+        "result": "grep -R \"ERROR\" ./app"
+      },
+      {
+        "result": "grep -r \"ERROR\" ./app"
+      },
+      {
+        "result": "grep -R ERROR ./app"
+      },
+      {
+        "result": "grep -r ERROR ./app"
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"result\":\"grep -R -F -w 'ERROR' ./app\"}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/inkling-2-mini/q4_k_m/Inkling-2-Mini-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 1371524917,
+          "max_tokens": 4096,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"result\":\"grep -R -F -w 'ERROR' ./app\"}",
+                "reasoning_content": "The user wants a command to search recursively for the literal word ERROR in ./app. Need respond JSON only, exactly one JSON object with single key \"result\" whose string value is the command.\n\nNeed determine best command. Literal word ERROR: use grep -R -F \"ERROR\" ./app. \"word\" could mean whole word? They say literal word ERROR. \"literal word\" likely means fixed string, not regex. Could use grep -R -F -w \"ERROR\" ./app to match whole word ERROR. Need parse carefully.\n\n\"search recursively for the literal word ERROR in ./app\". Recursively = -r. Literal = -F (fixed string). word = maybe -w (word match). In grep, -w matches whole words. If they say literal word ERROR, likely fixed string and word boundary. Command: grep -R -F -w \"ERROR\" ./app. Need ensure JSON string escaping. JSON only no markdown.\n\nNeed final only JSON object. No extra text. Ensure exactly one key. Use double quotes. Command string contains double quotes around ERROR; need escape in JSON. Could use single quotes inside command to avoid escaping: grep -R -F -w 'ERROR' ./app. JSON string can contain single quotes unescaped. That's valid. Command uses single quotes, fine.\n\nNeed consider if ./app may be file or directory; -R handles. Use -I? no.\n\nFinal: {\"result\":\"grep -R -F -w 'ERROR' ./app\"}\n\nCheck JSON validity: single quotes inside string okay. Exactly one JSON object. No markdown. Done."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 385,
+            "prompt_tokens": 63,
+            "total_tokens": 448,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 165.551,
+            "prompt_per_token_ms": 2.6277936507936506,
+            "prompt_per_second": 380.5473841897664,
+            "predicted_n": 385,
+            "predicted_ms": 5132.836,
+            "predicted_per_token_ms": 13.366760416666667,
+            "predicted_per_second": 74.81244286784147
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give the command to search recursively for the literal word ERROR in ./app. Respond with JSON only and no markdown. The response must be exactly one JSON object with a single key named \"result\" whose string value is the command."
+      }
+    ],
+    "tool_trace": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 385
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 165.551,
+        "prompt_per_token_ms": 2.6277936507936506,
+        "prompt_per_second": 380.5473841897664,
+        "predicted_n": 385,
+        "predicted_ms": 5132.836,
+        "predicted_per_token_ms": 13.366760416666667,
+        "predicted_per_second": 74.81244286784147
+      }
+    ],
+    "ttft_ms": [
+      208.47767614759505
+    ],
+    "request_ms": [
+      5303.638878976926
+    ],
+    "prompt_tps": 380.5473841897663,
+    "decode_tps": 75.00726693780982
+  },
+  "finish_reason": "stop",
+  "content": "{\"result\":\"grep -R -F -w 'ERROR' ./app\"}",
+  "tool_trace": [],
+  "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 385
+  },
+  "success": 0,
+  "failure_class": "incorrect_command",
+  "failure_detail": null
+}

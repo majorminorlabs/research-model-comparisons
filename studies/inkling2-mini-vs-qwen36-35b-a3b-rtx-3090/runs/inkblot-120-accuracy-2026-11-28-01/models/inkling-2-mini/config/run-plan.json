@@ -1,0 +1,36 @@
+{
+  "run_id": "inkblot-120-accuracy-2026-11-28-01",
+  "scope": "accuracy only; no speed, memory, or context tests",
+  "models": [
+    "inkling-2-mini",
+    "qwen3.6-35b-a3b"
+  ],
+  "hardware": "one independent RunPod Secure Cloud RTX 3090 pod per model; no Community Cloud, no alternate GPU, no CPU offload",
+  "model_artifact": "Q4_K_M for each model, verified from existing huggingface-lock.json",
+  "context_tokens": 65536,
+  "llama_cpp": {
+    "revision": "31b1752ed2019a89dc9957d7880f74db9c1384e5",
+    "release_tag": "b12833",
+    "server_sha256_recorded_per_pod": true
+  },
+  "suite_source": "unchanged copy of the exact suite used by REPORT.md, with schedule-base.json shared unchanged across model runs",
+  "suite_protocol": "40 task definitions x 3 repetitions = 120 scored trials per model; paired seeds; fixed scorers; exact tool definitions and simulator",
+  "suite_sampling_caps": {
+    "non_tool_turn_max_tokens": 4096,
+    "tool_turn_max_tokens": 1024,
+    "max_tool_turns": 6,
+    "rationale": "keep suite harness and the 87/120 reference protocol unchanged; non-tool cap is 2x the prior 2,048-token run cap"
+  },
+  "sampling": "greedy; temperature 0, top_p 1, top_k 0; suite schedule seeds",
+  "output_retention": [
+    "full request/response stream including reasoning",
+    "tool calls and tool simulation traces",
+    "trial database and per-trial JSON",
+    "server/build/environment logs",
+    "GPU telemetry",
+    "pod metadata and placement retries",
+    "recursive SHA-256 manifests and pod export tarball"
+  ],
+  "pods": "acquire/run/export/stop/delete one model pod at a time; run the first as soon as its own pod is secured, then retry Secure Cloud regions for the second",
+  "publication": "local only; do not push or publish"
+}

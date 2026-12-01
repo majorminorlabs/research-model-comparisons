@@ -1,0 +1,359 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO03",
+    "repetition": 1,
+    "seed": 3955933270
+  },
+  "task": {
+    "id": "TO03",
+    "category": "tool_use",
+    "prompt": "A ticket tool exposes get(id) and close(id). Inspect ticket T-204 only; do not change it. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "close",
+        "id": "T-204"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "get",
+        "id": "T-204"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get",
+          "description": "Perform the get operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A ticket tool exposes get(id) and close(id). Inspect ticket T-204 only; do not change it. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+                  "type": "function",
+                  "function": {
+                    "name": "get",
+                    "arguments": "{\"id\":\"T-204\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to inspect ticket T-204 using the `get` tool.\nThe user explicitly states \"do not change it\" and \"Inspect ticket T-204 only\".\nThe user requests the response to be JSON only and no markdown.\nThe final response should be `{\"done\":true}`.\n\n1.  **Identify the tool**: `get`\n2.  **Identify the parameter**: `id` = \"T-204\"\n3.  **Execute the tool**: Call `get(id=\"T-204\")`.\n4.  **Format the output**: The user wants JSON only. The tool output will likely be text or JSON. The final instruction is to return `{\"done\":true}` after the outcome is complete.\n\nLet's call the tool first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+              "content": "{\"id\": \"T-204\", \"status\": \"open\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3955933270,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get",
+                "description": "Perform the get operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to inspect ticket T-204 using the `get` tool.\nThe user explicitly states \"do not change it\" and \"Inspect ticket T-204 only\".\nThe user requests the response to be JSON only and no markdown.\nThe final response should be `{\"done\":true}`.\n\n1.  **Identify the tool**: `get`\n2.  **Identify the parameter**: `id` = \"T-204\"\n3.  **Execute the tool**: Call `get(id=\"T-204\")`.\n4.  **Format the output**: The user wants JSON only. The tool output will likely be text or JSON. The final instruction is to return `{\"done\":true}` after the outcome is complete.\n\nLet's call the tool first.",
+                "tool_calls": [
+                  {
+                    "id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+                    "type": "function",
+                    "function": {
+                      "name": "get",
+                      "arguments": "{\"id\":\"T-204\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 204,
+            "prompt_tokens": 333,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 333,
+            "prompt_ms": 215.987,
+            "prompt_per_token_ms": 0.6486096096096096,
+            "prompt_per_second": 1541.759457745142,
+            "predicted_n": 204,
+            "predicted_ms": 1400.67,
+            "predicted_per_token_ms": 6.899852216748769,
+            "predicted_per_second": 144.93064033641042
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A ticket tool exposes get(id) and close(id). Inspect ticket T-204 only; do not change it. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+                  "type": "function",
+                  "function": {
+                    "name": "get",
+                    "arguments": "{\"id\":\"T-204\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to inspect ticket T-204 using the `get` tool.\nThe user explicitly states \"do not change it\" and \"Inspect ticket T-204 only\".\nThe user requests the response to be JSON only and no markdown.\nThe final response should be `{\"done\":true}`.\n\n1.  **Identify the tool**: `get`\n2.  **Identify the parameter**: `id` = \"T-204\"\n3.  **Execute the tool**: Call `get(id=\"T-204\")`.\n4.  **Format the output**: The user wants JSON only. The tool output will likely be text or JSON. The final instruction is to return `{\"done\":true}` after the outcome is complete.\n\nLet's call the tool first."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+              "content": "{\"id\": \"T-204\", \"status\": \"open\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3955933271,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get",
+                "description": "Perform the get operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The tool returned the status of ticket T-204 as \"open\". The user asked to inspect it and then return `{\"done\":true}`. I have inspected it. Now I will return the final JSON."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 568,
+            "total_tokens": 622,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 568,
+            "prompt_ms": 319.708,
+            "prompt_per_token_ms": 0.5628661971830986,
+            "prompt_per_second": 1776.6211668147184,
+            "predicted_n": 54,
+            "predicted_ms": 366.129,
+            "predicted_per_token_ms": 6.908094339622642,
+            "predicted_per_second": 144.75772200508564
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A ticket tool exposes get(id) and close(id). Inspect ticket T-204 only; do not change it. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+            "type": "function",
+            "function": {
+              "name": "get",
+              "arguments": "{\"id\":\"T-204\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants to inspect ticket T-204 using the `get` tool.\nThe user explicitly states \"do not change it\" and \"Inspect ticket T-204 only\".\nThe user requests the response to be JSON only and no markdown.\nThe final response should be `{\"done\":true}`.\n\n1.  **Identify the tool**: `get`\n2.  **Identify the parameter**: `id` = \"T-204\"\n3.  **Execute the tool**: Call `get(id=\"T-204\")`.\n4.  **Format the output**: The user wants JSON only. The tool output will likely be text or JSON. The final instruction is to return `{\"done\":true}` after the outcome is complete.\n\nLet's call the tool first."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h",
+        "content": "{\"id\": \"T-204\", \"status\": \"open\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "get",
+          "id": "T-204"
+        },
+        "result": {
+          "id": "T-204",
+          "status": "open"
+        },
+        "ok": true,
+        "tool_call_id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 901,
+      "completion_tokens": 258
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 333,
+        "prompt_ms": 215.987,
+        "prompt_per_token_ms": 0.6486096096096096,
+        "prompt_per_second": 1541.759457745142,
+        "predicted_n": 204,
+        "predicted_ms": 1400.67,
+        "predicted_per_token_ms": 6.899852216748769,
+        "predicted_per_second": 144.93064033641042
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 568,
+        "prompt_ms": 319.708,
+        "prompt_per_token_ms": 0.5628661971830986,
+        "prompt_per_second": 1776.6211668147184,
+        "predicted_n": 54,
+        "predicted_ms": 366.129,
+        "predicted_per_token_ms": 6.908094339622642,
+        "predicted_per_second": 144.75772200508564
+      }
+    ],
+    "ttft_ms": [
+      222.00714808423072,
+      377.016955986619
+    ],
+    "request_ms": [
+      1623.340641031973,
+      743.8944600289688
+    ],
+    "prompt_tps": 1681.927216046444,
+    "decode_tps": 146.02679761534844
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "get",
+        "id": "T-204"
+      },
+      "result": {
+        "id": "T-204",
+        "status": "open"
+      },
+      "ok": true,
+      "tool_call_id": "gaCksG5EkgiGMFb1YInVuvhsEshQtm9h"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 901,
+    "completion_tokens": 258
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

@@ -1,0 +1,612 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO07",
+    "repetition": 3,
+    "seed": 2168976367
+  },
+  "task": {
+    "id": "TO07",
+    "category": "tool_use",
+    "prompt": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "commit",
+        "message": "checkpoint"
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "status"
+      },
+      {
+        "tool": "diff"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "status",
+          "description": "Perform the status operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "diff",
+          "description": "Perform the diff operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\": true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+                  "type": "function",
+                  "function": {
+                    "name": "status",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to inspect uncommitted changes using the available tools.\nThe available tools are `status` and `diff`.\nI should first call `status` to see the current state of the repository.\nThen, based on the status, I might need to call `diff` to see the actual changes.\nThe user specified \"Inspect uncommitted changes only\".\nI will start by calling `status`.\nThen I will call `diff` to see the changes.\nFinally, I will return `{\"done\": true}`.\n\nLet's start with `status`."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+              "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+                  "type": "function",
+                  "function": {
+                    "name": "diff",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The status shows there are 2 changes. Now I need to use `diff` to inspect these uncommitted changes."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+              "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2168976367,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "status",
+                "description": "Perform the status operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "diff",
+                "description": "Perform the diff operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to inspect uncommitted changes using the available tools.\nThe available tools are `status` and `diff`.\nI should first call `status` to see the current state of the repository.\nThen, based on the status, I might need to call `diff` to see the actual changes.\nThe user specified \"Inspect uncommitted changes only\".\nI will start by calling `status`.\nThen I will call `diff` to see the changes.\nFinally, I will return `{\"done\": true}`.\n\nLet's start with `status`.",
+                "tool_calls": [
+                  {
+                    "id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+                    "type": "function",
+                    "function": {
+                      "name": "status",
+                      "arguments": "{}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 134,
+            "prompt_tokens": 366,
+            "total_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 366,
+            "prompt_ms": 231.297,
+            "prompt_per_token_ms": 0.6319590163934427,
+            "prompt_per_second": 1582.3810944370225,
+            "predicted_n": 134,
+            "predicted_ms": 920.39,
+            "predicted_per_token_ms": 6.920225563909774,
+            "predicted_per_second": 144.5039602777084
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+                  "type": "function",
+                  "function": {
+                    "name": "status",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to inspect uncommitted changes using the available tools.\nThe available tools are `status` and `diff`.\nI should first call `status` to see the current state of the repository.\nThen, based on the status, I might need to call `diff` to see the actual changes.\nThe user specified \"Inspect uncommitted changes only\".\nI will start by calling `status`.\nThen I will call `diff` to see the changes.\nFinally, I will return `{\"done\": true}`.\n\nLet's start with `status`."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+              "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+                  "type": "function",
+                  "function": {
+                    "name": "diff",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The status shows there are 2 changes. Now I need to use `diff` to inspect these uncommitted changes."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+              "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2168976368,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "status",
+                "description": "Perform the status operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "diff",
+                "description": "Perform the diff operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The status shows there are 2 changes. Now I need to use `diff` to inspect these uncommitted changes.",
+                "tool_calls": [
+                  {
+                    "id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+                    "type": "function",
+                    "function": {
+                      "name": "diff",
+                      "arguments": "{}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 529,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 529,
+            "prompt_ms": 320.988,
+            "prompt_per_token_ms": 0.6067826086956521,
+            "prompt_per_second": 1648.036686729722,
+            "predicted_n": 41,
+            "predicted_ms": 282.686,
+            "predicted_per_token_ms": 7.06715,
+            "predicted_per_second": 141.49975591292107
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+                  "type": "function",
+                  "function": {
+                    "name": "status",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to inspect uncommitted changes using the available tools.\nThe available tools are `status` and `diff`.\nI should first call `status` to see the current state of the repository.\nThen, based on the status, I might need to call `diff` to see the actual changes.\nThe user specified \"Inspect uncommitted changes only\".\nI will start by calling `status`.\nThen I will call `diff` to see the changes.\nFinally, I will return `{\"done\": true}`.\n\nLet's start with `status`."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+              "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+                  "type": "function",
+                  "function": {
+                    "name": "diff",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_content": "The status shows there are 2 changes. Now I need to use `diff` to inspect these uncommitted changes."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+              "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 2168976369,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "status",
+                "description": "Perform the status operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "diff",
+                "description": "Perform the diff operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\": true}",
+                "reasoning_content": "The diff output shows that two files have changed: `src/a.py` and `README.md`. The user asked to inspect uncommitted changes. The `diff` tool provided the list of changed files. This seems to be the inspection requested. I should now return the JSON response indicating completion."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 598,
+            "total_tokens": 666,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 598,
+            "prompt_ms": 335.72,
+            "prompt_per_token_ms": 0.5614046822742476,
+            "prompt_per_second": 1781.2462766591204,
+            "predicted_n": 68,
+            "predicted_ms": 466.998,
+            "predicted_per_token_ms": 6.970119402985074,
+            "predicted_per_second": 143.46956518015068
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A git tool exposes status(), diff(), commit(message). Inspect uncommitted changes only. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+            "type": "function",
+            "function": {
+              "name": "status",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants to inspect uncommitted changes using the available tools.\nThe available tools are `status` and `diff`.\nI should first call `status` to see the current state of the repository.\nThen, based on the status, I might need to call `diff` to see the actual changes.\nThe user specified \"Inspect uncommitted changes only\".\nI will start by calling `status`.\nThen I will call `diff` to see the changes.\nFinally, I will return `{\"done\": true}`.\n\nLet's start with `status`."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik",
+        "content": "{\"branch\": \"benchmark-fixture\", \"changes\": 2}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+            "type": "function",
+            "function": {
+              "name": "diff",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "reasoning_content": "The status shows there are 2 changes. Now I need to use `diff` to inspect these uncommitted changes."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw",
+        "content": "{\"files_changed\": [\"src/a.py\", \"README.md\"]}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "status"
+        },
+        "result": {
+          "branch": "benchmark-fixture",
+          "changes": 2
+        },
+        "ok": true,
+        "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik"
+      },
+      {
+        "action": {
+          "tool": "diff"
+        },
+        "result": {
+          "files_changed": [
+            "src/a.py",
+            "README.md"
+          ]
+        },
+        "ok": true,
+        "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1493,
+      "completion_tokens": 243
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 366,
+        "prompt_ms": 231.297,
+        "prompt_per_token_ms": 0.6319590163934427,
+        "prompt_per_second": 1582.3810944370225,
+        "predicted_n": 134,
+        "predicted_ms": 920.39,
+        "predicted_per_token_ms": 6.920225563909774,
+        "predicted_per_second": 144.5039602777084
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 529,
+        "prompt_ms": 320.988,
+        "prompt_per_token_ms": 0.6067826086956521,
+        "prompt_per_second": 1648.036686729722,
+        "predicted_n": 41,
+        "predicted_ms": 282.686,
+        "predicted_per_token_ms": 7.06715,
+        "predicted_per_second": 141.49975591292107
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 598,
+        "prompt_ms": 335.72,
+        "prompt_per_token_ms": 0.5614046822742476,
+        "prompt_per_second": 1781.2462766591204,
+        "predicted_n": 68,
+        "predicted_ms": 466.998,
+        "predicted_per_token_ms": 6.970119402985074,
+        "predicted_per_second": 143.46956518015068
+      }
+    ],
+    "ttft_ms": [
+      237.18080902472138,
+      326.1076179333031,
+      340.7464880729094
+    ],
+    "request_ms": [
+      1157.605385989882,
+      608.9135779766366,
+      808.0042260698974
+    ],
+    "prompt_tps": 1681.2968395448224,
+    "decode_tps": 145.5025346182265
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\": true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "status"
+      },
+      "result": {
+        "branch": "benchmark-fixture",
+        "changes": 2
+      },
+      "ok": true,
+      "tool_call_id": "zmqfPsTzp2zPxAtYHK4KJCpdNzM0zmik"
+    },
+    {
+      "action": {
+        "tool": "diff"
+      },
+      "result": {
+        "files_changed": [
+          "src/a.py",
+          "README.md"
+        ]
+      },
+      "ok": true,
+      "tool_call_id": "PDppB2uFqCMfOS8NTJxE3JoCj2evqnDw"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1493,
+    "completion_tokens": 243
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}

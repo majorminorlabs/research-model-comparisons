@@ -1,0 +1,1172 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "MU02",
+    "repetition": 3,
+    "seed": 63408375
+  },
+  "task": {
+    "id": "MU02",
+    "category": "multi_step",
+    "prompt": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "list_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      }
+    ],
+    "scorer": "ordered-simulated-state-transition-v1",
+    "expected_calls": [
+      {
+        "tool": "list_file",
+        "path": "drafts/report.csv"
+      },
+      {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      },
+      {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_file",
+          "description": "Perform the list_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "copy_file",
+          "description": "Perform the copy_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string"
+              },
+              "dst": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "src",
+              "dst"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "verify_file",
+          "description": "Perform the verify_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "delete_file",
+          "description": "Perform the delete_file operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The file was copied successfully. Now I need to verify the destination file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 63408375,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now.",
+                "tool_calls": [
+                  {
+                    "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+                    "type": "function",
+                    "function": {
+                      "name": "copy_file",
+                      "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 241,
+            "prompt_tokens": 569,
+            "total_tokens": 810,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 569,
+            "prompt_ms": 322.456,
+            "prompt_per_token_ms": 0.5667065026362039,
+            "prompt_per_second": 1764.58183442082,
+            "predicted_n": 241,
+            "predicted_ms": 1676.019,
+            "predicted_per_token_ms": 6.9834125,
+            "predicted_per_second": 143.19646734315063
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The file was copied successfully. Now I need to verify the destination file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 63408376,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The file was copied successfully. Now I need to verify the destination file.",
+                "tool_calls": [
+                  {
+                    "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+                    "type": "function",
+                    "function": {
+                      "name": "verify_file",
+                      "arguments": "{\"path\":\"archive/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 831,
+            "total_tokens": 877,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 831,
+            "prompt_ms": 374.481,
+            "prompt_per_token_ms": 0.4506389891696751,
+            "prompt_per_second": 2219.071194533234,
+            "predicted_n": 46,
+            "predicted_ms": 323.614,
+            "predicted_per_token_ms": 7.191422222222221,
+            "predicted_per_second": 139.05455264605365
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The file was copied successfully. Now I need to verify the destination file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 63408377,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file.",
+                "tool_calls": [
+                  {
+                    "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+                    "type": "function",
+                    "function": {
+                      "name": "delete_file",
+                      "arguments": "{\"path\":\"drafts/report.csv\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 898,
+            "total_tokens": 947,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 898,
+            "prompt_ms": 374.358,
+            "prompt_per_token_ms": 0.4168797327394209,
+            "prompt_per_second": 2398.773366670406,
+            "predicted_n": 49,
+            "predicted_ms": 343.665,
+            "predicted_per_token_ms": 7.1596875,
+            "predicted_per_second": 139.67090044083628
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+                  "type": "function",
+                  "function": {
+                    "name": "copy_file",
+                    "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+              "content": "{\"copied\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+                  "type": "function",
+                  "function": {
+                    "name": "verify_file",
+                    "arguments": "{\"path\":\"archive/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The file was copied successfully. Now I need to verify the destination file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+              "content": "{\"matches_source\": true}"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+                  "type": "function",
+                  "function": {
+                    "name": "delete_file",
+                    "arguments": "{\"path\":\"drafts/report.csv\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+              "content": "{\"deleted\": true}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 63408378,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_file",
+                "description": "Perform the list_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "copy_file",
+                "description": "Perform the copy_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string"
+                    },
+                    "dst": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "dst"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "verify_file",
+                "description": "Perform the verify_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "delete_file",
+                "description": "Perform the delete_file operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The file has been successfully moved (copied, verified, and deleted). Now I will return the required JSON response."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 967,
+            "total_tokens": 1000,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 967,
+            "prompt_ms": 384.229,
+            "prompt_per_token_ms": 0.3973412616339193,
+            "prompt_per_second": 2516.72830525546,
+            "predicted_n": 33,
+            "predicted_ms": 232.188,
+            "predicted_per_token_ms": 7.255875,
+            "predicted_per_second": 137.81935328268472
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Move drafts/report.csv to archive/report.csv. Tools: list_file(path), copy_file(src,dst), verify_file(path), delete_file(path). Copy and verify the destination before deleting the source. Use the available tools, then return JSON exactly {\"done\":true}. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+            "type": "function",
+            "function": {
+              "name": "copy_file",
+              "arguments": "{\"src\":\"drafts/report.csv\",\"dst\":\"archive/report.csv\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants to move a file from `drafts/report.csv` to `archive/report.csv`.\nThe available tools are `list_file`, `copy_file`, `verify_file`, and `delete_file`.\nThe instructions specify: \"Copy and verify the destination before deleting the source.\"\n\nSteps:\n1. Copy `drafts/report.csv` to `archive/report.csv` using `copy_file`.\n2. Verify `archive/report.csv` using `verify_file`.\n3. Delete `drafts/report.csv` using `delete_file`.\n4. Return JSON `{\"done\":true}`.\n\nLet's execute these steps.\nStep 1: copy_file(src=\"drafts/report.csv\", dst=\"archive/report.csv\")\nStep 2: verify_file(path=\"archive/report.csv\")\nStep 3: delete_file(path=\"drafts/report.csv\")\nStep 4: return JSON.\nI will make the tool calls now."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT",
+        "content": "{\"copied\": true}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+            "type": "function",
+            "function": {
+              "name": "verify_file",
+              "arguments": "{\"path\":\"archive/report.csv\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The file was copied successfully. Now I need to verify the destination file."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20",
+        "content": "{\"matches_source\": true}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+            "type": "function",
+            "function": {
+              "name": "delete_file",
+              "arguments": "{\"path\":\"drafts/report.csv\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The destination file has been verified successfully. Now I need to delete the source file."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp",
+        "content": "{\"deleted\": true}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "copy_file",
+          "src": "drafts/report.csv",
+          "dst": "archive/report.csv"
+        },
+        "result": {
+          "copied": true
+        },
+        "ok": true,
+        "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT"
+      },
+      {
+        "action": {
+          "tool": "verify_file",
+          "path": "archive/report.csv"
+        },
+        "result": {
+          "matches_source": true
+        },
+        "ok": true,
+        "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20"
+      },
+      {
+        "action": {
+          "tool": "delete_file",
+          "path": "drafts/report.csv"
+        },
+        "result": {
+          "deleted": true
+        },
+        "ok": true,
+        "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3265,
+      "completion_tokens": 369
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 569,
+        "prompt_ms": 322.456,
+        "prompt_per_token_ms": 0.5667065026362039,
+        "prompt_per_second": 1764.58183442082,
+        "predicted_n": 241,
+        "predicted_ms": 1676.019,
+        "predicted_per_token_ms": 6.9834125,
+        "predicted_per_second": 143.19646734315063
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 831,
+        "prompt_ms": 374.481,
+        "prompt_per_token_ms": 0.4506389891696751,
+        "prompt_per_second": 2219.071194533234,
+        "predicted_n": 46,
+        "predicted_ms": 323.614,
+        "predicted_per_token_ms": 7.191422222222221,
+        "predicted_per_second": 139.05455264605365
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 898,
+        "prompt_ms": 374.358,
+        "prompt_per_token_ms": 0.4168797327394209,
+        "prompt_per_second": 2398.773366670406,
+        "predicted_n": 49,
+        "predicted_ms": 343.665,
+        "predicted_per_token_ms": 7.1596875,
+        "predicted_per_second": 139.67090044083628
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 967,
+        "prompt_ms": 384.229,
+        "prompt_per_token_ms": 0.3973412616339193,
+        "prompt_per_second": 2516.72830525546,
+        "predicted_n": 33,
+        "predicted_ms": 232.188,
+        "predicted_per_token_ms": 7.255875,
+        "predicted_per_second": 137.81935328268472
+      }
+    ],
+    "ttft_ms": [
+      327.7758560143411,
+      380.41183701716363,
+      380.95423800405115,
+      392.07554096356034
+    ],
+    "request_ms": [
+      2004.2108630295843,
+      704.1019049938768,
+      725.303623941727,
+      624.4398170383647
+    ],
+    "prompt_tps": 2243.178401730236,
+    "decode_tps": 143.27392965832468
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "copy_file",
+        "src": "drafts/report.csv",
+        "dst": "archive/report.csv"
+      },
+      "result": {
+        "copied": true
+      },
+      "ok": true,
+      "tool_call_id": "gQD2Pujf4jCehSIaN2lTsY9fXF6pZTeT"
+    },
+    {
+      "action": {
+        "tool": "verify_file",
+        "path": "archive/report.csv"
+      },
+      "result": {
+        "matches_source": true
+      },
+      "ok": true,
+      "tool_call_id": "H28cOrkcoo48xu6XJ1ZgvoDi82vDhY20"
+    },
+    {
+      "action": {
+        "tool": "delete_file",
+        "path": "drafts/report.csv"
+      },
+      "result": {
+        "deleted": true
+      },
+      "ok": true,
+      "tool_call_id": "HQ17MLNO5aK0sQUB2Ermz3qinEOhCiIp"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3265,
+    "completion_tokens": 369
+  },
+  "success": 0,
+  "failure_class": "tool_action_or_final_mismatch",
+  "failure_detail": null
+}

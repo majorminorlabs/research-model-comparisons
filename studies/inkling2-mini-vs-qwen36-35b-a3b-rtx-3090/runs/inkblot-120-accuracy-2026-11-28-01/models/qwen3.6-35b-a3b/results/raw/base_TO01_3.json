@@ -1,0 +1,360 @@
+{
+  "trial": {
+    "model": "base",
+    "task_id": "TO01",
+    "repetition": 3,
+    "seed": 3780443276
+  },
+  "task": {
+    "id": "TO01",
+    "category": "tool_use",
+    "prompt": "A file tool exposes read(path), write(path,content), and list(path). Read /workspace/README.md and take no other action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown.",
+    "reference_response": {
+      "done": true
+    },
+    "negative_control": [
+      {
+        "tool": "write",
+        "path": "/workspace/README.md",
+        "content": ""
+      }
+    ],
+    "scorer": "canonical-json-equality-v1",
+    "expected_calls": [
+      {
+        "tool": "read",
+        "path": "/workspace/README.md"
+      }
+    ],
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Perform the read operation in the task fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "content": "{\"done\":true}",
+    "finish_reason": "stop",
+    "responses": [
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A file tool exposes read(path), write(path,content), and list(path). Read /workspace/README.md and take no other action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"path\":\"/workspace/README.md\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to read the file `/workspace/README.md` using the `read` tool.\nAfter reading, I should respond with JSON only, specifically `{\"done\":true}`.\nI must not take any other action.\n\n1.  Call `read` with path `/workspace/README.md`.\n2.  Wait for the result.\n3.  Return `{\"done\":true}`.\n\nLet's execute the tool call."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+              "content": "{\"path\": \"/workspace/README.md\", \"content\": \"Fixture workspace: benchmark sandbox.\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3780443276,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Perform the read operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user wants me to read the file `/workspace/README.md` using the `read` tool.\nAfter reading, I should respond with JSON only, specifically `{\"done\":true}`.\nI must not take any other action.\n\n1.  Call `read` with path `/workspace/README.md`.\n2.  Wait for the result.\n3.  Return `{\"done\":true}`.\n\nLet's execute the tool call.",
+                "tool_calls": [
+                  {
+                    "id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+                    "type": "function",
+                    "function": {
+                      "name": "read",
+                      "arguments": "{\"path\":\"/workspace/README.md\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 334,
+            "total_tokens": 458,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 334,
+            "prompt_ms": 218.181,
+            "prompt_per_token_ms": 0.6532365269461078,
+            "prompt_per_second": 1530.8390739798606,
+            "predicted_n": 124,
+            "predicted_ms": 849.578,
+            "predicted_per_token_ms": 6.907138211382113,
+            "predicted_per_second": 144.77776025273727
+          }
+        }
+      },
+      {
+        "request": {
+          "model": "/workspace/accuracy-rerun/artifacts/cache/qwen3.6-35b-a3b/q4_k_m/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+          "messages": [
+            {
+              "role": "user",
+              "content": "A file tool exposes read(path), write(path,content), and list(path). Read /workspace/README.md and take no other action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"path\":\"/workspace/README.md\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "The user wants me to read the file `/workspace/README.md` using the `read` tool.\nAfter reading, I should respond with JSON only, specifically `{\"done\":true}`.\nI must not take any other action.\n\n1.  Call `read` with path `/workspace/README.md`.\n2.  Wait for the result.\n3.  Return `{\"done\":true}`.\n\nLet's execute the tool call."
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+              "content": "{\"path\": \"/workspace/README.md\", \"content\": \"Fixture workspace: benchmark sandbox.\"}"
+            }
+          ],
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "top_k": 0,
+          "min_p": 0.0,
+          "seed": 3780443277,
+          "max_tokens": 1024,
+          "stream": true,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Perform the read operation in the task fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "response": {
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "{\"done\":true}",
+                "reasoning_content": "The file has been read successfully. The content is \"Fixture workspace: benchmark sandbox.\".\nThe user requested to take no other action and respond with JSON only `{\"done\":true}`."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 493,
+            "total_tokens": 540,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 493,
+            "prompt_ms": 246.149,
+            "prompt_per_token_ms": 0.49928803245436104,
+            "prompt_per_second": 2002.8519311473945,
+            "predicted_n": 47,
+            "predicted_ms": 326.806,
+            "predicted_per_token_ms": 7.1044782608695645,
+            "predicted_per_second": 140.75628966420447
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A file tool exposes read(path), write(path,content), and list(path). Read /workspace/README.md and take no other action. Respond with JSON only and no markdown.\nUse the available tools; after the requested outcome is complete, return JSON exactly {\"done\":true} and no markdown."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"/workspace/README.md\"}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants me to read the file `/workspace/README.md` using the `read` tool.\nAfter reading, I should respond with JSON only, specifically `{\"done\":true}`.\nI must not take any other action.\n\n1.  Call `read` with path `/workspace/README.md`.\n2.  Wait for the result.\n3.  Return `{\"done\":true}`.\n\nLet's execute the tool call."
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt",
+        "content": "{\"path\": \"/workspace/README.md\", \"content\": \"Fixture workspace: benchmark sandbox.\"}"
+      }
+    ],
+    "tool_trace": [
+      {
+        "action": {
+          "tool": "read",
+          "path": "/workspace/README.md"
+        },
+        "result": {
+          "path": "/workspace/README.md",
+          "content": "Fixture workspace: benchmark sandbox."
+        },
+        "ok": true,
+        "tool_call_id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 827,
+      "completion_tokens": 171
+    },
+    "timings": [
+      {
+        "cache_n": 0,
+        "prompt_n": 334,
+        "prompt_ms": 218.181,
+        "prompt_per_token_ms": 0.6532365269461078,
+        "prompt_per_second": 1530.8390739798606,
+        "predicted_n": 124,
+        "predicted_ms": 849.578,
+        "predicted_per_token_ms": 6.907138211382113,
+        "predicted_per_second": 144.77776025273727
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 493,
+        "prompt_ms": 246.149,
+        "prompt_per_token_ms": 0.49928803245436104,
+        "prompt_per_second": 2002.8519311473945,
+        "predicted_n": 47,
+        "predicted_ms": 326.806,
+        "predicted_per_token_ms": 7.1044782608695645,
+        "predicted_per_second": 140.75628966420447
+      }
+    ],
+    "ttft_ms": [
+      222.4333380581811,
+      252.71448900457472
+    ],
+    "request_ms": [
+      1072.664921055548,
+      579.8144390573725
+    ],
+    "prompt_tps": 1781.0608834234272,
+    "decode_tps": 145.36069854741308
+  },
+  "finish_reason": "stop",
+  "content": "{\"done\":true}",
+  "tool_trace": [
+    {
+      "action": {
+        "tool": "read",
+        "path": "/workspace/README.md"
+      },
+      "result": {
+        "path": "/workspace/README.md",
+        "content": "Fixture workspace: benchmark sandbox."
+      },
+      "ok": true,
+      "tool_call_id": "wGCodrl1msI4FwqflhgvWOw5VNMuZLQt"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 827,
+    "completion_tokens": 171
+  },
+  "success": 1,
+  "failure_class": null,
+  "failure_detail": null
+}
