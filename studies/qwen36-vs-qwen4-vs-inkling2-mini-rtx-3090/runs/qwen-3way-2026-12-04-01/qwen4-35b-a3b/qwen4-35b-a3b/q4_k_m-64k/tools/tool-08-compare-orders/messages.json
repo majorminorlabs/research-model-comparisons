@@ -1,0 +1,46 @@
+[
+  {
+    "content": "Compare the status of ORD-1042 and ORD-7788.",
+    "role": "user"
+  },
+  {
+    "content": "",
+    "reasoning_content": "The user wants to compare the status of two orders. Since these are independent calls, both can be executed in the same block.",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-1042\"}",
+          "name": "lookup_order"
+        },
+        "id": "BmkxSDR0TJ1jRGPndcqpDoRyRVob1fpz",
+        "type": "function"
+      },
+      {
+        "function": {
+          "arguments": "{\"order_id\":\"ORD-7788\"}",
+          "name": "lookup_order"
+        },
+        "id": "aptX9VLWYhBi2NM5cGSzlmeazn3auEca",
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-12-02\", \"status\": \"shipped\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "BmkxSDR0TJ1jRGPndcqpDoRyRVob1fpz"
+  },
+  {
+    "content": "{\"carrier\": \"ParcelFox\", \"eta\": \"2026-11-25\", \"status\": \"delivered\"}",
+    "name": "lookup_order",
+    "role": "tool",
+    "tool_call_id": "aptX9VLWYhBi2NM5cGSzlmeazn3auEca"
+  },
+  {
+    "content": "Here's the comparison:\n\n| | ORD-1042 | ORD-7788 |\n|---|---|---|\n| **Status** | Shipped | Delivered |\n| **Carrier** | ParcelFox | ParcelFox |\n| **ETA** | 2026-12-02 | 2026-11-25 |\n\n**Summary:** ORD-7788 has already been delivered (on 2026-11-25), while ORD-1042 is still in transit and expected to arrive on 2026-12-02 — about a week later. Both are shipped via ParcelFox.",
+    "reasoning_content": "Compare the two.",
+    "role": "assistant"
+  }
+]

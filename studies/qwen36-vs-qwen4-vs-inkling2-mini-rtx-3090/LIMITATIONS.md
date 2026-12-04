@@ -1,0 +1,11 @@
+# Limitations
+
+- The quality results come from one fixed 150-question sample, not a representative sample of all user tasks. There is no coding category.
+- The score is affected by the shared 2,048-token completion cap, which includes reasoning tokens under each model’s default chat template. Capped answers are included in the primary all-case accuracy and could still be correct; all capped outputs happened to be incorrect in this sample. The uncapped-only score is diagnostic and has a different denominator for each model, so it should not replace the primary score.
+- Accuracy and tool checks are not measures of long-context reasoning. Long prompts were used for throughput and an exact-code retrieval check, not a broad recall/reasoning benchmark.
+- Speed is the median of three repeated near-capacity runs per model/context, all using the same prompt within a cell. The models ran on separate hosts with different CPU and available-RAM reports, so host variation is confounded with model differences. Three repeats on one host per arm do not estimate host-to-host variation. These are not matched-host speed results.
+- Each artifact has a Q4_K_M label, but artifact quantization/conversion provenance is not identical across model sources. Findings describe these exact GGUF artifacts, not an isolated comparison of the underlying model families.
+- Qwen4's artifact contains a 20B-parameter n-gram embedding table that llama.cpp maps lazily from disk. CUDA placement of every model layer does not mean the entire 36.0 GB artifact is resident in GPU memory. Host memory was measured, but page-cache residency of the mapped table was not isolated and storage throughput was not measured. Both may affect its performance.
+- Qwen4 did not fit at the requested 128K context under these vanilla conditions. This is a fit failure for the tested artifact, runtime, GPU and settings; alternate KV-cache precision or system-RAM offload would be a separate experiment.
+- Tool checks scored parsed names, arguments and final answer terms for a mock tool API. They did not execute calls in an external service.
+- Wilson intervals are shown for individual all-case scores; no paired significance test or multiple-comparison adjustment was performed. The 150 questions are a fixed sample, and the intervals do not quantify differences between the same paired items.

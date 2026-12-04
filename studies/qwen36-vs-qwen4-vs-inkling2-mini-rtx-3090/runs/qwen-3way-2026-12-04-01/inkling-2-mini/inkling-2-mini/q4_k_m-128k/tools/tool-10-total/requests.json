@@ -1,0 +1,119 @@
+[
+  {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.",
+        "role": "user"
+      },
+      {
+        "content": "$32 + $5 shipping − $2 discount = **$35**.",
+        "reasoning_content": "The user asks a simple arithmetic question: $32 item + $5 shipping - $2 discount = $35. Need answer. We can use calculator? The instruction says use calculator for arithmetic? It's a simple calculation, but tool available. We can answer directly. Need be careful: final total = 32 + 5 - 2 = 35. Provide concise. No need for other tools. Ensure no hidden trick: \"A $32 item has a $5 shipping fee and a $2 discount. Calculate the final total.\" Yes $35.\n\nNeed final only.",
+        "role": "assistant"
+      }
+    ],
+    "model": "local-model",
+    "seed": 20261128,
+    "stream": false,
+    "temperature": 0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "function": {
+          "description": "Look up a mock order by its exact order ID.",
+          "name": "lookup_order",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.",
+          "name": "calculator",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Find a product in the mock catalog by its name or description.",
+          "name": "search_product",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check mock inventory for an exact SKU.",
+          "name": "get_stock",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Get the fixed mock weather forecast for a named city.",
+          "name": "get_weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ],
+    "top_p": 1
+  }
+]

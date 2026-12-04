@@ -1,0 +1,119 @@
+[
+  {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "Where is my order?",
+        "role": "user"
+      },
+      {
+        "content": "I'd be happy to help you track your order! However, I'll need your **order ID** to look it up.\n\nCould you please provide the order ID? It's usually found in your order confirmation email or in your account's order history. It typically looks something like a string of letters and numbers (e.g., \"ORD-12345\").\n\nOnce you share it with me, I can check the status for you right away.",
+        "reasoning_content": "The user is asking \"Where is my order?\" but hasn't provided an order ID. I need to ask for the order ID. I can't look it up without an ID.",
+        "role": "assistant"
+      }
+    ],
+    "model": "local-model",
+    "seed": 20261128,
+    "stream": false,
+    "temperature": 0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "function": {
+          "description": "Look up a mock order by its exact order ID.",
+          "name": "lookup_order",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Evaluate a basic arithmetic expression using numbers and +, -, *, /, parentheses.",
+          "name": "calculator",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Find a product in the mock catalog by its name or description.",
+          "name": "search_product",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Check mock inventory for an exact SKU.",
+          "name": "get_stock",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "Get the fixed mock weather forecast for a named city.",
+          "name": "get_weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ],
+    "top_p": 1
+  }
+]
