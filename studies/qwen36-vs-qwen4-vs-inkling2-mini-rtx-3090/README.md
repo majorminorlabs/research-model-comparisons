@@ -4,6 +4,7 @@ A fixed, vanilla comparison of Qwen3.6-35B-A3B, Qwen4-35B-A3B, and Inkling 2 Min
 
 ## Study files
 
+- [Article](ARTICLE.md)
 - [Results report](REPORT.md)
 - [Methods](METHODS.md)
 - [Limitations](LIMITATIONS.md)
